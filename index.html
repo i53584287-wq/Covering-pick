@@ -107,6 +107,19 @@ h1,h2,h3,h4,p,label,small,span,li,strong,b{word-break:keep-all;line-break:strict
 @media(max-width:800px){.cp-price-grid{grid-template-columns:1fr 1fr}.cp-info-grid{grid-template-columns:1fr 1fr}.cp-gate-grid{grid-template-columns:1fr}.cp-partner-head{padding:22px}.cp-partner-head-icon{font-size:45px}}
 @media(max-width:520px){.cp-price-grid,.cp-info-grid,.cp-request-details{grid-template-columns:1fr}.cp-partner-head{align-items:flex-start}.cp-submitbar{position:static;align-items:flex-start;flex-direction:column}.cp-inbox-tools{align-items:flex-start;flex-direction:column}.cp-inbox-tools select{max-width:none}}
 </style>
+
+<style id="cp-admin-acceptance-v10-style">
+.cp-admin-accept-notice{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:14px 0;padding:15px 16px;border:1px solid #b9ddc7;border-radius:14px;background:#f1faf4;color:#1f5136}
+.cp-admin-accept-notice p{margin:4px 0 0;font-size:12px;line-height:1.55;color:#557361}
+.cp-admin-accept-notice.is-quiet{border-color:var(--line,#e3e9e5);background:var(--card,#fff);color:var(--text,#17221c)}
+.cp-admin-accept-notice.is-quiet p{color:var(--muted,#64748b)}
+.cp-accepted-guide{display:flex;flex-direction:column;gap:4px;margin:12px 0;padding:13px 15px;border:1px solid var(--line,#e3e9e5);border-radius:12px;background:var(--card,#fff);font-size:13px}
+.cp-accepted-guide span{font-size:12px;color:var(--muted,#64748b);line-height:1.55}
+.cp-admin-accept-toast{position:fixed;z-index:10020;right:20px;bottom:20px;max-width:min(440px,calc(100vw - 32px));padding:14px 16px;border-radius:12px;background:#183e2b;color:#fff;box-shadow:0 8px 28px #10271b35;font-size:13px;line-height:1.5;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.cp-admin-accept-toast.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:680px){.cp-admin-accept-notice{align-items:flex-start}.cp-admin-accept-notice .cp-btn{width:100%}.cp-admin-accept-toast{right:12px;bottom:12px}}
+</style>
+
 </head>
 <body>
 <header><div class="nav"><a class="brand" id="brandHome" href="#home" aria-label="COVERING PICK 홈으로 이동" onclick="event.preventDefault();go('home')">COVERING<span> PICK</span></a><div class="navright"><nav class="navlinks"><button class="active" data-page="home" data-i18n="nav_home">홈</button><button data-page="find" data-i18n="nav_find">서비스 찾기</button><button data-page="compare" data-i18n="nav_compare">업체 비교</button><button data-page="my" data-i18n="nav_my">마이페이지</button><button data-page="payment" data-i18n="nav_payment">결제</button><button data-page="partner" class="partnerNav">파트너센터</button><button data-page="guide" data-i18n="nav_guide">이용 안내</button></nav><select class="lang" id="language" aria-label="Language"><option value="ko">🇰🇷 한국어</option><option value="en">🇺🇸 English (US)</option><option value="zh">🇨🇳 简体中文</option><option value="ja">🇯🇵 日本語</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="fil">🇵🇭 Filipino</option><option value="my">🇲🇲 မြန်မာ</option><option value="uz">🇺🇿 Oʻzbekcha</option><option value="hi">🇮🇳 हिन्दी</option><option value="ne">🇳🇵 नेपाली</option></select><span id="languageStatus" class="tiny" aria-live="polite"></span></div></div></header>
@@ -1808,6 +1821,10 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     req.status='견적 수락 · 업체 예약 확인 대기';
     req.statusKey='book';
     req.bookingStatus='requested';
+    const acceptedAt = new Date().toISOString();
+    req.acceptedAt = acceptedAt;
+    req.adminNotificationAt = acceptedAt;
+    delete req.adminNotificationReadAt;
     req.offers.forEach(o=>{o.selected=String(o.providerId)===String(offer.providerId);});
     req.messages=Array.isArray(req.messages)?req.messages:[];
     req.messages.push({from:'me',text:`${offer.providerName} 업체의 ${won(offer.quote)} 견적을 수락하고 예약을 요청했습니다. 업체의 최종 예약 확인을 기다리고 있습니다.`,createdAt:new Date().toISOString()});
@@ -1920,9 +1937,10 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
   function statusKey(r){ return String(r?.statusKey || 'wait'); }
   function isCancelPending(r){ return statusKey(r) === 'cancel'; }
   function isCancelled(r){ return ['cancelled','cancel_approved'].includes(statusKey(r)); }
-  function isAccepted(r){ return statusKey(r) === 'book' || ['confirmed','completed','done'].includes(String(r?.bookingStatus||'')); }
   function isCompleted(r){ return ['completed','done'].includes(statusKey(r)) || String(r?.bookingStatus||'') === 'completed'; }
-  function isHistory(r){ return isAccepted(r) || isCancelled(r) || isCompleted(r) || r?.archived === true; }
+  function isAccepted(r){ return statusKey(r) === 'book' && !isCompleted(r) && !isCancelled(r) && r?.archived !== true; }
+  function isUnreadAcceptance(r){ return isAccepted(r) && !r?.adminNotificationReadAt; }
+  function isHistory(r){ return isCancelled(r) || isCompleted(r) || r?.archived === true; }
   function isActive(r){ return !isHistory(r) && !isCancelPending(r); }
   function isCancelRecord(r){ return isCancelPending(r) || isCancelled(r); }
   function requestDateValue(r){
@@ -2072,8 +2090,8 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
       const groups=groupRows(filtered,mySort);
       listHtml=groups.map(([group,rows])=>`<section class="cp-history-group"><h3>${esc(group)} <span>${rows.length}건</span></h3>${rows.map(r=>requestCard(r,'customer')).join('')}</section>`).join('');
     }else listHtml=shown.map(r=>requestCard(r,'customer')).join('');
-    if(!listHtml)listHtml=`<div class="cp-empty"><b>${myPage==='active'?'진행 중인 신청이 없습니다.':myPage==='cancel'?'취소 요청 내역이 없습니다.':'저장된 이전 내역이 없습니다.'}</b><p>${myPage==='active'?'AI QUICK REQUEST에서 물건을 입력해 견적을 신청해 보세요.':myPage==='cancel'?'취소 요청이 생기면 이 페이지에서 처리 상태를 확인할 수 있습니다.':'견적을 수락하거나 취소한 내역은 이곳에 보관됩니다.'}</p>${myPage==='active'?'<button class="cp-btn" data-cp-do="new-request">새 견적 요청</button>':''}</div>`;
-    root.innerHTML=`<div class="cp-dashboard-head"><div><span class="pill">REQUEST MANAGER</span><h2>신청 내역 관리</h2><p>진행 중인 요청과 취소·수락된 이전 내역을 분리해 관리합니다.</p></div><button type="button" class="cp-btn" data-cp-do="new-request">＋ 새 견적 요청</button></div>
+    if(!listHtml)listHtml=`<div class="cp-empty"><b>${myPage==='active'?'진행 중인 신청이 없습니다.':myPage==='cancel'?'취소 요청 내역이 없습니다.':'저장된 이전 내역이 없습니다.'}</b><p>${myPage==='active'?'AI QUICK REQUEST에서 물건을 입력해 견적을 신청해 보세요.':myPage==='cancel'?'취소 요청이 생기면 이 페이지에서 처리 상태를 확인할 수 있습니다.':'수거 완료 또는 취소 승인된 내역은 이곳에 보관됩니다.'}</p>${myPage==='active'?'<button class="cp-btn" data-cp-do="new-request">새 견적 요청</button>':''}</div>`;
+    root.innerHTML=`<div class="cp-dashboard-head"><div><span class="pill">REQUEST MANAGER</span><h2>신청 내역 관리</h2><p>진행 중인 요청, 취소 내역, 처리 완료된 과거 내역을 분리해 관리합니다.</p></div><button type="button" class="cp-btn" data-cp-do="new-request">＋ 새 견적 요청</button></div>
       <div class="cp-dashboard-stats"><button type="button" data-cp-my-tab="active"><b>${active.length}</b><span>진행 중</span></button><button type="button" data-cp-my-tab="cancel"><b>${cancels.length}</b><span>취소 내역</span></button><button type="button" data-cp-my-tab="history"><b>${history.length}</b><span>전체 이전 내역</span></button></div>
       <div class="cp-dashboard-nav"><button type="button" data-cp-my-tab="active" class="${myPage==='active'?'active':''}">진행 중</button><button type="button" data-cp-my-tab="cancel" class="${myPage==='cancel'?'active':''}">취소 내역</button><button type="button" data-cp-my-tab="history" class="${myPage==='history'?'active':''}">전체 이전 내역</button></div>
       <div class="cp-dashboard-tools"><input id="cpMySearch" placeholder="품목·지역 검색"><div class="cp-sort-controls">${myPage==='history'?`<select id="cpMySort"><option value="recent" ${mySort==='recent'?'selected':''}>최근 신청순</option><option value="oldest" ${mySort==='oldest'?'selected':''}>오래된 신청순</option><option value="provider" ${mySort==='provider'?'selected':''}>업체별 정리</option></select><select id="cpMyProvider"><option value="">모든 업체</option>${providerNames.map(n=>`<option ${n===myProviderFilter?'selected':''}>${esc(n)}</option>`).join('')}</select>`:''}</div></div>
@@ -2095,9 +2113,20 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     const shortcut=page.querySelector('.section.grid');if(shortcut)shortcut.classList.add('cp-legacy-hidden');
     return root;
   }
+  function acceptanceDateText(r){
+    const raw=r?.acceptedAt||r?.adminNotificationAt;
+    if(!raw)return '수락 일시 정보 없음';
+    const n=Date.parse(raw);
+    return Number.isFinite(n)?new Date(n).toLocaleString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):String(raw);
+  }
   function adminRecordCard(r){
     const cancel=isCancelPending(r);
-    return `<article class="cp-record-card"><div class="cp-record-main"><div class="cp-record-title"><h3>${esc(r.name||r.cat||'수거 요청')}</h3><span class="cp-status ${statusClass(r)}">${esc(labelStatus(r))}</span></div><p class="cp-record-meta">#${esc(r.id)} · ${esc(r.area||'위치 미입력')} · ${esc(dateText(r))}</p><div class="cp-record-provider"><span>연결 업체</span><b>${esc(providerName(r))}</b></div><p class="cp-record-note">${esc(r.amount??1)}${esc(r.unit||'개')} · ${(r.offers||[]).filter(o=>Number(o.quote)>0).length}/${(r.offers||[]).length}곳 견적 회신</p>${cancel&&r.cancelRequestedAt?`<p class="cp-cancel-time">취소 요청: ${esc(r.cancelRequestedAt)}</p>`:''}</div><div class="cp-record-actions"><button class="cp-btn cp-btn-soft" data-cp-do="admin-detail" data-id="${esc(r.id)}">상세 대화</button><button class="cp-btn cp-btn-soft" data-cp-do="admin-edit" data-id="${esc(r.id)}">요청 편집</button>${cancel?`<button class="cp-btn cp-btn-danger" data-cp-do="admin-approve-cancel" data-id="${esc(r.id)}">취소 승인</button><button class="cp-btn cp-btn-soft" data-cp-do="admin-reject-cancel" data-id="${esc(r.id)}">취소 반려</button>`:!isHistory(r)?`<button class="cp-btn" data-cp-do="admin-quote" data-id="${esc(r.id)}">견적 회신</button>`:''}</div></article>`;
+    const accepted=isAccepted(r);
+    const confirmed=String(r.bookingStatus||'')==='confirmed';
+    const acceptanceMeta=accepted?`<p class="cp-record-note">고객 수락: ${esc(acceptanceDateText(r))}${r.acceptedAt&&!r.adminNotificationReadAt?' · 새 알림':''}</p>`:'';
+    const acceptedAction=accepted?(confirmed?`<span class="cp-status good">예약 확정 완료</span>`:`<button class="cp-btn" data-cp-do="admin-confirm-booking" data-id="${esc(r.id)}">예약 확정 처리</button>`):'';
+    const otherActions=cancel?`<button class="cp-btn cp-btn-danger" data-cp-do="admin-approve-cancel" data-id="${esc(r.id)}">취소 승인</button><button class="cp-btn cp-btn-soft" data-cp-do="admin-reject-cancel" data-id="${esc(r.id)}">취소 반려</button>`:(!accepted&&!isHistory(r)?`<button class="cp-btn" data-cp-do="admin-quote" data-id="${esc(r.id)}">견적 회신</button>`:'');
+    return `<article class="cp-record-card"><div class="cp-record-main"><div class="cp-record-title"><h3>${esc(r.name||r.cat||'수거 요청')}</h3><span class="cp-status ${statusClass(r)}">${esc(labelStatus(r))}</span></div><p class="cp-record-meta">#${esc(r.id)} · ${esc(r.area||'위치 미입력')} · ${esc(dateText(r))}</p><div class="cp-record-provider"><span>연결 업체</span><b>${esc(providerName(r))}</b></div><p class="cp-record-note">${esc(r.amount??1)}${esc(r.unit||'개')} · ${(r.offers||[]).filter(o=>Number(o.quote)>0).length}/${(r.offers||[]).length}곳 견적 회신</p>${acceptanceMeta}${cancel&&r.cancelRequestedAt?`<p class="cp-cancel-time">취소 요청: ${esc(r.cancelRequestedAt)}</p>`:''}</div><div class="cp-record-actions"><button class="cp-btn cp-btn-soft" data-cp-do="admin-detail" data-id="${esc(r.id)}">상세 대화</button><button class="cp-btn cp-btn-soft" data-cp-do="admin-edit" data-id="${esc(r.id)}">요청 편집</button>${acceptedAction}${otherActions}</div></article>`;
   }
   function renderAdmin(){
     const root=ensureAdminWorkspace();if(!root)return;
@@ -2108,10 +2137,12 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     if(keptProviderPanel)keptProviderPanel.remove();
     if(keptApprovalPanel)keptApprovalPanel.remove();
     const records=allItems();
-    const active=records.filter(isActive),pending=records.filter(isCancelPending),history=records.filter(isHistory),cancelHistory=records.filter(isCancelled);
+    const active=records.filter(r=>isActive(r)&&!isAccepted(r)),accepted=records.filter(isAccepted),pending=records.filter(isCancelPending),history=records.filter(isHistory),cancelHistory=records.filter(isCancelled);
+    const unreadAccepted=accepted.filter(isUnreadAcceptance);
     const providers=[...new Set(records.map(providerName).filter(n=>n&&n!=='업체 미배정'))].sort((a,b)=>a.localeCompare(b,'ko'));
     let rows=[];
     if(adminPage==='active')rows=sortRows(active,'recent');
+    if(adminPage==='accepted')rows=sortRows(accepted,'recent');
     if(adminPage==='cancel')rows=sortRows(pending,'recent');
     if(adminPage==='history'){
       rows=sortRows(history,adminSort).filter(r=>!adminProviderFilter||providerName(r)===adminProviderFilter);
@@ -2120,10 +2151,19 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     if(adminPage==='history'){
       recordsHtml=groupRows(rows,adminSort).map(([group,groupItems])=>`<section class="cp-history-group"><h3>${esc(group)} <span>${groupItems.length}건</span></h3>${groupItems.map(adminRecordCard).join('')}</section>`).join('');
     } else recordsHtml=rows.map(adminRecordCard).join('');
-    if(!recordsHtml)recordsHtml=`<div class="cp-empty"><b>${adminPage==='active'?'진행 중인 고객 요청이 없습니다.':adminPage==='cancel'?'취소 확인을 기다리는 요청이 없습니다.':'이전 내역이 없습니다.'}</b><p>${adminPage==='cancel'?'고객이 취소를 요청하면 이 페이지에 모입니다.':'선택한 기준에 해당하는 내역이 없습니다.'}</p></div>`;
-    root.innerHTML=`<div class="cp-dashboard-head"><div><span class="pill">ADMIN WORKSPACE</span><h2>운영 관리</h2><p>진행 중 요청, 취소 승인, 수락·취소된 과거 내역을 분리해 관리합니다.</p></div><button type="button" class="cp-btn cp-btn-soft" data-cp-do="admin-refresh">새로고침</button></div>
-      <div class="cp-dashboard-stats cp-admin-stats"><button type="button" data-cp-admin-tab="active"><b>${active.length}</b><span>진행 중 요청</span></button><button type="button" data-cp-admin-tab="cancel" class="cp-cancel-stat"><b>${pending.length}</b><span>취소 확인 대기 · 바로 이동</span></button><button type="button" data-cp-admin-tab="history"><b>${history.length}</b><span>전체 이전 내역</span></button><button type="button" data-cp-admin-tab="history"><b>${cancelHistory.length}</b><span>취소 승인 완료</span></button></div>
-      <div class="cp-dashboard-nav"><button type="button" data-cp-admin-tab="active" class="${adminPage==='active'?'active':''}">진행 중 요청</button><button type="button" data-cp-admin-tab="cancel" class="${adminPage==='cancel'?'active':''}">취소 확인 대기 (${pending.length})</button><button type="button" data-cp-admin-tab="history" class="${adminPage==='history'?'active':''}">전체 이전 내역</button><button type="button" data-cp-admin-tab="partners" class="${adminPage==='partners'?'active':''}">업체·파트너 관리</button></div>
+    if(!recordsHtml){
+      const emptyTitle=adminPage==='active'?'진행 중인 고객 요청이 없습니다.':adminPage==='accepted'?'아직 수락된 견적이 없습니다.':adminPage==='cancel'?'취소 확인을 기다리는 요청이 없습니다.':adminPage==='history'?'완료·이전 내역이 없습니다.':'업체·파트너 관리 화면을 불러오는 중입니다.';
+      const emptyDesc=adminPage==='accepted'?'고객이 견적 수락하기를 누르면 이 페이지에 자동으로 등록됩니다.':adminPage==='cancel'?'고객이 취소를 요청하면 이 페이지에 모입니다.':'선택한 기준에 해당하는 내역이 없습니다.';
+      recordsHtml=`<div class="cp-empty"><b>${emptyTitle}</b><p>${emptyDesc}</p></div>`;
+    }
+    const alertHtml=unreadAccepted.length
+      ? `<div class="cp-admin-accept-notice"><div><b>새 견적 수락 ${unreadAccepted.length}건</b><p>고객이 견적을 수락했습니다. 업체·일정 확인 후 예약 확정 여부를 처리해 주세요.</p></div><button type="button" class="cp-btn" data-cp-admin-tab="accepted">수락 내역 확인</button></div>`
+      : `<div class="cp-admin-accept-notice is-quiet"><div><b>수락 알림</b><p>새로운 수락 알림이 없습니다. 수락된 견적은 ‘수락 내역 관리’에서 다시 확인할 수 있습니다.</p></div></div>`;
+    root.innerHTML=`<div class="cp-dashboard-head"><div><span class="pill">ADMIN WORKSPACE</span><h2>운영 관리</h2><p>고객 요청, 견적 수락, 취소 처리와 예약 상태를 한곳에서 관리합니다.</p></div><button type="button" class="cp-btn cp-btn-soft" data-cp-do="admin-refresh">새로고침</button></div>
+      ${alertHtml}
+      <div class="cp-dashboard-stats cp-admin-stats"><button type="button" data-cp-admin-tab="active"><b>${active.length}</b><span>진행 중 요청</span></button><button type="button" data-cp-admin-tab="accepted"><b>${accepted.length}</b><span>수락 내역 ${unreadAccepted.length?`· 새 알림 ${unreadAccepted.length}`:''}</span></button><button type="button" data-cp-admin-tab="cancel" class="cp-cancel-stat"><b>${pending.length}</b><span>취소 확인 대기 · 바로 이동</span></button><button type="button" data-cp-admin-tab="history"><b>${history.length}</b><span>전체 이전 내역</span></button></div>
+      <div class="cp-dashboard-nav"><button type="button" data-cp-admin-tab="active" class="${adminPage==='active'?'active':''}">진행 중 요청</button><button type="button" data-cp-admin-tab="accepted" class="${adminPage==='accepted'?'active':''}">수락 내역 관리 (${accepted.length})${unreadAccepted.length?` · 새 알림 ${unreadAccepted.length}`:''}</button><button type="button" data-cp-admin-tab="cancel" class="${adminPage==='cancel'?'active':''}">취소 확인 대기 (${pending.length})</button><button type="button" data-cp-admin-tab="history" class="${adminPage==='history'?'active':''}">전체 이전 내역</button><button type="button" data-cp-admin-tab="partners" class="${adminPage==='partners'?'active':''}">업체·파트너 관리</button></div>
+      ${adminPage==='accepted'?`<div class="cp-accepted-guide"><b>고객이 수락한 견적</b><span>고객 수락 직후 이곳에 등록됩니다. ‘예약 확정 처리’는 업체와 실제 일정 확인이 끝난 뒤에만 눌러 주세요.</span></div>`:''}
       ${adminPage==='history'?`<div class="cp-dashboard-tools"><div class="tiny">이전 내역 정렬 및 업체별 검색</div><div class="cp-sort-controls"><select id="cpAdminSort"><option value="recent" ${adminSort==='recent'?'selected':''}>최근 신청순</option><option value="oldest" ${adminSort==='oldest'?'selected':''}>오래된 신청순</option><option value="provider" ${adminSort==='provider'?'selected':''}>업체별 정리</option></select><select id="cpAdminProvider"><option value="">모든 업체</option>${providers.map(n=>`<option ${n===adminProviderFilter?'selected':''}>${esc(n)}</option>`).join('')}</select></div></div>`:''}
       <div id="cpAdminRecords">${adminPage==='partners'?'<div class="cp-empty">업체와 파트너 등록·승인 관리 화면을 불러오는 중입니다.</div>':recordsHtml}</div>
       <div id="cpAdminPartnerMount" class="cp-admin-partner-mount" ${adminPage==='partners'?'':'hidden'}></div>`;
@@ -2144,7 +2184,20 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     const oldApprovalPanel=$('cpPartnerApprovals');if(oldApprovalPanel)oldApprovalPanel.hidden=adminPage!=='partners';
   }
   function navigateMy(page){myPage=page;renderMy();$('cpMyWorkspace')?.scrollIntoView({behavior:'smooth',block:'start'});}
-  function navigateAdmin(page){adminPage=page;renderAdmin();$('cpAdminWorkspace')?.scrollIntoView({behavior:'smooth',block:'start'});}
+  function navigateAdmin(page){
+    adminPage=page;
+    if(page==='accepted'){
+      const unread=allItems().filter(isUnreadAcceptance);
+      if(unread.length){
+        const seenAt=new Date().toISOString();
+        unread.forEach(r=>{r.adminNotificationReadAt=seenAt;});
+        try{localStorage.setItem('cp_v3_requests',JSON.stringify(allItems()));}
+        catch(error){console.warn('Could not mark admin acceptance notifications as read:',error);}
+      }
+    }
+    renderAdmin();
+    $('cpAdminWorkspace')?.scrollIntoView({behavior:'smooth',block:'start'});
+  }
   function openConversation(id,mode){showModal(id,mode,'conversation');}
   function editRecord(id,mode){showModal(id,mode,'edit');}
   function updateRecordFromForm(form){
@@ -2162,6 +2215,24 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     r.cancelPreviousStatusKey=r.statusKey;r.cancelPreviousStatus=r.status;r.status='취소 확인 대기';r.statusKey='cancel';r.cancelRequestedAt=new Date().toLocaleString('ko-KR');r.messages=Array.isArray(r.messages)?r.messages:[];r.messages.push({from:'me',text:'고객이 취소를 요청했습니다. 운영자 확인 대기 중입니다.',createdAt:new Date().toISOString()});
     if(!persist())return;closeModal();myPage='cancel';refreshScreens();renderMy();
   }
+  function confirmBookingAsAdmin(id){
+    const r=findItem(id);
+    if(!r||!isAccepted(r)){alert('수락 내역을 찾을 수 없습니다.');return;}
+    if(String(r.bookingStatus||'')==='confirmed'){alert('이미 예약 확정 처리된 내역입니다.');return;}
+    if(!confirm('업체와 수거 일정이 실제로 확인되었나요? 확인된 경우에만 예약을 최종 확정해 주세요.'))return;
+    r.bookingStatus='confirmed';
+    r.status='예약 확정';
+    r.bookingConfirmedAt=new Date().toISOString();
+    r.messages=Array.isArray(r.messages)?r.messages:[];
+    r.messages.push({from:'admin',text:'운영자가 업체와 일정을 확인하고 예약을 최종 확정했습니다.',createdAt:new Date().toISOString()});
+    if(!persist())return;
+    closeModal();
+    adminPage='accepted';
+    refreshScreens();
+    renderAdmin();
+    alert('예약을 최종 확정했습니다. 고객 마이페이지에도 예약 확정 상태가 표시됩니다.');
+  }
+
   function decideCancellation(id,approved){
     const r=findItem(id);if(!r||!isCancelPending(r)){alert('취소 확인 대기 중인 요청을 찾을 수 없습니다.');return;}
     if(!confirm(approved?'취소 요청을 승인할까요? 승인된 요청은 취소 내역과 전체 이전 내역에서 확인할 수 있습니다.':'취소 요청을 반려할까요? 반려하면 기존 진행 상태로 돌아갑니다.'))return;
@@ -2185,6 +2256,7 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     else if(action==='admin-detail')openConversation(id,'admin');
     else if(action==='admin-approve-cancel')decideCancellation(id,true);
     else if(action==='admin-reject-cancel')decideCancellation(id,false);
+    else if(action==='admin-confirm-booking')confirmBookingAsAdmin(id);
     else if(action==='admin-quote'){closeModal();if(typeof window.partnerQuote==='function')window.partnerQuote(id);}
     else if(action==='accept-offer'){if(typeof window.acceptProviderQuote==='function')window.acceptProviderQuote(id,pid);}
     else if(action==='admin-refresh')renderAdmin();
@@ -2214,6 +2286,26 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     if(event.target.id==='cpSendMessageForm'){event.preventDefault();sendMessage(event.target);}
   });
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('cpUniversalModal')?.hidden)closeModal();});
+
+  function showAdminAcceptanceToast(count){
+    let toast=$('cpAdminAcceptanceToast');
+    if(!toast){toast=document.createElement('div');toast.id='cpAdminAcceptanceToast';toast.className='cp-admin-accept-toast';toast.setAttribute('role','status');document.body.appendChild(toast);}
+    toast.textContent=`새 견적 수락 ${count}건이 접수되었습니다. 관리자 페이지의 ‘수락 내역 관리’에서 확인하세요.`;
+    toast.classList.add('is-visible');
+    window.clearTimeout(window.cpAdminAcceptanceToastTimer);
+    window.cpAdminAcceptanceToastTimer=window.setTimeout(()=>toast.classList.remove('is-visible'),5500);
+  }
+  window.addEventListener('storage',event=>{
+    if(event.key!=='cp_v3_requests'||!event.newValue)return;
+    const before=new Set(allItems().filter(isAccepted).map(r=>String(r.id)));
+    let next;
+    try{next=JSON.parse(event.newValue);}catch(error){console.warn('Ignored invalid cross-tab request data:',error);return;}
+    if(!Array.isArray(next))return;
+    items=next;
+    const newlyAccepted=allItems().filter(r=>isAccepted(r)&&!before.has(String(r.id)));
+    refreshScreens();
+    if(newlyAccepted.length&&$('admin')?.classList.contains('active'))showAdminAcceptanceToast(newlyAccepted.length);
+  });
 
   function init(){
     ensureMyWorkspace();renderMy();
