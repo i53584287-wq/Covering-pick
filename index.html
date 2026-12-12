@@ -517,14 +517,14 @@ $('area').addEventListener('input',()=>{if(!window.cpSettingLocation){$('locatio
 $('date').min=new Date().toISOString().slice(0,10);applyLang();renderCompare();save();
 </script>
 <script>
-// Public customer version: hide the demonstration-only operator/partner pages.
-// These local demo screens are not a secure production admin system.
-function isAdmin(){ return false; }
-function adminLogout(){ go('home'); }
+// Prototype-only access gate. This is NOT production authentication.
+// The operator test entry sets a tab-scoped flag; production must replace this with server-side RBAC.
+function isAdmin(){ return sessionStorage.getItem('cp_demo_admin_access') === '1'; }
+function adminLogout(){ sessionStorage.removeItem('cp_demo_admin_access'); go('home'); }
 const originalGo = window.go;
 window.go = function(id){
-  if(id === 'admin' || id === 'partner'){
-    alert('운영자·파트너 화면은 일반 고객 화면에서 제공하지 않습니다.');
+  if(id === 'admin' && !isAdmin()){
+    alert('운영자센터 테스트 버튼을 통해 먼저 입장해 주세요.');
     return;
   }
   return originalGo(id);
@@ -1389,4 +1389,43 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
 })();
 
 </script>
+
+
+<!-- Access repair: restore partner navigation and provide an explicit prototype operator entry. -->
+<style id="cp-access-repair-styles">
+  .cp-admin-nav{background:#183b2f!important;color:#fff!important;border:1px solid #183b2f!important;font-weight:800!important}
+  .cp-access-note{font-size:11px!important;opacity:.8!important;margin-left:4px!important}
+</style>
+<script id="cp-access-repair-v3">
+(function(){
+  const nav=document.querySelector('.navlinks');
+  if(nav){
+    let partner=nav.querySelector('[data-page="partner"]');
+    if(!partner){partner=document.createElement('button');partner.type='button';partner.dataset.page='partner';partner.className='partnerNav';partner.textContent='파트너센터';nav.appendChild(partner);}
+    partner.onclick=()=>window.go('partner');
+    let admin=nav.querySelector('[data-cp-admin-entry]');
+    if(!admin){admin=document.createElement('button');admin.type='button';admin.dataset.cpAdminEntry='1';admin.className='cp-admin-nav';admin.textContent='운영자센터 (테스트)';nav.appendChild(admin);}
+    admin.onclick=()=>{sessionStorage.setItem('cp_demo_admin_access','1');window.go('admin');};
+  }
+  // The footer shortcuts must use the same route handler instead of bypassing page rendering.
+  window.openCpTestDesk=function(page){
+    if(page==='admin')sessionStorage.setItem('cp_demo_admin_access','1');
+    window.go(page);
+  };
+  // Normalize the final route after all older wrappers have been installed.
+  const previousGo=window.go;
+  window.go=function(id){
+    if(id==='admin' && sessionStorage.getItem('cp_demo_admin_access')!=='1'){
+      alert('운영자센터 테스트 버튼을 통해 먼저 입장해 주세요.');return;
+    }
+    previousGo(id);
+    if(id==='partner' && typeof window.renderPartner==='function')window.renderPartner();
+    if(id==='admin'){
+      if(typeof window.renderProviderAdmin==='function')window.renderProviderAdmin();
+      if(typeof window.renderAdmin==='function')window.renderAdmin();
+    }
+  };
+})();
+</script>
+
 </body></html>
