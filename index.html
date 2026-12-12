@@ -1058,22 +1058,71 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
   const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const won = n => Number(n||0).toLocaleString('ko-KR')+'원';
   const STORAGE_PROVIDERS='cp_marketplace_providers_v1';
+  // Three clearly differentiated DEMO providers. All three can quote common
+  // residential waste categories; C also demonstrates commercial-waste coverage.
+  // These are sample records only, not real partners or verified market prices.
+  const DEMO_PROVIDER_SEEDS=[
+    {id:'demo-a',name:'데모 업체 A · 생활폐기물 전문',specialty:'생활·가정 폐기물 일반 수거',areas:['아산시','모종동','배방읍','탕정면'],cats:['생활폐기물','대형폐기물','재활용품'],price:35000,services:['생활·가정 폐기물 수거','방문 수거','기본 운반'],active:true,demo:true},
+    {id:'demo-b',name:'데모 업체 B · 대형폐기물 전문',specialty:'소파·침대·장롱 등 대형 가구·가전 수거',areas:['아산시','모종동','온양동','배방읍'],cats:['생활폐기물','대형폐기물','재활용품'],price:42000,services:['대형 가구·가전 수거','실내 운반 협의','분해 작업 협의'],active:true,demo:true},
+    {id:'demo-c',name:'데모 업체 C · 사업장폐기물 전문',specialty:'사업장·다량 폐기물 및 대형 품목 수거',areas:['아산시','모종동','둔포면','배방읍'],cats:['생활폐기물','대형폐기물','재활용품','사업장폐기물'],price:50000,services:['사업장·다량 폐기물 수거','대형 품목 수거','상차·운반 협의'],active:true,demo:true}
+  ];
   let providers=[];
   try{providers=JSON.parse(localStorage.getItem(STORAGE_PROVIDERS)||'[]')}catch(e){providers=[]}
-  if(!providers.length){
-    providers=[
-      {id:'demo-a',name:'데모 수거업체 A',areas:['아산시','모종동','배방읍','탕정면'],cats:['대형폐기물','생활폐기물'],price:35000,services:['방문 수거','가구 운반'],active:true,demo:true},
-      {id:'demo-b',name:'데모 수거업체 B',areas:['아산시','모종동','온양동','배방읍'],cats:['대형폐기물','재활용품'],price:42000,services:['방문 수거','분해 작업 협의'],active:true,demo:true},
-      {id:'demo-c',name:'데모 수거업체 C',areas:['아산시','모종동','둔포면'],cats:['대형폐기물','사업장폐기물'],price:50000,services:['실내 운반','대형 가구 수거'],active:true,demo:true}
-    ]; localStorage.setItem(STORAGE_PROVIDERS,JSON.stringify(providers));
-  }
+  if(!Array.isArray(providers))providers=[];
+  let providerSeedChanged=false;
+  DEMO_PROVIDER_SEEDS.forEach(seed=>{
+    const existing=providers.find(p=>String(p.id)===seed.id);
+    if(!existing){providers.push({...seed});providerSeedChanged=true;return;}
+    // Migrate older stored A/B/C examples to the current shared-category demo setup.
+    if(existing.demo){
+      const price=Number(existing.price)>0?Number(existing.price):seed.price;
+      Object.assign(existing,{...seed,price,active:true});
+      providerSeedChanged=true;
+    }
+  });
   const saveProviders=()=>localStorage.setItem(STORAGE_PROVIDERS,JSON.stringify(providers));
+  if(providerSeedChanged || !localStorage.getItem(STORAGE_PROVIDERS))saveProviders();
+
+  const cpNorm=value=>String(value||'').replace(/\s/g,'').toLowerCase();
+  function cpProviderAreaMatches(provider,area){
+    const query=cpNorm(area);
+    if(!query)return false;
+    return (provider.areas||[]).some(a=>{const z=cpNorm(a);return z&&(query.includes(z)||z.includes(query));}) || (query.includes('아산')&&(provider.areas||[]).some(a=>cpNorm(a)==='아산시'));
+  }
+  function cpRequestMatches(provider,request){
+    return provider.active && (provider.cats||[]).includes(request.cat) && cpProviderAreaMatches(provider,request.area);
+  }
+  // Upgrade requests created by earlier versions that only contained demo A.
+  // Preserve submitted quotes; add B/C only as waiting offers with sample starting prices.
+  function cpMigrateExistingRequests(){
+    let stored=[];try{stored=JSON.parse(localStorage.getItem('cp_v3_requests')||'[]')}catch(e){stored=[];}
+    if(!Array.isArray(stored)||!stored.length)return;
+    let changed=false;
+    stored.forEach(req=>{
+      if(!req || req.statusKey==='book')return;
+      if(!Array.isArray(req.offers))req.offers=[];
+      const eligible=providers.filter(p=>p.demo&&cpRequestMatches(p,req));
+      eligible.forEach(p=>{
+        let offer=req.offers.find(o=>String(o.providerId)===String(p.id));
+        if(!offer){
+          req.offers.push({providerId:p.id,providerName:p.name,estimateFrom:Number(p.price)||0,quote:null,status:'요청 대기',services:p.services||[],specialty:p.specialty||'',demo:true});
+          changed=true;
+        }else if(offer.demo){
+          if(!offer.specialty){offer.specialty=p.specialty||'';changed=true;}
+          if(!Array.isArray(offer.services)||!offer.services.length){offer.services=p.services||[];changed=true;}
+          if(!(Number(offer.estimateFrom)>0)){offer.estimateFrom=Number(p.price)||0;changed=true;}
+        }
+      });
+    });
+    if(changed){try{localStorage.setItem('cp_v3_requests',JSON.stringify(stored));if(typeof items!=='undefined'&&Array.isArray(items))items=stored;}catch(e){console.error('demo offer migration failed',e);}}
+  }
+  cpMigrateExistingRequests();
   const originalGo=window.go;
   window.go=function(id){originalGo(id);if(id==='admin')renderProviderAdmin();if(id==='partner')renderPartner();if(id==='my')renderMy();};
 
   // Keep the marketplace positioning after the user changes the interface language.
   const marketplaceCopy={
-    ko:{hero_title:'버릴 물건만 알려주세요.<br>수거 업체 견적을 비교해 드려요.',hero_desc:'폐기물 종류와 수거 위치를 등록하면 조건에 맞는 업체를 찾고, 업체별 견적과 수거 조건을 한곳에서 비교할 수 있습니다.',hero_tagline:'업체 찾기 · 견적 비교 · 원하는 업체 선택',find_title:'수거 업체 견적 요청',find_sub:'품목과 수거 위치를 등록하면 조건에 맞는 업체에 견적 요청을 보냅니다.',btn_search:'조건에 맞는 업체 찾고 견적 요청하기',compare_title:'수거 업체 비교',compare_sub:'업체별 수거 가능 품목과 서비스 조건을 확인하고 견적을 비교하세요.',compare_notice:'실제 제휴 업체가 등록되기 전에는 데모 업체만 표시됩니다. 데모 업체와 가격은 실제 업체·견적이 아닙니다.',j2:'조건에 맞는 업체에 견적 요청',j2d:'지역과 품목에 맞는 수거 업체에 한 번에 견적을 요청합니다.',j3:'원하는 업체 선택',j3d:'업체가 제출한 가격과 서비스 조건을 비교하고 예약을 진행합니다.'},
+    ko:{hero_title:'버릴 물건만 알려주세요.<br>수거 업체 견적을 비교해 드려요.',hero_desc:'폐기물 종류와 수거 위치를 등록하면 조건에 맞는 업체를 찾고, 업체별 견적과 수거 조건을 한곳에서 비교할 수 있습니다.',hero_tagline:'업체 찾기 · 견적 비교 · 원하는 업체 선택',find_title:'수거 업체 견적 요청',find_sub:'품목과 수거 위치를 등록하면 조건에 맞는 업체에 견적 요청을 보냅니다.',btn_search:'조건에 맞는 업체 찾고 견적 요청하기',compare_title:'수거 업체 비교',compare_sub:'업체별 수거 가능 품목과 서비스 조건을 확인하고 견적을 비교하세요.',compare_notice:'A·B·C는 비교 화면 확인을 위한 예시 업체입니다. 생활·대형·재활용 등 공통 취급 품목은 세 업체를 함께 비교하며, C는 사업장폐기물 분야도 예시로 포함합니다. 업체명과 가격은 실제 제휴·견적이 아닙니다.',j2:'조건에 맞는 업체에 견적 요청',j2d:'지역과 품목에 맞는 수거 업체에 한 번에 견적을 요청합니다.',j3:'원하는 업체 선택',j3d:'업체가 제출한 가격과 서비스 조건을 비교하고 예약을 진행합니다.'},
     en:{hero_title:'Tell us what you need removed.<br>Compare collection provider quotes.',hero_desc:'Enter the item and pickup location. We find matching providers so you can compare their quotes and service conditions in one place.',hero_tagline:'Find providers · Compare quotes · Choose your provider',find_title:'Request collection quotes',find_sub:'Enter the item and pickup location to request quotes from matching providers.',btn_search:'Find matching providers and request quotes',compare_title:'Compare collection providers',compare_sub:'Compare accepted items, service conditions and provider quotes.',compare_notice:'Demo providers appear until real partners are registered. Demo names and prices are not real providers or quotes.',j2:'Request quotes from matching providers',j2d:'Send one request to providers that match your location and item.',j3:'Choose your preferred provider',j3d:'Compare submitted prices and service conditions, then proceed to booking.'}
   };
   Object.keys(I18N).forEach(k=>{if(I18N[k])Object.assign(I18N[k],marketplaceCopy[k]||marketplaceCopy.en);});
@@ -1112,11 +1161,13 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     const area=$('area').value.trim(),cat=$('waste').value,amount=Math.max(1,Number($('amount').value)||1),unit=$('unit').value;
     if(!area){alert('수거 지역을 입력해 주세요.');return;}
     const normalized=area.replace(/\s/g,'');
-    const matches=providers.filter(p=>p.active&&p.cats.includes(cat)&&p.areas.some(a=>normalized.includes(a.replace(/\s/g,''))||a.replace(/\s/g,'').includes(normalized)));
-    const req={id:Date.now(),name:$('detail').value.trim()||cat,cat,area, userType:$('userType').value,amount,unit,date:$('date').value,time:$('time').value,detail:$('detail').value,photoName:$('photo').files?.[0]?.name||'',status:'업체 견적 요청 중',statusKey:'wait',quote:null,offers:matches.map(p=>({providerId:p.id,providerName:p.name,estimateFrom:Math.round(p.price),quote:null,status:'요청 대기',services:p.services||[],demo:!!p.demo})),messages:[{from:'system',text:`조건에 맞는 업체 ${matches.length}곳에 견적 요청을 생성했습니다.`}],created:new Date().toLocaleString('ko-KR')};
+    // Refresh provider data so partner registrations made earlier in this browser are visible.
+    try{const latest=JSON.parse(localStorage.getItem(STORAGE_PROVIDERS)||'[]');if(Array.isArray(latest)){providers=latest;DEMO_PROVIDER_SEEDS.forEach(seed=>{if(!providers.some(p=>String(p.id)===seed.id))providers.push({...seed});});}}catch(e){}
+    const matches=providers.filter(p=>cpRequestMatches(p,{cat,area}));
+    const req={id:Date.now(),name:$('detail').value.trim()||cat,cat,area, userType:$('userType').value,amount,unit,date:$('date').value,time:$('time').value,detail:$('detail').value,photoName:$('photo').files?.[0]?.name||'',status:'업체 견적 요청 중',statusKey:'wait',quote:null,offers:matches.map(p=>({providerId:p.id,providerName:p.name,estimateFrom:Math.round(p.price),quote:null,status:'요청 대기',services:p.services||[],specialty:p.specialty||'',demo:!!p.demo})),messages:[{from:'system',text:`조건에 맞는 업체 ${matches.length}곳에 견적 요청을 생성했습니다.`}],created:new Date().toLocaleString('ko-KR')};
     items.unshift(req);save();
     $('findResult').classList.remove('hide');
-    $('findCards').innerHTML=`<div class="card" style="margin-bottom:12px"><span class="pill">견적 요청 생성</span><h3>${matches.length}개 업체를 찾았습니다.</h3><p>${esc(area)} · ${esc(cat)} · ${amount}${esc(unit)}</p><p class="tiny">아래 예상 시작가는 업체 데이터에 등록된 기준입니다. 업체의 최종 견적과 다를 수 있습니다.</p></div>`+(matches.length?matches.map(p=>`<div class="card provider"><div><span class="pill">${p.demo?'데모 업체':'등록 업체'}</span><h3>${esc(p.name)}</h3><p>${esc(p.services.join(' · ')||'수거 서비스')}</p><div class="meta"><span class="tiny">가능 지역: ${esc(p.areas.join(', '))}</span><span class="tiny">취급: ${esc(p.cats.join(', '))}</span></div></div><div><div class="price">${won(p.price)}~</div><div class="tiny">등록된 예상 시작가</div><span class="status wait">견적 요청 대기</span></div></div>`).join(''):`<div class="card empty"><b>현재 조건에 맞는 등록 업체가 없습니다.</b>지역 또는 품목을 바꾸거나, 업체 등록 후 다시 검색해 주세요.</div>`)+`<div class="actions"><button onclick="go('my');openDetail(${req.id})">내 견적 요청 확인</button></div>`;
+    $('findCards').innerHTML=`<div class="card" style="margin-bottom:12px"><span class="pill">견적 요청 생성</span><h3>${matches.length}개 업체를 찾았습니다.</h3><p>${esc(area)} · ${esc(cat)} · ${amount}${esc(unit)}</p><p class="tiny">아래 예상 시작가는 업체 데이터에 등록된 기준입니다. 업체의 최종 견적과 다를 수 있습니다.</p></div>`+(matches.length?matches.map(p=>`<div class="card provider"><div><span class="pill">${p.demo?'데모 업체':'등록 업체'}</span><h3>${esc(p.name)}</h3><p>${esc(p.specialty||p.services.join(' · ')||'수거 서비스')}</p><p class=\"tiny\">${esc(p.services.join(' · ')||'수거 서비스')}</p><div class="meta"><span class="tiny">가능 지역: ${esc(p.areas.join(', '))}</span><span class="tiny">취급: ${esc(p.cats.join(', '))}</span></div></div><div><div class="price">${won(p.price)}~</div><div class="tiny">등록된 예상 시작가</div><span class="status wait">견적 요청 대기</span></div></div>`).join(''):`<div class="card empty"><b>현재 조건에 맞는 등록 업체가 없습니다.</b>지역 또는 품목을 바꾸거나, 업체 등록 후 다시 검색해 주세요.</div>`)+`<div class="actions"><button onclick="go('my');openDetail(${req.id})">내 견적 요청 확인</button></div>`;
     go('find');$('findResult').classList.remove('hide');
   };
 
@@ -1138,8 +1189,8 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
   // Keep quote confirmation tied to a chosen provider.
   window.confirmBooking=function(id){const r=items.find(x=>x.id===id);if(!r)return;if(!r.selectedProviderId){alert('먼저 업체별 견적에서 원하는 업체를 선택해 주세요.');return;}if(!confirm('선택한 업체로 예약을 진행할까요?'))return;r.status='예약 요청';r.statusKey='book';r.messages.push({from:'me',text:`${r.selectedProviderName} 업체로 예약 요청`});save();openDetail(id);};
   // Expose only compact provider records to the AI chat; the Worker must treat these as unverified operator data.
-  window.cpGetProviderMatches=function(location,category){const q=String(location||'').replace(/\s/g,'');return providers.filter(p=>p.active&&(!category||p.cats.includes(category))&&(!q||p.areas.some(a=>q.includes(a.replace(/\s/g,''))||a.replace(/\s/g,'').includes(q)))).slice(0,12).map(p=>({name:p.name,areas:p.areas,categories:p.cats,startingPrice:p.price,services:p.services,demo:!!p.demo}));};
-  window.renderCompare=function(){const el=$('compareCards');if(!el)return;const cat=window.catFilter||'전체';const list=providers.filter(p=>p.active&&(cat==='전체'||p.cats.includes(cat)));el.innerHTML=list.length?list.map(p=>`<div class=\"card provider\"><div><span class=\"pill\">${p.demo?'데모 업체':'등록 업체'}</span><h3>${esc(p.name)}</h3><p>${esc((p.services||[]).join(' · '))}</p><div class=\"meta\"><span class=\"tiny\">지역: ${esc(p.areas.join(', '))}</span><span class=\"tiny\">품목: ${esc(p.cats.join(', '))}</span></div></div><div><div class=\"price\">${won(p.price)}~</div><div class=\"tiny\">업체 등록 시작가</div></div></div>`).join(''):`<div class=\"card empty\">해당 분류에 등록된 업체가 없습니다.</div>`;};
+  window.cpGetProviderMatches=function(location,category){const q=String(location||'').replace(/\s/g,'');try{const latest=JSON.parse(localStorage.getItem(STORAGE_PROVIDERS)||'[]');if(Array.isArray(latest))providers=latest;}catch(e){};return providers.filter(p=>p.active&&(!category||p.cats.includes(category))&&(!q||p.areas.some(a=>q.includes(a.replace(/\s/g,''))||a.replace(/\s/g,'').includes(q)))).slice(0,12).map(p=>({name:p.name,areas:p.areas,categories:p.cats,startingPrice:p.price,services:p.services,specialty:p.specialty||'',demo:!!p.demo}));};
+  window.renderCompare=function(){const el=$('compareCards');if(!el)return;try{const latest=JSON.parse(localStorage.getItem(STORAGE_PROVIDERS)||'[]');if(Array.isArray(latest))providers=latest;}catch(e){};const cat=window.catFilter||'전체';const list=providers.filter(p=>p.active&&(cat==='전체'||p.cats.includes(cat)));el.innerHTML=list.length?list.map(p=>`<div class=\"card provider\"><div><span class=\"pill\">${p.demo?'예시 업체':'등록 업체'}</span><h3>${esc(p.name)}</h3><p><b>${esc(p.specialty||'수거 서비스')}</b></p><p>${esc((p.services||[]).join(' · '))}</p><div class=\"meta\"><span class=\"tiny\">지역: ${esc(p.areas.join(', '))}</span><span class=\"tiny\">품목: ${esc(p.cats.join(', '))}</span></div></div><div><div class=\"price\">${won(p.price)}~</div><div class=\"tiny\">업체 등록 시작가</div></div></div>`).join(''):`<div class=\"card empty\">해당 분류에 등록된 업체가 없습니다.</div>`;};
   // The demo operator and partner screens are intentionally reachable only through explicit test links.
   window.openCpTestDesk=function(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='admin')renderProviderAdmin();if(page==='partner')renderPartner();window.scrollTo({top:0,behavior:'smooth'});};
   const foot=document.querySelector('.footer');if(foot){foot.insertAdjacentHTML('beforeend',`<div class=\"actions\" style=\"justify-content:center;margin-top:14px\"><button class=\"light mini\" onclick=\"openCpTestDesk('admin')\">운영자 데이터 관리 (테스트)</button><button class=\"linebtn mini\" onclick=\"openCpTestDesk('partner')\">업체 견적 회신 (테스트)</button></div><p class=\"tiny\">테스트용 관리 화면이며 실제 로그인·권한 보호 기능은 아직 연결되지 않았습니다.</p>`);}
