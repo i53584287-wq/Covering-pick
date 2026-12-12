@@ -1428,4 +1428,179 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
 })();
 </script>
 
+
+<!-- Quote acceptance repair v4: bind every operator quote to a provider and accept the selected provider's offer. -->
+<script id="cp-quote-acceptance-repair-v4">
+(function(){
+  'use strict';
+  const byId = (id) => document.getElementById(id);
+  const getRequests = () => (typeof items !== 'undefined' && Array.isArray(items)) ? items : [];
+  const saveAll = () => { try { if (typeof save === 'function') save(); } catch (e) { console.error('COVERING PICK save failed', e); } };
+  const money = (v) => Number(v || 0).toLocaleString('ko-KR') + '원';
+
+  // Old operator quotes were stored on the request only. If exactly one provider
+  // was addressed, safely attach that legacy amount to its only matching offer.
+  function attachSingleLegacyQuote(req){
+    if(!req || !Array.isArray(req.offers) || req.offers.length !== 1) return false;
+    const offer=req.offers[0];
+    if(!offer.quote && Number(req.quote)>0){
+      offer.quote=Number(req.quote);
+      offer.status='견적 회신';
+      offer.quoteDetails=offer.quoteDetails||{base:Number(req.quote),labor:0,transport:0,disposal:0,extra:0,discount:0,total:Number(req.quote),note:'기존 운영자 회신 견적(상세 항목 미분리)'};
+      req.status='업체 견적 회신 도착';
+      req.statusKey='quote';
+      return true;
+    }
+    return false;
+  }
+
+  // Operator center: a quote must be associated with the provider that submitted it.
+  // For multiple matches the operator explicitly chooses the provider before entering a price.
+  window.partnerQuote=function(requestId){
+    const req=getRequests().find(x=>Number(x.id)===Number(requestId));
+    if(!req){alert('견적 요청을 찾을 수 없습니다.');return;}
+    if(!Array.isArray(req.offers) || !req.offers.length){
+      alert('이 요청에는 연결된 업체가 없습니다. 먼저 업체 데이터를 등록하고 고객이 새 견적 요청을 보내야 합니다.');
+      return;
+    }
+    const options=req.offers.map((o,i)=>`${i+1}. ${o.providerName}${o.quote?' (기존 견적 '+money(o.quote)+')':' (견적 미회신)'}`).join('\n');
+    let offer=req.offers[0];
+    if(req.offers.length>1){
+      const raw=prompt('어느 업체 명의로 견적을 회신할까요? 번호를 입력해 주세요.\n'+options,'1');
+      if(raw===null)return;
+      const idx=Number(raw)-1;
+      if(!Number.isInteger(idx)||idx<0||idx>=req.offers.length){alert('업체 번호를 올바르게 선택해 주세요.');return;}
+      offer=req.offers[idx];
+    }
+    const rawPrice=prompt(`${offer.providerName} 업체의 견적 금액(원)을 입력해 주세요.` , offer.quote?String(offer.quote):String(offer.estimateFrom||''));
+    if(rawPrice===null)return;
+    const amount=Number(String(rawPrice).replace(/[ ,원]/g,''));
+    if(!Number.isFinite(amount)||amount<1){alert('1원 이상의 금액을 숫자로 입력해 주세요.');return;}
+    offer.quote=Math.round(amount);
+    offer.status='견적 회신';
+    offer.quoteDetails=offer.quoteDetails||{base:Math.round(amount),labor:0,transport:0,disposal:0,extra:0,discount:0,total:Math.round(amount),note:'운영자 등록 견적'};
+    offer.quoteDetails.total=Math.round(amount);
+    offer.quoteDetails.submittedAt=new Date().toISOString();
+    req.status=`${offer.providerName} 견적 회신 도착`;
+    req.statusKey='quote';
+    if(req.offers.length===1) req.quote=Math.round(amount);
+    req.messages=req.messages||[];
+    req.messages.push({from:'partner',text:`${offer.providerName} 업체가 ${money(amount)}의 견적을 회신했습니다.`});
+    saveAll();
+    if(typeof window.renderAdmin==='function')window.renderAdmin();
+    alert(`${offer.providerName} 업체 명의로 견적을 회신했습니다. 고객은 업체별 견적에서 해당 업체를 선택해 수락할 수 있습니다.`);
+  };
+
+  window.acceptProviderQuote=function(requestId,providerId){
+    const req=getRequests().find(x=>Number(x.id)===Number(requestId));
+    if(!req){alert('견적 요청을 찾을 수 없습니다.');return;}
+    attachSingleLegacyQuote(req);
+    const offer=(req.offers||[]).find(x=>String(x.providerId)===String(providerId));
+    if(!offer || !(Number(offer.quote)>0)){
+      alert('이 업체가 아직 견적을 회신하지 않았습니다.');
+      return;
+    }
+    if(!confirm(`${offer.providerName} 업체의 견적 ${money(offer.quote)}을(를) 수락하고 예약 요청을 보낼까요?`))return;
+    req.selectedProviderId=offer.providerId;
+    req.selectedProviderName=offer.providerName;
+    req.selectedQuoteDetails=offer.quoteDetails||null;
+    req.quote=Number(offer.quote);
+    req.status='견적 수락 · 업체 예약 확인 대기';
+    req.statusKey='book';
+    req.bookingStatus='requested';
+    offer.selected=true;
+    req.messages=req.messages||[];
+    req.messages.push({from:'me',text:`${offer.providerName} 업체의 ${money(offer.quote)} 견적을 수락하고 예약을 요청했습니다. 업체의 최종 예약 확인을 기다리고 있습니다.`});
+    saveAll();
+    if(typeof window.openDetail==='function')window.openDetail(requestId);
+    alert('견적을 수락하고 업체에 예약 요청을 보냈습니다. 업체의 최종 확인 전까지 상태는 예약 확인 대기입니다.');
+  };
+
+  // Compatibility for the older generic accept button. A single quoted provider is
+  // selected automatically; with several offers, open the comparison so the customer
+  // can choose the exact provider instead of receiving a dead-end error.
+  window.confirmBooking=function(requestId){
+    const req=getRequests().find(x=>Number(x.id)===Number(requestId));
+    if(!req){alert('견적 요청을 찾을 수 없습니다.');return;}
+    attachSingleLegacyQuote(req);
+    const quoted=(req.offers||[]).filter(o=>Number(o.quote)>0);
+    if(req.selectedProviderId){
+      const selected=quoted.find(o=>String(o.providerId)===String(req.selectedProviderId));
+      if(selected)return window.acceptProviderQuote(requestId,selected.providerId);
+    }
+    if(quoted.length===1)return window.acceptProviderQuote(requestId,quoted[0].providerId);
+    if(quoted.length>1){
+      if(typeof window.openDetail==='function')window.openDetail(requestId);
+      const panel=byId('myDetail');
+      const notice=document.createElement('div');notice.className='notice cp-choose-quote-notice';
+      notice.innerHTML='<b>수락할 업체를 선택해 주세요.</b><br>아래 업체별 견적 카드에서 원하는 업체의 “이 견적 수락”을 눌러 주세요.';
+      if(panel)panel.prepend(notice);
+      return;
+    }
+    if(Number(req.quote)>0 && (!req.offers || !req.offers.length)){
+      alert('이 견적은 업체 정보와 연결되어 있지 않습니다. 운영자센터에서 실제 업체를 지정해 다시 견적을 회신해 주세요.');
+      return;
+    }
+    alert('아직 업체가 견적을 회신하지 않았습니다.');
+  };
+
+  // Replace the former two-step "choose provider, then accept" control with one
+  // unambiguous action on each individual quote card.
+  const previousOpenDetail=window.openDetail;
+  if(typeof previousOpenDetail==='function'){
+    window.openDetail=function(id){
+      const req=getRequests().find(x=>Number(x.id)===Number(id));
+      if(req)attachSingleLegacyQuote(req);
+      previousOpenDetail(id);
+      const box=byId('myDetail');
+      if(!box||!req)return;
+      const offerPanel=[...box.querySelectorAll('.section.card')].find(el=>el.querySelector('h3')?.textContent.includes('업체별 견적 비교'));
+      if(offerPanel){
+        offerPanel.querySelectorAll('button[onclick]').forEach(button=>{
+          const raw=button.getAttribute('onclick')||'';
+          const match=raw.match(/chooseOffer\((\d+)\s*,\s*'([^']+)'\)/);
+          if(!match)return;
+          const rid=Number(match[1]),pid=match[2];
+          button.removeAttribute('onclick');
+          button.textContent='이 견적 수락';
+          button.onclick=()=>window.acceptProviderQuote(rid,pid);
+        });
+      }
+      // In a multi-provider quote request, keep the generic action from looking like
+      // it can accept an unspecified provider.
+      const quoteCount=(req.offers||[]).filter(o=>Number(o.quote)>0).length;
+      if(quoteCount>1){
+        box.querySelectorAll('button[onclick*="confirmBooking"]').forEach(button=>{
+          button.textContent='업체별 견적 비교';
+          button.onclick=()=>offerPanel?.scrollIntoView({behavior:'smooth',block:'center'});
+          button.removeAttribute('onclick');
+        });
+      }
+    };
+  }
+
+  // On My Page, route quote status to the detail comparison instead of the old
+  // request-level accept button.
+  const previousRenderMy=window.renderMy;
+  if(typeof previousRenderMy==='function'){
+    window.renderMy=function(){
+      previousRenderMy();
+      const list=byId('myList');if(!list)return;
+      list.querySelectorAll('button[onclick*="confirmBooking"]').forEach(button=>{
+        const raw=button.getAttribute('onclick')||'';
+        const m=raw.match(/confirmBooking\((\d+)\)/);if(!m)return;
+        const id=Number(m[1]);
+        button.textContent='업체별 견적 비교';
+        button.removeAttribute('onclick');
+        button.onclick=()=>window.openDetail(id);
+      });
+    };
+  }
+
+  // Ensure the customer's page is refreshed when returning from the operator/partner desk.
+  const prevGo=window.go;
+  if(typeof prevGo==='function')window.go=function(id){prevGo(id);if(id==='my'&&typeof window.renderMy==='function')window.renderMy();};
+})();
+</script>
+
 </body></html>
