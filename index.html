@@ -455,7 +455,7 @@ function save(){localStorage.setItem('cp_v3_requests',JSON.stringify(items));ren
 function statusLabel(r){return r.status}
 function renderMy(){let q=$('mySearch')?.value?.toLowerCase()||'',list=items.filter(r=>(filter==='전체'||r.statusKey===filter)&&(`${r.name} ${r.cat} ${r.area}`).toLowerCase().includes(q));$('statAll').textContent=items.length;$('statWait').textContent=items.filter(x=>x.statusKey==='wait').length;$('statQuote').textContent=items.filter(x=>x.statusKey==='quote').length;$('statBook').textContent=items.filter(x=>x.statusKey==='book').length;let el=$('myList');if(!list.length){el.innerHTML=`<div class="empty"><b>${t('no_requests')}</b><button onclick="go('find')">${t('go_find')}</button></div>`}else el.innerHTML=list.map(r=>`<div class="provider" style="border-bottom:1px solid var(--line);padding:10px 0"><div><h3>${esc(r.name)} · ${esc(r.cat)}</h3><p>${esc(r.area)} · ${r.amount}${esc(r.unit)} · ${esc(r.created)}</p><span class="status ${r.statusKey==='wait'?'wait':r.statusKey==='cancel'?'gray':''}">${esc(statusLabel(r))}</span>${r.quote?` <b style="color:var(--green)">${Number(r.quote).toLocaleString()}원</b>`:''}</div><div class="actions"><button class="light mini" onclick="openDetail(${r.id})">${t('detail')}</button><button class="linebtn mini" onclick="quickMessage(${r.id})">${t('msg')}</button>${r.statusKey==='quote'?`<button class="mini" onclick="confirmBooking(${r.id})">${t('confirm')}</button>`:''}</div></div>`).join('')}
 document.querySelectorAll('#myTabs button').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('#myTabs button').forEach(x=>x.classList.toggle('active',x===b));renderMy()});
-function openDetail(id){let r=items.find(x=>x.id===id);if(!r)return;activeId=id;let box=$('myDetail');box.classList.remove('hide');box.innerHTML=`<div class="head"><div><span class="pill">REQUEST #${String(id).slice(-5)}</span><h2>${esc(r.name)} · ${esc(r.cat)}</h2></div><button class="light mini" onclick="closeDetail()">${t('close')}</button></div><div class="stepbar"><span class="on"></span><span class="${r.statusKey!=='wait'?'on':''}"></span><span class="${r.statusKey==='book'?'on':''}"></span></div><div class="split"><div><h3>신청 정보</h3><p>${esc(r.area)} · ${esc(r.userType)} · ${r.amount}${esc(r.unit)}</p><p>희망일: ${esc(r.date||'미정')} / ${esc(r.time)}</p><p>상세: ${esc(r.detail||'입력 내용 없음')}</p><p>${t('quote_amount')}: <b>${r.quote?Number(r.quote).toLocaleString()+'원':t('no_quote')}</b></p><span class="status">${esc(r.status)}</span><div class="actions">${r.statusKey==='quote'?`<button onclick="confirmBooking(${id})">${t('confirm')}</button>`:''}<button class="light mini" onclick="reschedule(${id})">${t('reschedule')}</button><button class="danger mini" onclick="cancelRequest(${id})">${t('cancel')}</button><button class="linebtn mini" onclick="editRequest(${id})">신청 정보 수정</button></div></div><div><h3>${t('msg')}</h3><div class="chat">${r.messages.map(m=>`<div class="bubble ${m.from}"><small>${m.from==='me'?'고객':m.from==='partner'?'업체':'안내'}</small>${esc(m.text)}</div>`).join('')}</div><div class="actions"><input id="messageText" placeholder="${t('msg_prompt')}" style="flex:1;min-width:130px"><button onclick="sendMessage(${id})">${t('msg')}</button></div></div></div>`}
+function openDetail(id){let r=items.find(x=>String(x.id)===String(id));if(!r)return;activeId=id;let box=$('myDetail');box.classList.remove('hide');box.innerHTML=`<div class="head"><div><span class="pill">REQUEST #${String(id).slice(-5)}</span><h2>${esc(r.name)} · ${esc(r.cat)}</h2></div><button class="light mini" onclick="closeDetail()">${t('close')}</button></div><div class="stepbar"><span class="on"></span><span class="${r.statusKey!=='wait'?'on':''}"></span><span class="${r.statusKey==='book'?'on':''}"></span></div><div class="split"><div><h3>신청 정보</h3><p>${esc(r.area)} · ${esc(r.userType)} · ${r.amount}${esc(r.unit)}</p><p>희망일: ${esc(r.date||'미정')} / ${esc(r.time)}</p><p>상세: ${esc(r.detail||'입력 내용 없음')}</p><p>${t('quote_amount')}: <b>${r.quote?Number(r.quote).toLocaleString()+'원':t('no_quote')}</b></p><span class="status">${esc(r.status)}</span><div class="actions">${r.statusKey==='quote'?`<button onclick="confirmBooking(${id})">${t('confirm')}</button>`:''}<button class="light mini" onclick="reschedule(${id})">${t('reschedule')}</button><button class="danger mini" onclick="cancelRequest(${id})">${t('cancel')}</button><button class="linebtn mini" onclick="editRequest(${id})">신청 정보 수정</button></div></div><div><h3>${t('msg')}</h3><div class="chat">${r.messages.map(m=>`<div class="bubble ${m.from}"><small>${m.from==='me'?'고객':m.from==='partner'?'업체':'안내'}</small>${esc(m.text)}</div>`).join('')}</div><div class="actions"><input id="messageText" placeholder="${t('msg_prompt')}" style="flex:1;min-width:130px"><button onclick="sendMessage(${id})">${t('msg')}</button></div></div></div>`}
 function closeDetail(){$('myDetail').classList.add('hide')}
 function sendMessage(id){let v=$('messageText').value.trim();if(!v)return;items.find(x=>x.id===id).messages.push({from:'me',text:v});save();openDetail(id)}
 function quickMessage(id){openDetail(id);setTimeout(()=>$('messageText')?.focus(),30)}
@@ -475,7 +475,7 @@ function cancelRequest(id){
   save();openDetail(id)
 }
 function editRequest(id){let r=items.find(x=>x.id===id),d=prompt('상세 내용을 수정하세요.',r.detail||'');if(d===null)return;r.detail=d;r.messages.push({from:'me',text:'신청 상세 정보 수정: '+d});save();openDetail(id)}
-function renderPartner(){let fresh=items.filter(x=>x.statusKey==='wait').length,quotes=items.filter(x=>x.statusKey==='quote').length,books=items.filter(x=>x.statusKey==='book').length,changes=items.filter(x=>['cancel','change'].includes(x.statusKey)).length;$('pNew').textContent=fresh;$('pQuote').textContent=quotes;$('pBook').textContent=books;$('pCancel').textContent=changes;let f=$('partnerFilter')?.value||'전체',list=items.filter(x=>f==='전체'||x.statusKey===f);$('partnerList').innerHTML=list.length?list.map(r=>`<div class="provider" style="border-bottom:1px solid var(--line);padding:10px 0"><div><h3>${esc(r.name)} · #${String(r.id).slice(-5)}</h3><p>${esc(r.area)} · ${esc(r.cat)} · ${r.amount}${esc(r.unit)} · ${esc(r.date||'미정')}</p><span class="status">${esc(r.status)}</span></div><div class="actions"><button class="light mini" onclick="partnerReply(${r.id})">${t('reply')}</button><button class="mini" onclick="partnerQuote(${r.id})">${t('quote_reply')}</button><button class="linebtn mini" onclick="partnerSetStatus(${r.id})">처리 상태</button></div></div>`).join(''):`<div class="empty">${t('empty_partner')}</div>`}
+function renderPartner(){if(!$('pNew')||!$('pQuote')||!$('pBook')||!$('pCancel')||!$('partnerList'))return;let fresh=items.filter(x=>x.statusKey==='wait').length,quotes=items.filter(x=>x.statusKey==='quote').length,books=items.filter(x=>x.statusKey==='book').length,changes=items.filter(x=>['cancel','change'].includes(x.statusKey)).length;$('pNew').textContent=fresh;$('pQuote').textContent=quotes;$('pBook').textContent=books;$('pCancel').textContent=changes;let f=$('partnerFilter')?.value||'전체',list=items.filter(x=>f==='전체'||x.statusKey===f);$('partnerList').innerHTML=list.length?list.map(r=>`<div class="provider" style="border-bottom:1px solid var(--line);padding:10px 0"><div><h3>${esc(r.name)} · #${String(r.id).slice(-5)}</h3><p>${esc(r.area)} · ${esc(r.cat)} · ${r.amount}${esc(r.unit)} · ${esc(r.date||'미정')}</p><span class="status">${esc(r.status)}</span></div><div class="actions"><button class="light mini" onclick="partnerReply(${r.id})">${t('reply')}</button><button class="mini" onclick="partnerQuote(${r.id})">${t('quote_reply')}</button><button class="linebtn mini" onclick="partnerSetStatus(${r.id})">처리 상태</button></div></div>`).join(''):`<div class="empty">${t('empty_partner')}</div>`}
 function partnerReply(id){let v=prompt(t('reply_prompt'));if(!v?.trim())return;let r=items.find(x=>x.id===id);r.messages.push({from:'partner',text:v});r.status=t('status_answer');r.statusKey='answer';save()}
 function partnerQuote(id){let v=prompt(t('quote_prompt'));if(v===null)return;let n=Number(v);if(!n||n<1){alert('1원 이상 숫자를 입력해 주세요.');return}let r=items.find(x=>x.id===id);r.quote=Math.round(n);r.status=t('status_quote');r.statusKey='quote';r.messages.push({from:'partner',text:t('status_quote')+': '+n.toLocaleString()+'원'});save()}
 function partnerSetStatus(id){let r=items.find(x=>x.id===id),v=prompt('처리 상태 입력: 수거 준비 중 / 수거 진행 중 / 수거 완료',r.status);if(!v)return;r.status=v;r.statusKey='progress';r.messages.push({from:'partner',text:'처리 상태 업데이트: '+v});save()}
@@ -1124,7 +1124,7 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
   const baseRenderMy=window.renderMy;
   window.renderMy=function(){baseRenderMy();const list=$('myList');if(!list)return;items.forEach(r=>{const el=[...list.querySelectorAll('button')].find(b=>(b.getAttribute('onclick')||'').includes(`openDetail(${r.id})`));if(el&&r.offers?.length){const parent=el.closest('.provider');if(parent){const note=document.createElement('div');note.className='tiny';note.textContent=`업체 ${r.offers.length}곳 요청 · 견적 회신 ${r.offers.filter(o=>o.quote).length}곳`;parent.firstElementChild.appendChild(note);}}});};
   const baseOpenDetail=window.openDetail;
-  window.openDetail=function(id){baseOpenDetail(id);const r=items.find(x=>x.id===id);if(!r)return;const box=$('myDetail');if(!box||!r.offers?.length)return;const offers=document.createElement('div');offers.className='section card';offers.innerHTML=`<h3>업체별 견적 비교</h3><p class="tiny">업체가 회신한 금액을 비교하고 원하는 업체를 선택하세요. 회신 전 금액은 예상 시작가입니다.</p>`+r.offers.map(o=>`<div class="provider" style="border-bottom:1px solid var(--line);padding:12px 0"><div><b>${esc(o.providerName)} ${o.demo?'<span class="pill gold">데모</span>':''}</b><p>${esc((o.services||[]).join(' · '))}</p><span class="status ${o.quote?'':'wait'}">${o.quote?'견적 회신 완료':'회신 대기'}</span></div><div><div class="price">${o.quote?won(o.quote):won(o.estimateFrom)+'~'}</div><div class="tiny">${o.quote?'업체 제출 견적':'예상 시작가'}</div>${o.quote?`<button class="mini" onclick="chooseOffer(${r.id},'${esc(o.providerId)}')">이 업체 선택</button>`:''}</div></div>`).join('');box.appendChild(offers);};
+  window.openDetail=function(id){baseOpenDetail(id);const r=items.find(x=>String(x.id)===String(id));if(!r)return;const box=$('myDetail');if(!box||!r.offers?.length)return;const offers=document.createElement('div');offers.className='section card';offers.innerHTML=`<h3>업체별 견적 비교</h3><p class="tiny">업체가 회신한 금액을 비교하고 원하는 업체를 선택하세요. 회신 전 금액은 예상 시작가입니다.</p>`+r.offers.map(o=>`<div class="provider" style="border-bottom:1px solid var(--line);padding:12px 0"><div><b>${esc(o.providerName)} ${o.demo?'<span class="pill gold">데모</span>':''}</b><p>${esc((o.services||[]).join(' · '))}</p><span class="status ${o.quote?'':'wait'}">${o.quote?'견적 회신 완료':'회신 대기'}</span></div><div><div class="price">${o.quote?won(o.quote):won(o.estimateFrom)+'~'}</div><div class="tiny">${o.quote?'업체 제출 견적':'예상 시작가'}</div>${o.quote?`<button class="mini" onclick="chooseOffer(${r.id},'${esc(o.providerId)}')">이 업체 선택</button>`:''}</div></div>`).join('');box.appendChild(offers);};
   window.chooseOffer=function(requestId,providerId){const r=items.find(x=>x.id===requestId),o=r?.offers?.find(x=>x.providerId===providerId);if(!r||!o||!o.quote){alert('업체가 실제 견적을 회신한 뒤 선택할 수 있습니다.');return;}r.selectedProviderId=providerId;r.selectedProviderName=o.providerName;r.quote=o.quote;r.status='업체 선택 완료';r.statusKey='quote';r.messages.push({from:'me',text:`${o.providerName} 업체를 선택했습니다. 견적 ${won(o.quote)}`});save();openDetail(requestId);};
 
   // Partner desk: each provider can respond to a request with its own quote.
@@ -1361,7 +1361,7 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     if(!req||!offer){alert('요청 정보를 찾을 수 없습니다. 페이지를 새로고침한 뒤 다시 확인해 주세요.');return;}
     const get=k=>card.querySelector(`[data-q="${k}"]`)?.value?.trim()||'';
     const details={base,labor,transport,disposal,extra,discount,total,pickupDate:get('pickupDate'),validUntil:get('validUntil'),included:get('included'),note:get('note'),taxIncluded:profile.taxIncluded,submittedAt:new Date().toISOString()};
-    offer.quote=total;offer.quoteDetails=details;offer.status='견적 회신';req.status='업체 견적 회신 도착';req.statusKey='answer';req.messages=req.messages||[];req.messages.push({from:'partner',text:`${profile.displayName} 업체가 총 ${won(total)}의 상세 견적을 회신했습니다.`});
+    offer.quote=total;offer.quoteDetails=details;offer.status='견적 회신';req.status='업체 견적 도착 · 고객 선택 대기';req.statusKey='quote';req.quote=(req.offers||[]).filter(x=>Number(x.quote)>0).length===1?total:null;req.messages=req.messages||[];req.messages.push({from:'partner',text:`${profile.displayName} 업체가 총 ${won(total)}의 상세 견적을 회신했습니다.`});
     write('cp_v3_requests',stored);if(typeof items!=='undefined'&&Array.isArray(items)){items=stored;try{save()}catch{}}
     alert('상세 견적을 회신했습니다. 같은 브라우저의 고객 마이페이지 비교 화면에서 확인할 수 있습니다.');renderPartner();
   }
@@ -1429,78 +1429,202 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
 </script>
 
 
-<!-- Quote acceptance repair v4: bind every operator quote to a provider and accept the selected provider's offer. -->
-<script id="cp-quote-acceptance-repair-v4">
+<!-- COVERING PICK quote flow v5: stable delegated actions and one customer-side state flow. -->
+<style id="cp-quote-flow-v5-style">
+#myList .cp-my-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+#myList .cp-my-actions button{min-height:38px}
+.cp-v5-comparison{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:18px}
+.cp-v5-offer{border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0;background:var(--card,#fff)}
+.cp-v5-offer.is-selected{border:2px solid var(--green);background:#f2faf5}
+.cp-v5-offer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.cp-v5-offer-price{font-size:23px;font-weight:900;color:var(--green);margin:8px 0 2px}
+.cp-v5-offer-meta{font-size:12px;color:var(--muted,#64748b);line-height:1.65;margin-top:8px}
+.cp-v5-offer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cp-v5-wait{display:inline-block;padding:6px 9px;border-radius:9px;background:#fff5df;color:#8a5a00;font-size:12px;font-weight:700}
+.cp-v5-selected{display:inline-block;padding:7px 10px;border-radius:9px;background:#e7f6ed;color:#176b4b;font-size:12px;font-weight:800}
+.cp-v5-quote-detail{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;line-height:1.7;color:var(--muted,#64748b)}
+</style>
+<script id="cp-quote-flow-v5">
 (function(){
   'use strict';
-  const byId = (id) => document.getElementById(id);
-  const getRequests = () => (typeof items !== 'undefined' && Array.isArray(items)) ? items : [];
-  const saveAll = () => { try { if (typeof save === 'function') save(); } catch (e) { console.error('COVERING PICK save failed', e); } };
-  const money = (v) => Number(v || 0).toLocaleString('ko-KR') + '원';
+  const $ = id => document.getElementById(id);
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const won = value => Number(value || 0).toLocaleString('ko-KR') + '원';
+  const getItems = () => (typeof items !== 'undefined' && Array.isArray(items)) ? items : [];
+  const findRequest = id => getItems().find(r => String(r.id) === String(id));
+  let activeFilter = '전체';
+  const UI={
+    ko:{detail:'상세 / 대화',compare:'업체별 견적 비교',compareCount:'업체별 견적 비교 ({n})',accept:'견적 수락',acceptOne:'이 견적 수락하기',noRequests:'아직 등록된 요청이 없습니다.',noFiltered:'해당 상태의 신청 내역이 없습니다.',newRequest:'새 견적 요청',quoteArrived:'업체 견적 도착 · {n}곳 회신',bookWait:'견적 수락 · 업체 예약 확인 대기',requestReceived:'견적 요청 접수',requestCount:'요청 업체 {a}곳 · 견적 회신 {b}곳',selectedProvider:'선택 업체',quoteTitle:'업체별 견적 비교',quoteSub:'실제 견적을 회신한 업체의 가격과 작업 조건을 비교한 뒤 원하는 업체의 견적을 수락하세요.',responses:'{a}/{b}곳 회신',actualPrice:'업체 제출 견적',estimatePrice:'등록된 예상 시작가',included:'포함 작업',pickupDate:'수거 가능일',validUntil:'견적 유효일',extraCondition:'추가 조건',vat:'부가세',vatIn:'포함',vatOut:'별도',vatUnknown:'업체 확인 필요',waiting:'업체 견적 회신 대기',selected:'선택한 업체 · 예약 확인 대기',notSelected:'선택되지 않은 견적',acceptedTitle:'견적 수락이 저장됐습니다.',acceptedMessage:'업체가 예약을 최종 확인하면 예약이 확정됩니다.',requestNotFound:'견적 요청을 찾을 수 없습니다. 마이페이지를 새로고침해 주세요.',offerNotQuoted:'해당 업체가 아직 견적을 회신하지 않았습니다.',alreadySelected:'이미 선택한 업체입니다. 업체의 예약 확인을 기다리고 있습니다.',alreadyBooked:'이미 다른 업체의 견적을 수락해 예약 확인 중입니다.',confirmAccept:'{name} 업체의 {price} 견적을 수락하고 예약 요청을 보낼까요?',saveError:'견적 상태를 저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.',noConnected:'연결된 업체가 없습니다. 고객이 새 견적 요청을 만들거나 업체를 먼저 연결해야 합니다.'},
+    en:{detail:'Details / chat',compare:'Compare provider quotes',compareCount:'Compare provider quotes ({n})',accept:'Accept quote',acceptOne:'Accept this quote',noRequests:'No quote requests yet.',noFiltered:'No requests in this status.',newRequest:'New quote request',quoteArrived:'Quotes received from {n} provider(s)',bookWait:'Quote accepted · Awaiting provider confirmation',requestReceived:'Request received',requestCount:'Providers requested: {a} · Quotes received: {b}',selectedProvider:'Selected provider',quoteTitle:'Compare provider quotes',quoteSub:'Compare submitted prices and service conditions, then accept the quote you prefer.',responses:'{a}/{b} replied',actualPrice:'Provider quote',estimatePrice:'Registered starting estimate',included:'Included work',pickupDate:'Pickup date',validUntil:'Quote valid until',extraCondition:'Additional conditions',vat:'VAT',vatIn:'Included',vatOut:'Excluded',vatUnknown:'Please confirm with provider',waiting:'Waiting for provider quote',selected:'Selected · Awaiting booking confirmation',notSelected:'Not selected',acceptedTitle:'Your quote acceptance was saved.',acceptedMessage:'The booking will be confirmed once the provider approves it.',requestNotFound:'Request not found. Refresh My Page and try again.',offerNotQuoted:'This provider has not submitted a quote yet.',alreadySelected:'This provider is already selected. Waiting for booking confirmation.',alreadyBooked:'A different provider has already been selected for this request.',confirmAccept:'Accept {name}’s quote of {price} and send a booking request?',saveError:'Could not save the quote status. Check your browser storage.',noConnected:'No provider is linked to this request yet.'},
+    zh:{detail:'详情 / 对话',compare:'比较各服务商报价',compareCount:'比较各服务商报价（{n}）',accept:'接受报价',acceptOne:'接受此报价',noRequests:'暂无报价申请。',noFiltered:'此状态下没有申请。',newRequest:'新建报价申请',quoteArrived:'已收到 {n} 家 업체报价',bookWait:'已接受报价 · 等待 업체确认',requestReceived:'已收到申请',requestCount:'已请求 {a} 家 업체 · 已回复 {b} 家',selectedProvider:'已选 업체',quoteTitle:'服务商报价比较',quoteSub:'比较 업체提交的价格和服务条件，然后接受合适的报价。',responses:'已回复 {a}/{b} 家',actualPrice:'服务商正式报价',estimatePrice:'登记的预估起价',included:'包含服务',pickupDate:'可收运日期',validUntil:'报价有效期',extraCondition:'附加条件',vat:'增值税',vatIn:'含税',vatOut:'不含税',vatUnknown:'请向服务商确认',waiting:'等待服务商报价',selected:'已选择 · 等待预约确认',notSelected:'未选择',acceptedTitle:'报价接受已保存。',acceptedMessage:'服务商最终确认后，预约即告确定。',requestNotFound:'找不到申请，请刷新页面后重试。',offerNotQuoted:'该 업체尚未提交报价。',alreadySelected:'该 업체已被选择，正在等待确认。',alreadyBooked:'此申请已接受另一家 업체的报价。',confirmAccept:'接受 {name} 的 {price} 报价并发送预约请求吗？',saveError:'保存失败，请检查浏览器存储。',noConnected:'此申请尚未关联服务商。'},
+    ja:{detail:'詳細 / チャット',compare:'業者の見積もりを比較',compareCount:'業者の見積もりを比較（{n}）',accept:'見積もりを承諾',acceptOne:'この見積もりを承諾',noRequests:'見積もり依頼はまだありません。',noFiltered:'この状態の依頼はありません。',newRequest:'新しい見積もり依頼',quoteArrived:'{n}社から見積もりが届きました',bookWait:'見積もり承諾済み · 業者確認待ち',requestReceived:'依頼受付済み',requestCount:'依頼先 {a}社 · 見積もり回答 {b}社',selectedProvider:'選択した業者',quoteTitle:'業者別見積もり比較',quoteSub:'業者の価格と作業条件を比較し、希望する見積もりを承諾してください。',responses:'{a}/{b}社回答',actualPrice:'業者提出見積もり',estimatePrice:'登録された参考開始価格',included:'含まれる作業',pickupDate:'回収可能日',validUntil:'見積もり有効期限',extraCondition:'追加条件',vat:'消費税',vatIn:'税込',vatOut:'税別',vatUnknown:'業者に確認してください',waiting:'業者の見積もり回答待ち',selected:'選択済み · 予約確認待ち',notSelected:'未選択',acceptedTitle:'見積もりの承諾を保存しました。',acceptedMessage:'業者が最終確認すると予約が確定します。',requestNotFound:'依頼が見つかりません。ページを更新してください。',offerNotQuoted:'この業者はまだ見積もりを提出していません。',alreadySelected:'選択済みです。業者の確認をお待ちください。',alreadyBooked:'この依頼では別の業者の見積もりが既に承諾されています。',confirmAccept:'{name} の {price} の見積もりを承諾し、予約を依頼しますか？',saveError:'保存できませんでした。ブラウザーの保存領域を確認してください。',noConnected:'この依頼には業者が関連付けられていません。'},
+    vi:{detail:'Chi tiết / trò chuyện',compare:'So sánh báo giá nhà cung cấp',compareCount:'So sánh báo giá ({n})',accept:'Chấp nhận báo giá',acceptOne:'Chấp nhận báo giá này',noRequests:'Chưa có yêu cầu báo giá.',noFiltered:'Không có yêu cầu ở trạng thái này.',newRequest:'Yêu cầu báo giá mới',quoteArrived:'Đã nhận báo giá từ {n} đơn vị',bookWait:'Đã chấp nhận báo giá · Chờ đơn vị xác nhận',requestReceived:'Đã nhận yêu cầu',requestCount:'Đã gửi {a} đơn vị · Đã phản hồi {b}',selectedProvider:'Đơn vị đã chọn',quoteTitle:'So sánh báo giá từng đơn vị',quoteSub:'So sánh giá và điều kiện dịch vụ rồi chấp nhận báo giá phù hợp.',responses:'Đã phản hồi {a}/{b}',actualPrice:'Báo giá của đơn vị',estimatePrice:'Giá khởi điểm đã đăng ký',included:'Công việc bao gồm',pickupDate:'Ngày thu gom',validUntil:'Báo giá có hiệu lực đến',extraCondition:'Điều kiện bổ sung',vat:'VAT',vatIn:'Đã gồm',vatOut:'Chưa gồm',vatUnknown:'Vui lòng xác nhận',waiting:'Đang chờ báo giá',selected:'Đã chọn · Chờ xác nhận đặt lịch',notSelected:'Chưa chọn',acceptedTitle:'Đã lưu việc chấp nhận báo giá.',acceptedMessage:'Lịch sẽ được xác nhận sau khi đơn vị chốt.',requestNotFound:'Không tìm thấy yêu cầu. Vui lòng tải lại trang.',offerNotQuoted:'Đơn vị này chưa gửi báo giá.',alreadySelected:'Đơn vị này đã được chọn. Đang chờ xác nhận.',alreadyBooked:'Yêu cầu này đã chấp nhận báo giá từ đơn vị khác.',confirmAccept:'Chấp nhận báo giá {price} của {name} và gửi yêu cầu đặt lịch?',saveError:'Không thể lưu trạng thái. Hãy kiểm tra bộ nhớ trình duyệt.',noConnected:'Yêu cầu này chưa được liên kết với đơn vị nào.'},
+    fil:{detail:'Detalye / chat',compare:'Ihambing ang mga quote ng provider',compareCount:'Ihambing ang mga quote ({n})',accept:'Tanggapin ang quote',acceptOne:'Tanggapin ang quote na ito',noRequests:'Wala pang quote request.',noFiltered:'Walang request sa status na ito.',newRequest:'Bagong quote request',quoteArrived:'May quote mula sa {n} provider',bookWait:'Tinanggap ang quote · Naghihintay ng kumpirmasyon',requestReceived:'Natanggap ang request',requestCount:'Na-request: {a} provider · Sumagot: {b}',selectedProvider:'Napiling provider',quoteTitle:'Paghahambing ng quote ng provider',quoteSub:'Ihambing ang presyo at kundisyon ng serbisyo bago tanggapin ang quote.',responses:'Sumagot ang {a}/{b}',actualPrice:'Quote ng provider',estimatePrice:'Nakalistang panimulang tantiya',included:'Kasamang gawain',pickupDate:'Petsa ng pickup',validUntil:'Valid hanggang',extraCondition:'Karagdagang kundisyon',vat:'VAT',vatIn:'Kasama',vatOut:'Hindi kasama',vatUnknown:'Kumpirmahin sa provider',waiting:'Naghihintay ng quote',selected:'Napili · Naghihintay ng kumpirmasyon',notSelected:'Hindi napili',acceptedTitle:'Nai-save ang pagtanggap sa quote.',acceptedMessage:'Makukumpirma ang booking kapag inaprubahan ng provider.',requestNotFound:'Hindi makita ang request. I-refresh ang page.',offerNotQuoted:'Hindi pa nagsusumite ng quote ang provider na ito.',alreadySelected:'Napili na ang provider na ito. Naghihintay ng kumpirmasyon.',alreadyBooked:'May quote nang tinanggap mula sa ibang provider.',confirmAccept:'Tanggapin ang quote na {price} mula sa {name} at magpadala ng booking request?',saveError:'Hindi ma-save ang status. Suriin ang browser storage.',noConnected:'Walang provider na nakakabit sa request na ito.'},
+    my:{detail:'အသေးစိတ် / စကားပြော',compare:'ဝန်ဆောင်မှုပေးသူ ဈေးနှုန်းနှိုင်းယှဉ်',compareCount:'ဈေးနှုန်းနှိုင်းယှဉ် ({n})',accept:'ဈေးနှုန်းလက်ခံ',acceptOne:'ဤဈေးနှုန်းကို လက်ခံ',noRequests:'ဈေးနှုန်းတောင်းဆိုမှု မရှိသေးပါ။',noFiltered:'ဤအခြေအနေတွင် တောင်းဆိုမှုမရှိပါ။',newRequest:'ဈေးနှုန်းတောင်းဆိုမှုအသစ်',quoteArrived:'ဝန်ဆောင်မှုပေးသူ {n} ဦးထံမှ ဈေးနှုန်းရရှိ',bookWait:'ဈေးနှုန်းလက်ခံပြီး · အတည်ပြုချက်စောင့်ဆိုင်း',requestReceived:'တောင်းဆိုမှုလက်ခံရရှိ',requestCount:'တောင်းဆိုထားသူ {a} ဦး · ပြန်ကြားသူ {b} ဦး',selectedProvider:'ရွေးချယ်ထားသောဝန်ဆောင်မှုပေးသူ',quoteTitle:'ဝန်ဆောင်မှုပေးသူအလိုက် ဈေးနှုန်းနှိုင်းယှဉ်',quoteSub:'ဈေးနှုန်းနှင့် ဝန်ဆောင်မှုအခြေအနေများကို နှိုင်းယှဉ်ပြီး လက်ခံပါ။',responses:'ပြန်ကြားမှု {a}/{b}',actualPrice:'တင်ပြထားသောဈေးနှုန်း',estimatePrice:'မှတ်ပုံတင်ထားသော ခန့်မှန်းအစဈေး',included:'ပါဝင်သောအလုပ်',pickupDate:'သိမ်းဆည်းမည့်ရက်',validUntil:'ဈေးနှုန်းသက်တမ်း',extraCondition:'အပိုအခြေအနေ',vat:'VAT',vatIn:'ပါဝင်',vatOut:'မပါဝင်',vatUnknown:'အတည်ပြုပါ',waiting:'ဈေးနှုန်းပြန်ကြားရန် စောင့်ဆိုင်းနေသည်',selected:'ရွေးချယ်ပြီး · အတည်ပြုချက်စောင့်ဆိုင်း',notSelected:'မရွေးချယ်ရသေး',acceptedTitle:'ဈေးနှုန်းလက်ခံမှုကို သိမ်းဆည်းပြီးပါပြီ။',acceptedMessage:'ဝန်ဆောင်မှုပေးသူ အတည်ပြုပြီးပါက ကြိုတင်မှာယူမှု အတည်ပြုပါမည်။',requestNotFound:'တောင်းဆိုမှုမတွေ့ပါ။ စာမျက်နှာကို ပြန်ဖွင့်ပါ။',offerNotQuoted:'ဤဝန်ဆောင်မှုပေးသူထံမှ ဈေးနှုန်းမရသေးပါ။',alreadySelected:'ရွေးချယ်ပြီးဖြစ်သည်။ အတည်ပြုချက်ကို စောင့်ပါ။',alreadyBooked:'အခြားဝန်ဆောင်မှုပေးသူ၏ ဈေးနှုန်းကို လက်ခံပြီးဖြစ်သည်။',confirmAccept:'{name} ၏ {price} ဈေးနှုန်းကို လက်ခံပြီး ကြိုတင်မှာယူမှုတောင်းဆိုမလား။',saveError:'သိမ်းဆည်း၍မရပါ။ Browser storage ကို စစ်ဆေးပါ။',noConnected:'ဤတောင်းဆိုမှုတွင် ဝန်ဆောင်မှုပေးသူ မချိတ်ဆက်ရသေးပါ။'},
+    uz:{detail:'Tafsilot / chat',compare:'Ijrochilar narxlarini solishtirish',compareCount:'Narxlarni solishtirish ({n})',accept:'Narxni qabul qilish',acceptOne:'Ushbu narxni qabul qilish',noRequests:'Hozircha so‘rovlar yo‘q.',noFiltered:'Bu holatda so‘rov yo‘q.',newRequest:'Yangi narx so‘rovi',quoteArrived:'{n} ta ijrochidan narx taklifi keldi',bookWait:'Narx qabul qilindi · Ijrochi tasdig‘i kutilmoqda',requestReceived:'So‘rov qabul qilindi',requestCount:'So‘rov yuborildi: {a} · Javob berdi: {b}',selectedProvider:'Tanlangan ijrochi',quoteTitle:'Ijrochilar narxlarini solishtirish',quoteSub:'Narx va xizmat shartlarini solishtirib, kerakli taklifni qabul qiling.',responses:'Javoblar {a}/{b}',actualPrice:'Ijrochi taklifi',estimatePrice:'Ro‘yxatdagi boshlang‘ich taxminiy narx',included:'Kiritilgan ishlar',pickupDate:'Olib ketish sanasi',validUntil:'Taklif amal qilish muddati',extraCondition:'Qo‘shimcha shartlar',vat:'QQS',vatIn:'Kiritilgan',vatOut:'Kiritilmagan',vatUnknown:'Ijrochidan aniqlang',waiting:'Ijrochi taklifi kutilmoqda',selected:'Tanlandi · Tasdiq kutilmoqda',notSelected:'Tanlanmadi',acceptedTitle:'Taklifni qabul qilish saqlandi.',acceptedMessage:'Ijrochi tasdiqlagach, buyurtma yakunlanadi.',requestNotFound:'So‘rov topilmadi. Sahifani yangilang.',offerNotQuoted:'Bu ijrochi hali narx taklif qilmagan.',alreadySelected:'Bu ijrochi tanlangan. Tasdiq kutilmoqda.',alreadyBooked:'Boshqa ijrochining taklifi allaqachon qabul qilingan.',confirmAccept:'{name} ijrochisining {price} taklifini qabul qilib, buyurtma yuborasizmi?',saveError:'Saqlab bo‘lmadi. Brauzer xotirasini tekshiring.',noConnected:'Bu so‘rovga ijrochi ulanmagan.'},
+    hi:{detail:'विवरण / चैट',compare:'सेवा प्रदाताओं के अनुमान की तुलना',compareCount:'अनुमानों की तुलना ({n})',accept:'अनुमान स्वीकार करें',acceptOne:'यह अनुमान स्वीकार करें',noRequests:'अभी कोई अनुरोध नहीं है।',noFiltered:'इस स्थिति में कोई अनुरोध नहीं है।',newRequest:'नया अनुमान अनुरोध',quoteArrived:'{n} प्रदाताओं से अनुमान प्राप्त हुए',bookWait:'अनुमान स्वीकार · प्रदाता की पुष्टि लंबित',requestReceived:'अनुरोध प्राप्त',requestCount:'अनुरोध भेजे: {a} · उत्तर मिले: {b}',selectedProvider:'चुना गया प्रदाता',quoteTitle:'प्रदाता-वार अनुमान तुलना',quoteSub:'कीमत और सेवा शर्तों की तुलना करके पसंदीदा अनुमान स्वीकार करें।',responses:'उत्तर {a}/{b}',actualPrice:'प्रदाता का दिया अनुमान',estimatePrice:'पंजीकृत शुरुआती अनुमान',included:'शामिल कार्य',pickupDate:'पिकअप तिथि',validUntil:'अनुमान की वैधता',extraCondition:'अतिरिक्त शर्तें',vat:'GST/VAT',vatIn:'शामिल',vatOut:'शामिल नहीं',vatUnknown:'प्रदाता से पुष्टि करें',waiting:'प्रदाता के अनुमान की प्रतीक्षा',selected:'चयनित · बुकिंग पुष्टि लंबित',notSelected:'चयनित नहीं',acceptedTitle:'अनुमान स्वीकार करना सहेज लिया गया।',acceptedMessage:'प्रदाता की अंतिम पुष्टि के बाद बुकिंग तय होगी।',requestNotFound:'अनुरोध नहीं मिला। पेज रीफ़्रेश करें।',offerNotQuoted:'इस प्रदाता ने अभी अनुमान नहीं दिया है।',alreadySelected:'यह प्रदाता पहले ही चुना जा चुका है। पुष्टि की प्रतीक्षा करें।',alreadyBooked:'इस अनुरोध के लिए दूसरे प्रदाता का अनुमान स्वीकार किया जा चुका है।',confirmAccept:'क्या आप {name} का {price} अनुमान स्वीकार करके बुकिंग अनुरोध भेजना चाहते हैं?',saveError:'स्थिति सहेजी नहीं जा सकी। ब्राउज़र स्टोरेज जाँचें।',noConnected:'इस अनुरोध से कोई प्रदाता जुड़ा नहीं है।'},
+    ne:{detail:'विवरण / कुराकानी',compare:'सेवा प्रदायकका मूल्य तुलना',compareCount:'मूल्य तुलना ({n})',accept:'मूल्य स्वीकार गर्नुहोस्',acceptOne:'यो मूल्य स्वीकार गर्नुहोस्',noRequests:'अहिलेसम्म कुनै अनुरोध छैन।',noFiltered:'यो अवस्थामा अनुरोध छैन।',newRequest:'नयाँ मूल्य अनुरोध',quoteArrived:'{n} प्रदायकबाट मूल्य प्राप्त भयो',bookWait:'मूल्य स्वीकार भयो · प्रदायकको पुष्टि पर्खँदै',requestReceived:'अनुरोध प्राप्त भयो',requestCount:'अनुरोध पठाइयो: {a} · जवाफ: {b}',selectedProvider:'छानिएको प्रदायक',quoteTitle:'प्रदायकअनुसार मूल्य तुलना',quoteSub:'मूल्य र सेवाका सर्त तुलना गरेर उपयुक्त प्रस्ताव स्वीकार गर्नुहोस्।',responses:'जवाफ {a}/{b}',actualPrice:'प्रदायकको प्रस्ताव',estimatePrice:'दर्ता गरिएको सुरुवाती अनुमान',included:'समावेश काम',pickupDate:'सङ्कलन मिति',validUntil:'प्रस्तावको म्याद',extraCondition:'थप सर्त',vat:'VAT',vatIn:'समावेश',vatOut:'समावेश छैन',vatUnknown:'प्रदायकसँग पुष्टि गर्नुहोस्',waiting:'प्रदायकको प्रस्ताव पर्खँदै',selected:'छानियो · बुकिङ पुष्टि पर्खँदै',notSelected:'छानिएको छैन',acceptedTitle:'मूल्य स्वीकार गरिएको सुरक्षित भयो।',acceptedMessage:'प्रदायकले अन्तिम पुष्टि गरेपछि बुकिङ पक्का हुन्छ।',requestNotFound:'अनुरोध भेटिएन। पृष्ठ रिफ्रेस गर्नुहोस्।',offerNotQuoted:'यस प्रदायकले अझै मूल्य दिएको छैन।',alreadySelected:'यो प्रदायक पहिले नै छानिएको छ। पुष्टि पर्खनुहोस्।',alreadyBooked:'अर्को प्रदायकको प्रस्ताव पहिले नै स्वीकार गरिएको छ।',confirmAccept:'के तपाईं {name} को {price} प्रस्ताव स्वीकार गरी बुकिङ अनुरोध पठाउन चाहनुहुन्छ?',saveError:'सुरक्षित गर्न सकिएन। ब्राउजर स्टोरेज जाँच गर्नुहोस्।',noConnected:'यस अनुरोधसँग कुनै प्रदायक जोडिएको छैन।'}
+  };
+  const tx=key=>{const code=(typeof lang!=='undefined'&&UI[lang])?lang:'ko';return UI[code][key]||UI.ko[key]||key;};
+  const fill=(s,values)=>Object.keys(values).reduce((out,k)=>out.replaceAll('{'+k+'}',String(values[k])),s);
+  let lastOpenedRequestId = null;
 
-  // Old operator quotes were stored on the request only. If exactly one provider
-  // was addressed, safely attach that legacy amount to its only matching offer.
-  function attachSingleLegacyQuote(req){
-    if(!req || !Array.isArray(req.offers) || req.offers.length !== 1) return false;
+  function quoteOffers(req){
+    return (req && Array.isArray(req.offers) ? req.offers : []).filter(o => Number(o.quote) > 0);
+  }
+  function attachLegacySingleQuote(req){
+    if(!req || !Array.isArray(req.offers) || req.offers.length !== 1) return;
     const offer=req.offers[0];
-    if(!offer.quote && Number(req.quote)>0){
+    if(!Number(offer.quote) && Number(req.quote)>0){
       offer.quote=Number(req.quote);
       offer.status='견적 회신';
-      offer.quoteDetails=offer.quoteDetails||{base:Number(req.quote),labor:0,transport:0,disposal:0,extra:0,discount:0,total:Number(req.quote),note:'기존 운영자 회신 견적(상세 항목 미분리)'};
-      req.status='업체 견적 회신 도착';
-      req.statusKey='quote';
-      return true;
+      offer.quoteDetails=offer.quoteDetails || {base:Number(req.quote),labor:0,transport:0,disposal:0,extra:0,discount:0,total:Number(req.quote),note:'이전 버전에서 회신된 견적'};
     }
-    return false;
   }
+  function effectiveStatus(req){
+    if(req.statusKey==='book') return 'book';
+    if(quoteOffers(req).length) return 'quote';
+    return req.statusKey || 'wait';
+  }
+  function persistRequests(){
+    try{
+      localStorage.setItem('cp_v3_requests', JSON.stringify(getItems()));
+    }catch(error){
+      console.error('COVERING PICK request save failed', error);
+      alert(tx('saveError'));
+      return false;
+    }
+    // Refresh the screens without calling the old save() routine, which invoked
+    // a retired partner renderer and could throw after the data had been written.
+    try{ if(typeof window.renderMy==='function') window.renderMy(); }catch(error){ console.error('renderMy refresh',error); }
+    try{
+      if(typeof window.renderPartner==='function' && $('partner')?.classList.contains('active')) window.renderPartner();
+    }catch(error){ console.error('renderPartner refresh',error); }
+    try{
+      if(typeof window.renderAdmin==='function' && $('admin')?.classList.contains('active')) window.renderAdmin();
+    }catch(error){ console.error('renderAdmin refresh',error); }
+    return true;
+  }
+  function requestLabel(req){
+    const n=quoteOffers(req).length;
+    if(req.statusKey==='book') return tx('bookWait');
+    if(n) return fill(tx('quoteArrived'),{n});
+    return req.status || tx('requestReceived');
+  }
+  function stat(id,value){const node=$(id);if(node)node.textContent=String(value);}
 
-  // Operator center: a quote must be associated with the provider that submitted it.
-  // For multiple matches the operator explicitly chooses the provider before entering a price.
-  window.partnerQuote=function(requestId){
-    const req=getRequests().find(x=>Number(x.id)===Number(requestId));
-    if(!req){alert('견적 요청을 찾을 수 없습니다.');return;}
-    if(!Array.isArray(req.offers) || !req.offers.length){
-      alert('이 요청에는 연결된 업체가 없습니다. 먼저 업체 데이터를 등록하고 고객이 새 견적 요청을 보내야 합니다.');
+  // Replace list rendering so every request with matched providers has a live,
+  // delegated comparison action, including requests whose older status was "answer".
+  window.renderMy=function(){
+    const all=getItems();
+    const query=($('mySearch')?.value || '').trim().toLowerCase();
+    const enriched=all.map(req=>{attachLegacySingleQuote(req);return req;});
+    const statusOf=req=>effectiveStatus(req);
+    const filtered=enriched.filter(req=>{
+      const s=statusOf(req);
+      const statusMatch=activeFilter==='전체' || s===activeFilter || (activeFilter==='answer' && req.statusKey==='answer' && !quoteOffers(req).length);
+      const textMatch=!query || `${req.name||''} ${req.cat||''} ${req.area||''} ${req.detail||''}`.toLowerCase().includes(query);
+      return statusMatch && textMatch;
+    });
+    stat('statAll',all.length);
+    stat('statWait',all.filter(r=>statusOf(r)==='wait').length);
+    stat('statAnswer',all.filter(r=>r.statusKey==='answer' && !quoteOffers(r).length).length);
+    stat('statQuote',all.filter(r=>quoteOffers(r).length>0).length);
+    stat('statBook',all.filter(r=>r.statusKey==='book').length);
+    const list=$('myList');if(!list)return;
+    if(!filtered.length){
+      list.innerHTML=`<div class="empty"><b>${esc(activeFilter==='전체'?tx('noRequests'):tx('noFiltered'))}</b><button type="button" data-cp-action="new-request">${esc(tx('newRequest'))}</button></div>`;
       return;
     }
-    const options=req.offers.map((o,i)=>`${i+1}. ${o.providerName}${o.quote?' (기존 견적 '+money(o.quote)+')':' (견적 미회신)'}`).join('\n');
-    let offer=req.offers[0];
-    if(req.offers.length>1){
-      const raw=prompt('어느 업체 명의로 견적을 회신할까요? 번호를 입력해 주세요.\n'+options,'1');
-      if(raw===null)return;
-      const idx=Number(raw)-1;
-      if(!Number.isInteger(idx)||idx<0||idx>=req.offers.length){alert('업체 번호를 올바르게 선택해 주세요.');return;}
-      offer=req.offers[idx];
-    }
-    const rawPrice=prompt(`${offer.providerName} 업체의 견적 금액(원)을 입력해 주세요.` , offer.quote?String(offer.quote):String(offer.estimateFrom||''));
-    if(rawPrice===null)return;
-    const amount=Number(String(rawPrice).replace(/[ ,원]/g,''));
-    if(!Number.isFinite(amount)||amount<1){alert('1원 이상의 금액을 숫자로 입력해 주세요.');return;}
-    offer.quote=Math.round(amount);
-    offer.status='견적 회신';
-    offer.quoteDetails=offer.quoteDetails||{base:Math.round(amount),labor:0,transport:0,disposal:0,extra:0,discount:0,total:Math.round(amount),note:'운영자 등록 견적'};
-    offer.quoteDetails.total=Math.round(amount);
-    offer.quoteDetails.submittedAt=new Date().toISOString();
-    req.status=`${offer.providerName} 견적 회신 도착`;
-    req.statusKey='quote';
-    if(req.offers.length===1) req.quote=Math.round(amount);
-    req.messages=req.messages||[];
-    req.messages.push({from:'partner',text:`${offer.providerName} 업체가 ${money(amount)}의 견적을 회신했습니다.`});
-    saveAll();
-    if(typeof window.renderAdmin==='function')window.renderAdmin();
-    alert(`${offer.providerName} 업체 명의로 견적을 회신했습니다. 고객은 업체별 견적에서 해당 업체를 선택해 수락할 수 있습니다.`);
+    list.innerHTML=filtered.map(req=>{
+      const offers=Array.isArray(req.offers)?req.offers:[];
+      const quoted=quoteOffers(req);
+      const s=statusOf(req);
+      const statusClass=s==='wait'?'wait':s==='cancel'||s==='declined'?'gray':'';
+      const actions=`<div class="cp-my-actions">
+        <button type="button" class="light mini" data-cp-action="detail" data-rid="${esc(req.id)}">${esc(tx('detail'))}</button>
+        ${offers.length?`<button type="button" class="mini" data-cp-action="compare" data-rid="${esc(req.id)}">${esc(quoted.length?fill(tx('compareCount'),{n:quoted.length}):tx('compare'))}</button>`:''}
+        ${quoted.length===1 && req.statusKey!=='book'?`<button type="button" class="linebtn mini" data-cp-action="accept-one" data-rid="${esc(req.id)}" data-pid="${esc(quoted[0].providerId)}">${esc(tx('accept'))}</button>`:''}
+      </div>`;
+      return `<article class="provider cp-my-request" data-request-id="${esc(req.id)}" style="border-bottom:1px solid var(--line);padding:12px 0">
+        <div><h3>${esc(req.name||req.cat||'폐기물 수거 요청')} · ${esc(req.cat||'분류 미지정')}</h3>
+        <p>${esc(req.area||'위치 미입력')} · ${esc(req.amount??1)}${esc(req.unit||'개')} · ${esc(req.created||'')}</p>
+        <span class="status ${statusClass}">${esc(requestLabel(req))}</span>
+        ${offers.length?`<div class="tiny" style="margin-top:6px">${fill(tx('requestCount'),{a:offers.length,b:quoted.length})}</div>`:''}
+        ${req.statusKey==='book' && req.selectedProviderName?`<div class="tiny" style="margin-top:5px">${esc(tx('selectedProvider'))}: ${esc(req.selectedProviderName)} · ${won(req.quote)}</div>`:''}
+        </div>${actions}</article>`;
+    }).join('');
   };
 
-  window.acceptProviderQuote=function(requestId,providerId){
-    const req=getRequests().find(x=>Number(x.id)===Number(requestId));
-    if(!req){alert('견적 요청을 찾을 수 없습니다.');return;}
-    attachSingleLegacyQuote(req);
-    const offer=(req.offers||[]).find(x=>String(x.providerId)===String(providerId));
-    if(!offer || !(Number(offer.quote)>0)){
-      alert('이 업체가 아직 견적을 회신하지 않았습니다.');
-      return;
+  function renderComparison(req){
+    const box=$('myDetail');if(!box || !req)return;
+    // Remove comparison panels left by older versions before adding the single v5 panel.
+    box.querySelectorAll('.cp-v5-comparison').forEach(el=>el.remove());
+    box.querySelectorAll('.section.card').forEach(el=>{
+      const heading=el.querySelector('h3,h2');
+      const text=heading?.textContent?.trim()||'';
+      if(text.includes('업체별 견적 비교') || text.includes('업체 상세 견적 내역')) el.remove();
+    });
+    box.querySelectorAll('.notice').forEach(el=>{
+      if((el.textContent||'').includes('견적 확인') || (el.textContent||'').includes('수락할 업체를 선택')) el.remove();
+    });
+    if(!Array.isArray(req.offers) || !req.offers.length) return;
+    const quoted=quoteOffers(req);
+    const panel=document.createElement('section');
+    panel.id='cpQuoteComparison';
+    panel.className='section card cp-v5-comparison';
+    const cards=req.offers.map(offer=>{
+      const isQuoted=Number(offer.quote)>0;
+      const selected=String(req.selectedProviderId||'')===String(offer.providerId) && req.statusKey==='book';
+      const details=offer.quoteDetails||{};
+      const amount=isQuoted?Number(offer.quote):Number(offer.estimateFrom||0);
+      const priceLabel=isQuoted?tx('actualPrice'):tx('estimatePrice');
+      const breakdown=isQuoted?`<div class="cp-v5-quote-detail">
+        <div>기본 수거 ${won(details.base||offer.quote)} · 인건비 ${won(details.labor)} · 운반 ${won(details.transport)} · 처리 ${won(details.disposal)} · 추가 작업 ${won(details.extra)} · 할인 ${won(details.discount)}</div>
+        <div>${esc(tx('included'))}: ${esc(details.included||offer.services?.join(' · ')||'-')}</div>
+        <div>${esc(tx('pickupDate'))}: ${esc(details.pickupDate||'협의')} · ${esc(tx('validUntil'))}: ${esc(details.validUntil||'미지정')}</div>
+        ${details.note?`<div>${esc(tx('extraCondition'))}: ${esc(details.note)}</div>`:''}
+        <div>${esc(tx('vat'))}: ${esc(details.taxIncluded===true?tx('vatIn'):details.taxIncluded===false?tx('vatOut'):tx('vatUnknown'))}</div>
+      </div>`:'';
+      const action=selected?`<span class="cp-v5-selected">${esc(tx('selected'))}</span>`:
+        (isQuoted && req.statusKey!=='book'?`<button type="button" class="mini" data-cp-action="accept-quote" data-rid="${esc(req.id)}" data-pid="${esc(offer.providerId)}">${esc(tx('acceptOne'))}</button>`:
+        (isQuoted && req.statusKey==='book'?`<span class="status">${esc(tx('notSelected'))}</span>`:`<span class="cp-v5-wait">${esc(tx('waiting'))}</span>`));
+      return `<article class="cp-v5-offer ${selected?'is-selected':''}">
+        <div class="cp-v5-offer-head"><div><b>${esc(offer.providerName||'등록 업체')}</b> ${offer.demo?'<span class="pill gold">데모 업체</span>':''}
+        <div class="cp-v5-offer-meta">${esc((offer.services||[]).join(' · ')||'등록된 서비스 정보 없음')}</div></div>
+        <div><div class="cp-v5-offer-price">${amount>0?won(amount):'업체 확인 필요'}</div><div class="tiny">${priceLabel}</div></div></div>
+        ${breakdown}<div class="cp-v5-offer-actions">${action}</div>
+      </article>`;
+    }).join('');
+    panel.innerHTML=`<div class="head"><div><span class="pill">QUOTE COMPARISON</span><h3>${esc(tx('quoteTitle'))}</h3><p class="tiny">${esc(tx('quoteSub'))}</p></div><span class="status">${esc(fill(tx('responses'),{a:quoted.length,b:req.offers.length}))}</span></div>
+      ${req.statusKey==='book'?`<div class="notice"><b>${esc(req.selectedProviderName||tx('selectedProvider'))}</b> · ${esc(tx('acceptedMessage'))}</div>`:''}
+      ${cards}`;
+    box.appendChild(panel);
+  }
+
+  const baseOpenDetail=window.openDetail;
+  window.openDetail=function(id){
+    const req=findRequest(id);if(!req){alert(tx('requestNotFound'));return;}
+    attachLegacySingleQuote(req);
+    lastOpenedRequestId=req.id;
+    if(typeof baseOpenDetail==='function'){
+      try{baseOpenDetail(req.id);}catch(error){console.error('legacy detail render failed',error);}
     }
-    if(!confirm(`${offer.providerName} 업체의 견적 ${money(offer.quote)}을(를) 수락하고 예약 요청을 보낼까요?`))return;
+    const box=$('myDetail');
+    if(box){box.classList.remove('hide');renderComparison(req);}
+    return req;
+  };
+
+  function acceptProviderQuote(requestId,providerId){
+    const req=findRequest(requestId);if(!req){alert('견적 요청을 찾을 수 없습니다.');return;}
+    attachLegacySingleQuote(req);
+    const offer=(req.offers||[]).find(o=>String(o.providerId)===String(providerId));
+    if(!offer || !(Number(offer.quote)>0)){alert(tx('offerNotQuoted'));return;}
+    if(req.statusKey==='book' && String(req.selectedProviderId)===String(offer.providerId)){
+      alert(tx('alreadySelected'));return;
+    }
+    if(req.statusKey==='book'){alert(tx('alreadyBooked'));return;}
+    if(!confirm(fill(tx('confirmAccept'),{name:offer.providerName,price:won(offer.quote)})))return;
     req.selectedProviderId=offer.providerId;
     req.selectedProviderName=offer.providerName;
     req.selectedQuoteDetails=offer.quoteDetails||null;
@@ -1508,98 +1632,78 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     req.status='견적 수락 · 업체 예약 확인 대기';
     req.statusKey='book';
     req.bookingStatus='requested';
-    offer.selected=true;
-    req.messages=req.messages||[];
-    req.messages.push({from:'me',text:`${offer.providerName} 업체의 ${money(offer.quote)} 견적을 수락하고 예약을 요청했습니다. 업체의 최종 예약 확인을 기다리고 있습니다.`});
-    saveAll();
-    if(typeof window.openDetail==='function')window.openDetail(requestId);
-    alert('견적을 수락하고 업체에 예약 요청을 보냈습니다. 업체의 최종 확인 전까지 상태는 예약 확인 대기입니다.');
+    req.offers.forEach(o=>{o.selected=String(o.providerId)===String(offer.providerId);});
+    req.messages=Array.isArray(req.messages)?req.messages:[];
+    req.messages.push({from:'me',text:`${offer.providerName} 업체의 ${won(offer.quote)} 견적을 수락하고 예약을 요청했습니다. 업체의 최종 예약 확인을 기다리고 있습니다.`,createdAt:new Date().toISOString()});
+    if(!persistRequests())return;
+    window.renderMy();
+    window.openDetail(req.id);
+    alert(`${tx('acceptedTitle')} ${tx('acceptedMessage')}`);
+  }
+  window.acceptProviderQuote=acceptProviderQuote;
+
+  function viewComparison(id){
+    const req=findRequest(id);if(!req)return;
+    window.openDetail(req.id);
+    const panel=$('cpQuoteComparison');
+    if(panel){panel.scrollIntoView({behavior:'smooth',block:'start'});panel.setAttribute('tabindex','-1');panel.focus({preventScroll:true});}
+  }
+
+  // Event delegation keeps actions clickable after list/detail HTML is re-rendered.
+  const myList=$('myList');
+  if(myList && !myList.dataset.cpV5Bound){
+    myList.dataset.cpV5Bound='1';
+    myList.addEventListener('click',event=>{
+      const button=event.target.closest('[data-cp-action]');if(!button)return;
+      const action=button.dataset.cpAction,id=button.dataset.rid,pid=button.dataset.pid;
+      if(action==='detail'){event.preventDefault();window.openDetail(id);}
+      else if(action==='compare'){event.preventDefault();viewComparison(id);}
+      else if(action==='accept-one'){event.preventDefault();acceptProviderQuote(id,pid);}
+      else if(action==='new-request'){event.preventDefault();window.go('find');}
+    });
+  }
+  const detailBox=$('myDetail');
+  if(detailBox && !detailBox.dataset.cpV5Bound){
+    detailBox.dataset.cpV5Bound='1';
+    detailBox.addEventListener('click',event=>{
+      const button=event.target.closest('[data-cp-action="accept-quote"]');if(!button)return;
+      event.preventDefault();acceptProviderQuote(button.dataset.rid,button.dataset.pid);
+    });
+  }
+
+  // Use stable filtering for the existing status tabs.
+  document.querySelectorAll('#myTabs button').forEach(button=>{
+    button.onclick=()=>{activeFilter=button.dataset.filter||'전체';document.querySelectorAll('#myTabs button').forEach(b=>b.classList.toggle('active',b===button));window.renderMy();};
+  });
+  window.renderMy();
+
+  // Admin quote response: explicitly bind the submitted price to a provider offer.
+  window.partnerQuote=function(requestId){
+    const req=findRequest(requestId);if(!req){alert('견적 요청을 찾을 수 없습니다.');return;}
+    if(!Array.isArray(req.offers)||!req.offers.length){alert(tx('noConnected'));return;}
+    let offer=req.offers[0];
+    if(req.offers.length>1){
+      const options=req.offers.map((o,i)=>`${i+1}. ${o.providerName} · ${Number(o.quote)>0?won(o.quote):'미회신'}`).join('\n');
+      const raw=prompt('견적을 회신할 업체 번호를 선택하세요.\n'+options,'1');
+      if(raw===null)return;const idx=Number(raw)-1;if(!Number.isInteger(idx)||idx<0||idx>=req.offers.length){alert('업체 번호를 올바르게 입력해 주세요.');return;}offer=req.offers[idx];
+    }
+    const raw=prompt(`${offer.providerName} 업체의 견적 금액(원)을 입력하세요.`,offer.quote?String(offer.quote):String(offer.estimateFrom||''));
+    if(raw===null)return;const amount=Number(String(raw).replace(/[ ,원]/g,''));if(!Number.isFinite(amount)||amount<1){alert('1원 이상의 금액을 입력해 주세요.');return;}
+    offer.quote=Math.round(amount);offer.status='견적 회신';offer.quoteDetails=offer.quoteDetails||{base:amount,labor:0,transport:0,disposal:0,extra:0,discount:0,total:amount,note:'운영자 등록 견적'};offer.quoteDetails.total=Math.round(amount);offer.quoteDetails.submittedAt=new Date().toISOString();
+    req.status='업체 견적 도착 · 고객 선택 대기';req.statusKey='quote';req.quote=quoteOffers(req).length===1?Math.round(amount):null;req.messages=Array.isArray(req.messages)?req.messages:[];req.messages.push({from:'partner',text:`${offer.providerName} 업체가 ${won(amount)} 견적을 회신했습니다.`});
+    if(!persistRequests())return;window.renderMy();try{if(typeof window.renderAdmin==='function')window.renderAdmin();}catch(error){console.error(error);}alert(`${offer.providerName} 업체의 견적이 저장됐습니다. 고객 마이페이지에서 비교할 수 있습니다.`);
   };
 
-  // Compatibility for the older generic accept button. A single quoted provider is
-  // selected automatically; with several offers, open the comparison so the customer
-  // can choose the exact provider instead of receiving a dead-end error.
-  window.confirmBooking=function(requestId){
-    const req=getRequests().find(x=>Number(x.id)===Number(requestId));
-    if(!req){alert('견적 요청을 찾을 수 없습니다.');return;}
-    attachSingleLegacyQuote(req);
-    const quoted=(req.offers||[]).filter(o=>Number(o.quote)>0);
-    if(req.selectedProviderId){
-      const selected=quoted.find(o=>String(o.providerId)===String(req.selectedProviderId));
-      if(selected)return window.acceptProviderQuote(requestId,selected.providerId);
-    }
-    if(quoted.length===1)return window.acceptProviderQuote(requestId,quoted[0].providerId);
-    if(quoted.length>1){
-      if(typeof window.openDetail==='function')window.openDetail(requestId);
-      const panel=byId('myDetail');
-      const notice=document.createElement('div');notice.className='notice cp-choose-quote-notice';
-      notice.innerHTML='<b>수락할 업체를 선택해 주세요.</b><br>아래 업체별 견적 카드에서 원하는 업체의 “이 견적 수락”을 눌러 주세요.';
-      if(panel)panel.prepend(notice);
-      return;
-    }
-    if(Number(req.quote)>0 && (!req.offers || !req.offers.length)){
-      alert('이 견적은 업체 정보와 연결되어 있지 않습니다. 운영자센터에서 실제 업체를 지정해 다시 견적을 회신해 주세요.');
-      return;
-    }
+  // Compatibility for any remaining legacy entry point.
+  window.confirmBooking=function(id){
+    const req=findRequest(id);if(!req){alert('견적 요청을 찾을 수 없습니다.');return;}
+    const quoted=quoteOffers(req);
+    if(req.statusKey==='book'){alert('이미 견적을 수락해 업체의 예약 확인을 기다리고 있습니다.');return;}
+    if(quoted.length===1)return acceptProviderQuote(req.id,quoted[0].providerId);
+    if(quoted.length>1)return viewComparison(req.id);
+    if(Number(req.quote)>0 && req.offers?.length===1){attachLegacySingleQuote(req);return acceptProviderQuote(req.id,req.offers[0].providerId);}
     alert('아직 업체가 견적을 회신하지 않았습니다.');
   };
-
-  // Replace the former two-step "choose provider, then accept" control with one
-  // unambiguous action on each individual quote card.
-  const previousOpenDetail=window.openDetail;
-  if(typeof previousOpenDetail==='function'){
-    window.openDetail=function(id){
-      const req=getRequests().find(x=>Number(x.id)===Number(id));
-      if(req)attachSingleLegacyQuote(req);
-      previousOpenDetail(id);
-      const box=byId('myDetail');
-      if(!box||!req)return;
-      const offerPanel=[...box.querySelectorAll('.section.card')].find(el=>el.querySelector('h3')?.textContent.includes('업체별 견적 비교'));
-      if(offerPanel){
-        offerPanel.querySelectorAll('button[onclick]').forEach(button=>{
-          const raw=button.getAttribute('onclick')||'';
-          const match=raw.match(/chooseOffer\((\d+)\s*,\s*'([^']+)'\)/);
-          if(!match)return;
-          const rid=Number(match[1]),pid=match[2];
-          button.removeAttribute('onclick');
-          button.textContent='이 견적 수락';
-          button.onclick=()=>window.acceptProviderQuote(rid,pid);
-        });
-      }
-      // In a multi-provider quote request, keep the generic action from looking like
-      // it can accept an unspecified provider.
-      const quoteCount=(req.offers||[]).filter(o=>Number(o.quote)>0).length;
-      if(quoteCount>1){
-        box.querySelectorAll('button[onclick*="confirmBooking"]').forEach(button=>{
-          button.textContent='업체별 견적 비교';
-          button.onclick=()=>offerPanel?.scrollIntoView({behavior:'smooth',block:'center'});
-          button.removeAttribute('onclick');
-        });
-      }
-    };
-  }
-
-  // On My Page, route quote status to the detail comparison instead of the old
-  // request-level accept button.
-  const previousRenderMy=window.renderMy;
-  if(typeof previousRenderMy==='function'){
-    window.renderMy=function(){
-      previousRenderMy();
-      const list=byId('myList');if(!list)return;
-      list.querySelectorAll('button[onclick*="confirmBooking"]').forEach(button=>{
-        const raw=button.getAttribute('onclick')||'';
-        const m=raw.match(/confirmBooking\((\d+)\)/);if(!m)return;
-        const id=Number(m[1]);
-        button.textContent='업체별 견적 비교';
-        button.removeAttribute('onclick');
-        button.onclick=()=>window.openDetail(id);
-      });
-    };
-  }
-
-  // Ensure the customer's page is refreshed when returning from the operator/partner desk.
-  const prevGo=window.go;
-  if(typeof prevGo==='function')window.go=function(id){prevGo(id);if(id==='my'&&typeof window.renderMy==='function')window.renderMy();};
 })();
 </script>
 
