@@ -1186,16 +1186,24 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     if(!matches.length){
       $('findResult').classList.remove('hide');
       $('findCards').innerHTML=`<div class="card empty"><b>현재 위치에서 ${esc(cat)}을(를) 취급하는 업체를 찾지 못했습니다.</b><p>지역을 더 자세히 입력하거나, 운영자센터에서 해당 지역을 담당하는 업체를 등록해야 합니다. 업체가 없는 상태로 견적 요청을 보냈다고 표시하지 않습니다.</p></div>`;
-      go('find');$('findResult').classList.remove('hide');return;
+      go('find');$('findResult').classList.remove('hide');return false;
     }
     const aiMeta=window.cpPendingAiRequest||null;
     const itemTitle=aiMeta?.itemName||$('detail').value.trim()||cat;
-    const req={id:Date.now(),name:itemTitle,itemName:itemTitle,cat,area,userType:$('userType').value,amount,unit,date:$('date').value,time:$('time').value,detail:$('detail').value,requestText:aiMeta?.originalText||'',aiClassification:aiMeta?{category:cat,reason:aiMeta.reason||'',confidence:aiMeta.confidence||'medium'}:null,source:aiMeta?'ai':'manual',photoName:$('photo').files?.[0]?.name||'',status:`${matches.length}개 업체에 견적 요청 전달 완료`,statusKey:'wait',quote:null,offers:matches.map(p=>({providerId:p.id,providerName:p.name,estimateFrom:Math.round(p.price),quote:null,status:'업체 견적 회신 대기',services:p.services||[],specialty:p.specialty||'',demo:!!p.demo})),messages:[{from:'system',text:`${matches.map(p=>p.name).join(', ')} ${matches.length}곳에 ${cat} 수거 견적 요청을 전달했습니다. 업체가 실제 금액과 수거 가능일을 회신하면 비교할 수 있습니다.`}],created:new Date().toLocaleString('ko-KR')};
-    items.unshift(req);save();window.cpPendingAiRequest=null;
-    const aiSummary=aiMeta?`<div class="notice" style="margin:10px 0"><b>AI 자동 분류 완료</b><br>${esc(itemTitle)} → ${esc(cat)}<br>연결 업체: ${matches.map(p=>esc(p.name)).join(', ')}</div>`:'';
+    const req={id:Date.now(),name:itemTitle,itemName:itemTitle,cat,area,userType:$('userType').value,amount,unit,date:$('date').value,time:$('time').value,detail:$('detail').value,requestText:aiMeta?.originalText||'',aiClassification:aiMeta?{category:cat,reason:aiMeta.reason||'',confidence:aiMeta.confidence||'medium',source:aiMeta.source||'ai'}:null,source:aiMeta?(aiMeta.source==='ai'?'ai':'ai_fallback'):'manual',photoName:$('photo').files?.[0]?.name||'',status:`${matches.length}개 업체에 견적 요청 전달 완료`,statusKey:'wait',quote:null,offers:matches.map(p=>({providerId:p.id,providerName:p.name,estimateFrom:Math.round(p.price),quote:null,status:'업체 견적 회신 대기',services:p.services||[],specialty:p.specialty||'',demo:!!p.demo})),messages:[{from:'system',text:`${matches.map(p=>p.name).join(', ')} ${matches.length}곳에 ${cat} 수거 견적 요청을 전달했습니다. 업체가 실제 금액과 수거 가능일을 회신하면 비교할 수 있습니다.`}],created:new Date().toLocaleString('ko-KR')};
+    // Do not call the legacy save() helper here: it redraws an outdated partner
+    // screen and could throw after localStorage had already persisted the request.
+    items.unshift(req);
+    try{localStorage.setItem('cp_v3_requests',JSON.stringify(items));}
+    catch(storageError){items.shift();window.cpPendingAiRequest=null;throw new Error('견적 요청을 브라우저에 저장하지 못했습니다. 저장 공간 설정을 확인해 주세요.');}
+    window.cpPendingAiRequest=null;
+    try{if(typeof window.renderMy==='function')window.renderMy();}catch(renderError){console.warn('My page refresh skipped after request save:',renderError);}
+    try{if(typeof window.renderPartner==='function')window.renderPartner();}catch(renderError){console.warn('Partner page refresh skipped after request save:',renderError);}
+    const aiSummary=aiMeta?`<div class="notice" style="margin:10px 0"><b>${aiMeta.source==='ai'?'AI 자동 분류 완료':'자동 분류 보완 완료'}</b><br>${esc(itemTitle)} → ${esc(cat)}<br>연결 업체: ${matches.map(p=>esc(p.name)).join(', ')}${aiMeta.source&&aiMeta.source!=='ai'?'<br><small>AI 서버가 원활하지 않아 키워드 규칙으로 분류를 보완했습니다.</small>':''}</div>`:'';
     $('findResult').classList.remove('hide');
     $('findCards').innerHTML=`<div class="card" style="margin-bottom:12px"><span class="pill">견적 요청 전달 완료</span><h3>${matches.length}개 업체에 요청을 보냈습니다.</h3><p>${esc(area)} · ${esc(cat)} · ${amount}${esc(unit)}</p>${aiSummary}<p class="tiny">지금 표시되는 시작가는 업체가 등록한 참고값입니다. 아래 상태는 업체의 실제 견적 회신 전이라는 뜻이며, AI가 임의로 확정 가격을 만들지는 않습니다. 업체가 금액과 수거 가능일을 보내면 마이페이지에서 비교할 수 있습니다.</p></div>`+matches.map(p=>`<div class="card provider"><div><span class="pill">${p.demo?'예시 업체':'등록 업체'}</span><h3>${esc(p.name)}</h3><p>${esc(p.specialty||p.services.join(' · ')||'수거 서비스')}</p><p class="tiny">${esc(p.services.join(' · ')||'수거 서비스')}</p><div class="meta"><span class="tiny">가능 지역: ${esc(p.areas.join(', '))}</span><span class="tiny">취급: ${esc(p.cats.join(', '))}</span></div></div><div><div class="price">${won(p.price)}~</div><div class="tiny">${p.demo?'예시 시작가':'업체 등록 시작가'}</div><span class="status wait">업체 견적 회신 대기</span></div></div>`).join('')+`<div class="notice">“견적 회신 대기”는 신청이 실패했다는 뜻이 아니에요. 업체에 요청이 전달됐고, 업체가 실제 수거 가격과 일정을 보내기 전 단계입니다.</div><div class="actions"><button onclick="go('my');openDetail(${req.id})">마이페이지에서 진행 상황 확인</button></div>`;
     go('find');$('findResult').classList.remove('hide');
+    return req;
   };
 
   // Render customer quote comparison, including each provider's submitted amount.
@@ -1218,36 +1226,94 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
   // Expose only compact provider records to the AI chat; the Worker must treat these as unverified operator data.
   window.cpGetProviderMatches=function(location,category){const q=String(location||'').replace(/\s/g,'');try{const latest=JSON.parse(localStorage.getItem(STORAGE_PROVIDERS)||'[]');if(Array.isArray(latest))providers=latest;}catch(e){};return providers.filter(p=>p.active&&(!category||p.cats.includes(category))&&(!q||p.areas.some(a=>q.includes(a.replace(/\s/g,''))||a.replace(/\s/g,'').includes(q)))).slice(0,12).map(p=>({name:p.name,areas:p.areas,categories:p.cats,startingPrice:p.price,services:p.services,specialty:p.specialty||'',demo:!!p.demo}));};
 
-  // Natural-language request -> Worker classification -> deterministic provider routing -> request creation.
+  // AI-first natural-language intake. If the API is temporarily unavailable,
+  // use a transparent keyword fallback for obvious waste categories so requests do not silently fail.
+  function cpFallbackClassifyRequest(text, defaultLocation){
+    const raw=String(text||'').trim();
+    const compact=raw.replace(/\s/g,'');
+    const explicitBusiness=/사업장|공장|사무실|매장|식당|상가|점포|회사폐기물|사업장쓰레기|영업장/.test(compact);
+    const householdContext=/우리집|집에서|가정용|가정에서|아파트|빌라|원룸|집안/.test(compact);
+    let wasteCategory='', itemName='';
+    if(explicitBusiness && !householdContext){wasteCategory='사업장폐기물';itemName='사업장 폐기물';}
+    else if(/가구|소파|쇼파|침대|매트리스|장롱|옷장|책상|의자|식탁|서랍장|냉장고|세탁기|에어컨|전자레인지|TV|텔레비전|가전제품|대형가전/.test(compact)){
+      wasteCategory='대형폐기물';
+      const itemMap=[['소파|쇼파','소파'],['침대|매트리스','침대'],['장롱|옷장','장롱'],['책상','책상'],['의자','의자'],['식탁','식탁'],['서랍장','서랍장'],['냉장고','냉장고'],['세탁기','세탁기'],['에어컨','에어컨'],['전자레인지','전자레인지'],['TV|텔레비전','TV']];
+      for(const [re,name] of itemMap){if(new RegExp(re).test(compact)){itemName=name;break;}}
+      if(!itemName)itemName='대형 가구·가전';
+    }else if(/페트병|플라스틱|종이|박스|골판지|캔|고철|유리병|재활용품|분리수거/.test(compact)){
+      wasteCategory='재활용품';
+      const itemMap=[['페트병','페트병'],['플라스틱','플라스틱'],['박스|골판지|종이','종이·박스'],['캔','캔'],['고철','고철'],['유리병','유리병']];
+      for(const [re,name] of itemMap){if(new RegExp(re).test(compact)){itemName=name;break;}}
+      if(!itemName)itemName='재활용품';
+    }else if(/생활쓰레기|일반쓰레기|종량제|음식물쓰레기|음식물|가정쓰레기|쓰레기봉투|생활폐기물/.test(compact)){
+      wasteCategory='생활폐기물';itemName=/음식물/.test(compact)?'음식물쓰레기':'생활쓰레기';
+    }
+    const qty=raw.match(/(\d{1,4}(?:,\d{3})?)\s*(개|kg|킬로그램|킬로|포대|봉투|자루|톤)/i);
+    let amount=qty?Math.max(1,Math.min(9999,Number(qty[1].replace(/,/g,''))||1)):1;
+    let unit='개';
+    if(qty){const u=qty[2].toLowerCase();unit=(u==='kg'||u==='킬로그램'||u==='킬로')?'kg':(['포대','봉투','자루'].includes(u)?'포대':'개');}
+    else if(wasteCategory==='생활폐기물')unit='포대';
+    const areaMatch=raw.match(/(?:[가-힣]+(?:특별시|광역시|특별자치시|도)\s*)?[가-힣]+(?:시|군|구)(?:\s*[가-힣]+(?:구|읍|면|동|리))?/);
+    const area=(areaMatch?.[0]||defaultLocation||'').trim();
+    const time=/오전/.test(raw)?'오전':(/오후/.test(raw)?'오후':'시간 협의');
+    const dateMatch=raw.match(/(20\d{2})[.년/-]\s*(\d{1,2})[.월/-]\s*(\d{1,2})일?/);
+    const date=dateMatch?`${dateMatch[1]}-${String(dateMatch[2]).padStart(2,'0')}-${String(dateMatch[3]).padStart(2,'0')}`:'';
+    return {wasteCategory,itemName:itemName||wasteCategory,amount,unit,userType:(explicitBusiness&&!householdContext)?'사업장':'가정',area,date,time,detail:raw,reason:'AI 서버 응답이 원활하지 않아 명확한 품목 키워드 규칙으로 분류를 보완했습니다. 신청 전에 분류와 업체를 확인해 주세요.',confidence:'medium',needsClarification:!wasteCategory,clarificationQuestion:'버릴 물건을 조금 더 구체적으로 알려주세요. 예: 소파 1개, 일반쓰레기 2포대, 식당 폐기물 20kg',source:'keyword_fallback'};
+  }
   window.cpSubmitAiRequest=async function(){
     const input=$('cpAiRequestText'),button=$('cpAiRequestButton'),status=$('cpAiRequestStatus');
-    const text=String(input?.value||'').trim();if(!text){status.textContent='버릴 물건을 한 문장으로 입력해 주세요.';input?.focus();return;}
-    if(button.disabled)return;button.disabled=true;button.textContent='AI가 품목과 수거 조건을 분석하고 있어요…';status.textContent='폐기물 분류, 수량, 위치를 분석하고 맞는 업체를 찾는 중입니다.';
+    const setStatus=message=>{if(status)status.textContent=message;};
+    const text=String(input?.value||'').trim();
+    if(!text){setStatus('버릴 물건을 한 문장으로 입력해 주세요.');input?.focus();return;}
+    if(button?.disabled)return;
+    if(button){button.disabled=true;button.textContent='AI가 품목과 수거 조건을 분석하고 있어요…';}
+    setStatus('AI가 품목·수량·위치를 분석하고 적합한 업체를 찾고 있습니다.');
     try{
-      const response=await fetch(`${CP_WORKER_URL}/classify-request`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestText:text,defaultLocation:$('area')?.value||''})});
-      let data={};try{data=await response.json();}catch(e){throw new Error(`AI 분류 서버 응답을 읽지 못했습니다. HTTP ${response.status}`);}
-      if(!response.ok||!data.classification)throw new Error(data.detail||data.error||`AI 분류 실패 (HTTP ${response.status})`);
-      const c=data.classification;
-      if(c.needsClarification||!['생활폐기물','대형폐기물','재활용품','사업장폐기물'].includes(c.wasteCategory)){
-        status.textContent=c.clarificationQuestion||'어떤 물건을 버리려는지 조금 더 구체적으로 입력해 주세요.';return;
+      const defaultLocation=String($('area')?.value||'').trim();
+      let c=null,classificationSource='ai',apiProblem='';
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),18000);
+      try{
+        const response=await fetch(`${CP_WORKER_URL}/classify-request`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestText:text,defaultLocation}),signal:controller.signal,cache:'no-store'});
+        let data={};try{data=await response.json();}catch(e){throw new Error(`서버 응답을 읽지 못했습니다 (HTTP ${response.status}).`);}
+        if(!response.ok||!data.classification)throw new Error(data.detail||data.error||`AI 분류 서버 오류 (HTTP ${response.status})`);
+        c=data.classification;
+        if(c.source==='keyword_fallback')classificationSource='server_fallback';
+      }catch(error){apiProblem=String(error?.name==='AbortError'?'AI 서버 응답 시간이 초과됐습니다.':error?.message||error);}
+      finally{clearTimeout(timeout);}
+      if(!c||c.needsClarification||!['생활폐기물','대형폐기물','재활용품','사업장폐기물'].includes(c.wasteCategory)){
+        const fallback=cpFallbackClassifyRequest(text,defaultLocation);
+        if(fallback.wasteCategory){c=fallback;classificationSource='local_fallback';}
+        else if(!c||c.needsClarification){setStatus(c?.clarificationQuestion||fallback.clarificationQuestion);return;}
       }
-      const area=String(c.area||$('area').value||'').trim();if(!area){status.textContent='수거 지역이 필요해요. 위의 수거 위치를 먼저 입력해 주세요.';return;}
+      if(!c||!['생활폐기물','대형폐기물','재활용품','사업장폐기물'].includes(c.wasteCategory))throw new Error(apiProblem||'폐기물 분류 결과를 확인할 수 없습니다.');
+      const area=String(c.area||defaultLocation||'').trim();
+      if(!area){setStatus('수거 지역이 필요해요. 위의 수거 위치를 입력해 주세요.');return;}
+      const fields=['area','locationLat','locationLon','waste','amount','unit','userType','date','time','detail'];
+      for(const id of fields){if(!$(id))throw new Error(`신청 입력 항목을 찾을 수 없습니다: ${id}`);}
       $('area').value=area;$('area').dataset.source='ai';$('locationLat').value='';$('locationLon').value='';
       $('waste').value=c.wasteCategory;$('amount').value=String(Math.max(1,Math.min(9999,Number(c.amount)||1)));
       $('unit').value=['개','kg','포대'].includes(c.unit)?c.unit:'개';
       $('userType').value=c.userType==='사업장'?'사업장':'가정';
-      if(c.date&&/^\d{4}-\d{2}-\d{2}$/.test(c.date))$('date').value=c.date;
-      if(c.time&&['오전','오후','시간 협의'].includes(c.time))$('time').value=c.time;
+      $('date').value=c.date&&/^\d{4}-\d{2}-\d{2}$/.test(c.date)?c.date:'';
+      $('time').value=['오전','오후','시간 협의'].includes(c.time)?c.time:'시간 협의';
       $('detail').value=text;
-      const reason=String(c.reason||'고객이 입력한 품목명과 설명을 기준으로 분류했습니다.').slice(0,220);
-      window.cpPendingAiRequest={itemName:String(c.itemName||c.wasteCategory).slice(0,80),originalText:text,reason,confidence:c.confidence||'medium'};
-      status.textContent=`AI 분류: ${c.itemName||c.wasteCategory} → ${c.wasteCategory}. 지역과 품목에 맞는 업체로 견적 요청을 전달합니다.`;
-      window.searchProviders();
+      const reason=String(c.reason||'입력한 품목과 설명을 기준으로 분류했습니다.').slice(0,220);
+      window.cpPendingAiRequest={itemName:String(c.itemName||c.wasteCategory).slice(0,80),originalText:text,reason,confidence:c.confidence||'medium',source:classificationSource};
+      setStatus(classificationSource==='ai'?`AI 분류 완료: ${c.itemName||c.wasteCategory} → ${c.wasteCategory}. 해당 업체로 견적 요청을 생성합니다.`:`AI 서버 연결을 보완해 품목을 분류했습니다: ${c.itemName||c.wasteCategory} → ${c.wasteCategory}. 규칙 기반 분류이므로 신청 결과를 확인해 주세요.`);
+      const beforeCount=Array.isArray(items)?items.length:0;
+      const created=window.searchProviders?.();
+      const afterCount=Array.isArray(items)?items.length:beforeCount;
+      if(!created||afterCount<=beforeCount){window.cpPendingAiRequest=null;setStatus('품목은 분류했지만 해당 지역·품목에 맞는 업체가 없어 견적 요청을 생성하지 못했습니다. 위치를 확인하거나 운영자에게 해당 지역 업체 등록을 요청해 주세요.');return;}
       input.value='';
+      const routeName={'생활폐기물':'A 업체','재활용품':'A 업체','대형폐기물':'B 업체','사업장폐기물':'C 업체'}[c.wasteCategory]||'담당 업체';
+      setStatus(`${classificationSource==='ai'?'AI 분류 및 자동 신청 완료':'자동 분류 보완 및 신청 완료'} · ${c.itemName||c.wasteCategory} → ${routeName} · 요청번호 ${String(created.id).slice(-6)}`);
     }catch(error){
-      console.error('AI request classification failed',error);
-      status.textContent=`AI 자동 신청에 실패했습니다: ${String(error.message||error).slice(0,180)}. 아래 상세 신청 양식으로도 접수할 수 있습니다.`;
-    }finally{button.disabled=false;button.textContent='AI가 분류하고 업체에 견적 요청하기';}
+      console.error('AI QUICK REQUEST failed',error);
+      setStatus(`자동 신청을 완료하지 못했습니다: ${String(error.message||error).slice(0,180)}. 입력 내용은 유지했으니 다시 시도할 수 있습니다.`);
+    }finally{
+      if(button){button.disabled=false;button.textContent='AI가 분류하고 업체에 견적 요청하기';}
+    }
   };
   window.renderCompare=function(){const el=$('compareCards');if(!el)return;try{const latest=JSON.parse(localStorage.getItem(STORAGE_PROVIDERS)||'[]');if(Array.isArray(latest))providers=latest;}catch(e){};const cat=window.catFilter||'전체';const list=providers.filter(p=>p.active&&(cat==='전체'||p.cats.includes(cat)));el.innerHTML=list.length?list.map(p=>`<div class=\"card provider\"><div><span class=\"pill\">${p.demo?'예시 업체':'등록 업체'}</span><h3>${esc(p.name)}</h3><p><b>${esc(p.specialty||'수거 서비스')}</b></p><p>${esc((p.services||[]).join(' · '))}</p><div class=\"meta\"><span class=\"tiny\">지역: ${esc(p.areas.join(', '))}</span><span class=\"tiny\">품목: ${esc(p.cats.join(', '))}</span></div></div><div><div class=\"price\">${won(p.price)}~</div><div class=\"tiny\">업체 등록 시작가</div></div></div>`).join(''):`<div class=\"card empty\">해당 분류에 등록된 업체가 없습니다.</div>`;};
   // The demo operator and partner screens are intentionally reachable only through explicit test links.
