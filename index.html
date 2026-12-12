@@ -685,6 +685,7 @@ renderMy();renderPartner();
   <div id="cpAiPhotoRow"><img id="cpAiPhotoPreview" alt="첨부 사진 미리보기"><span id="cpAiPhotoName"></span><button type="button" id="cpAiPhotoRemove">사진 제거</button></div>
   <form id="cpAiForm"><button id="cpAiPhotoButton" type="button" title="사진 첨부" aria-label="사진 첨부">＋</button><input id="cpAiPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden><input id="cpAiInput" maxlength="1200" autocomplete="off" placeholder="버릴 물건이나 궁금한 내용을 입력하세요."/><button id="cpAiSend" type="submit">전송</button></form>
   <div id="cpAiHint">사진은 품목 분석을 위해 AI로 전송됩니다. 사진만으로 정확한 무게나 확정 요금을 판단하지 않습니다.</div>
+  <div id="cpAiQuoteActions"><button id="cpAiQuoteRequest" type="button" disabled>견적 요청하기</button><span>상담을 계속하거나, 준비가 되면 버튼을 눌러 신청할 수 있어요.</span></div>
 </section>
 <script>
 (() => {
@@ -696,6 +697,7 @@ renderMy();renderPartner();
   const input = document.getElementById("cpAiInput");
   const messagesEl = document.getElementById("cpAiMessages");
   const send = document.getElementById("cpAiSend");
+  const quoteRequestButton = document.getElementById("cpAiQuoteRequest");
   const photoInput = document.getElementById("cpAiPhotoInput");
   const photoButton = document.getElementById("cpAiPhotoButton");
   const photoRow = document.getElementById("cpAiPhotoRow");
@@ -742,6 +744,7 @@ renderMy();renderPartner();
     }
     messagesEl.appendChild(el);
     messagesEl.scrollTop = messagesEl.scrollHeight;
+    if (quoteRequestButton) quoteRequestButton.disabled = sending || !history.some(item => item.role === "user");
     return el;
   };
 
@@ -751,6 +754,7 @@ renderMy();renderPartner();
     document.getElementById("cpAiSubtitle").textContent = tr("ai_subtitle", "사진과 대화로 폐기물 정보를 확인합니다");
     input.placeholder = tr("ai_placeholder", "버릴 물건이나 궁금한 내용을 입력하세요.");
     send.textContent = tr("ai_send", "전송");
+    if (quoteRequestButton) quoteRequestButton.textContent = (typeof lang === "string" && lang === "en") ? "Request a quote" : "견적 요청하기";
     photoButton.title = tr("ai_photo", "사진 첨부");
     photoButton.setAttribute("aria-label", tr("ai_photo", "사진 첨부"));
     photoRemove.textContent = tr("ai_photo_remove", "사진 제거");
@@ -845,6 +849,19 @@ renderMy();renderPartner();
 
   launcher.addEventListener("click", () => { panel.classList.add("open"); checkServer(); });
   close.addEventListener("click", () => panel.classList.remove("open"));
+  if (quoteRequestButton) quoteRequestButton.addEventListener("click", () => {
+    if (sending) return;
+    const recent = history.slice(-8);
+    const customerText = recent.filter(item => item.role === "user").map(item => String(item.content || "").trim()).filter(Boolean).join("\n");
+    const assistantHints = recent.filter(item => item.role === "assistant").map(item => String(item.content || "").trim().replace(/\d[\d,.]*\s*(포대|봉투|봉지|개|kg|킬로그램|킬로|톤|박스|상자|대|세트|장|자루)/gi, "수량 미확정")).filter(Boolean).join("\n");
+    const transcript = [customerText, assistantHints ? "상담 중 확인한 품목 관련 설명:\n" + assistantHints : "", recent.some(item => item.imageDataUrl) ? "첨부 사진을 상담에서 함께 확인했습니다." : ""].filter(Boolean).join("\n").slice(-1100);
+    if (!transcript) { addMessage("assistant", "먼저 버릴 물건이나 필요한 내용을 입력해 주세요."); return; }
+    if (typeof window.cpStartQuoteRequestFromChat !== "function") {
+      addMessage("assistant", "견적 신청 화면을 준비하지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.");
+      return;
+    }
+    window.cpStartQuoteRequestFromChat(transcript, customerText);
+  });
   photoButton.addEventListener("click", () => photoInput.click());
   photoInput.addEventListener("change", event => {
     const file = event.target.files && event.target.files[0];
@@ -877,6 +894,7 @@ renderMy();renderPartner();
     sending = true;
     send.disabled = true;
     photoButton.disabled = true;
+    if (quoteRequestButton) quoteRequestButton.disabled = true;
     send.textContent = "…";
     const waiting = document.createElement("div");
     waiting.className = "cp-ai-msg bot";
@@ -932,6 +950,7 @@ renderMy();renderPartner();
       send.disabled = false;
       photoButton.disabled = false;
       send.textContent = (typeof t === "function" ? t("ai_send") : "전송");
+      if (quoteRequestButton) quoteRequestButton.disabled = !history.some(item => item.role === "user");
       input.focus();
     }
   });
@@ -957,6 +976,13 @@ renderMy();renderPartner();
 </script>
 
 
+<style id="cp-ai-quote-request-style">
+#cpAiQuoteActions{display:flex;align-items:center;gap:10px;padding:0 13px 12px;background:#fff;flex-wrap:wrap}
+#cpAiQuoteRequest{border:0;border-radius:11px;background:#176b4b;color:#fff;padding:11px 18px;font-weight:800;cursor:pointer}
+#cpAiQuoteRequest:disabled{opacity:.45;cursor:not-allowed}
+#cpAiQuoteActions span{font-size:11px;color:#68776e}
+@media(max-width:520px){#cpAiQuoteActions{align-items:flex-start;flex-direction:column}#cpAiQuoteRequest{width:100%}}
+</style>
 <style id="covering-pick-visual-redesign">
 :root{--green:#142e27;--deep:#0c1915;--mint:#eff7e5;--bg:#f5f6f1;--ink:#18231f;--muted:#68756e;--line:#e0e6dc;--white:#fff;--gold:#fff3d8;--blue:#edf2ff;--red:#fff0ed;--cp-accent:#c7f36a;--cp-accent-dark:#91bd3d}
 html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65;letter-spacing:-.015em}
@@ -2462,7 +2488,7 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
 .cp-v12-calendar-head p,.cp-v12-manage-head p{color:var(--muted,#687a72);max-width:720px;line-height:1.65}
 .cp-v12-request-summary{display:grid;grid-template-columns:1fr 1.4fr .8fr;gap:16px;margin-bottom:16px;padding:17px}
 .cp-v12-request-summary>div{display:grid;gap:7px;min-width:0}.cp-v12-request-summary small{color:var(--muted,#69776f);font-size:12px}.cp-v12-request-summary b{font-size:15px}
-.cp-v12-area-edit{display:flex;gap:8px}.cp-v12-area-edit input{min-width:0;flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}.cp-v12-area-edit button{white-space:nowrap;padding:8px 12px}
+.cp-v12-area-edit{display:flex;gap:8px}.cp-v12-area-edit input{min-width:0;flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}.cp-v12-area-edit button{white-space:nowrap;padding:8px 12px}.cp-v12-area-edit #cpV12UseMyLocation{background:#edf4ef;color:var(--green,#176b4b);border:1px solid #d4e4d9}
 .cp-v12-calendar-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:16px;align-items:start}
 .cp-v12-calendar-card{padding:clamp(14px,2vw,24px)}
 .cp-v12-monthbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.cp-v12-monthbar h2{margin:0;font-size:24px}.cp-v12-monthbar button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:24px}.cp-v12-monthbar button:disabled{opacity:.3}
@@ -2500,7 +2526,7 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
   const money=n=>Number(n||0).toLocaleString('ko-KR')+'원';
   const norm=s=>String(s||'').replace(/\s/g,'').toLowerCase();
   let draft=null, viewYear=(new Date()).getFullYear(), viewMonth=(new Date()).getMonth(), selectedDate='',
-      managementOpen=false, editingCompanyId=null, editingCompanyDraft=null;
+      managementOpen=false, editingCompanyId=null, editingCompanyDraft=null, locationMessage='주소를 직접 입력하거나 내 위치 버튼으로 자동 입력할 수 있습니다.';
 
   function syncProviders(){
     const providers=read(PROVIDER_KEY,[]);const profiles=read(PARTNER_KEY,[]);profileCache=profiles;
@@ -2587,6 +2613,48 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
   function formatLong(date){const d=safeDate(date);return d?`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${DAY_NAMES[d.getDay()]})`:date;}
   function dateProviders(date){return draft?matchingProviders(draft.area,draft.category,date):[];}
   function firstAvailable(startDate,days=180){const base=safeDate(startDate)||new Date();for(let i=0;i<days;i++){const d=new Date(base);d.setDate(d.getDate()+i);const key=dateKey(d);if(dateProviders(key).length)return key;}return '';}
+  async function useMyLocationForCalendar(){
+    const button=$('cpV12UseMyLocation'),status=$('cpV12LocationStatus');
+    const say=(message)=>{locationMessage=message;if(status)status.textContent=message;};
+    if(!navigator.geolocation){say('이 브라우저에서는 위치 확인을 지원하지 않습니다. 주소를 직접 입력해 주세요.');return;}
+    if(button?.disabled)return;
+    if(button){button.disabled=true;button.textContent='위치 확인 중…';}
+    say('현재 위치를 확인하고 주소로 변환하고 있습니다…');
+    navigator.geolocation.getCurrentPosition(async position=>{
+      const lat=position.coords.latitude,lon=position.coords.longitude;
+      const cacheKey=`cp_geo_${lat.toFixed(4)}_${lon.toFixed(4)}`;
+      try{
+        let data=null;
+        try{const cached=sessionStorage.getItem(cacheKey);if(cached)data=JSON.parse(cached);}catch(e){}
+        if(!data){
+          const url=`https://summer-pine-07be.i53584287.workers.dev/reverse-geocode?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`;
+          const response=await fetch(url,{headers:{'Accept':'application/json'},cache:'no-store'});
+          try{data=await response.json();}catch(e){throw new Error(`주소 변환 응답을 읽지 못했습니다 (HTTP ${response.status}).`);}
+          if(!response.ok||!data.address)throw new Error(data.detail||data.error||`HTTP ${response.status}`);
+          try{sessionStorage.setItem(cacheKey,JSON.stringify(data));}catch(e){}
+        }
+        if(!data?.address)throw new Error('주소 정보를 확인하지 못했습니다.');
+        draft.area=String(data.address).trim();
+        const mainArea=$('area');if(mainArea){mainArea.value=draft.area;mainArea.dataset.source='gps';}
+        const latInput=$('locationLat'),lonInput=$('locationLon');if(latInput)latInput.value=String(lat);if(lonInput)lonInput.value=String(lon);
+        providerCache=null;profileCache=null;
+        let available=selectedDate&&matchingProviders(draft.area,draft.category,selectedDate).length>0;
+        if(!available){
+          const first=firstAvailable(today(),180);
+          if(first){selectedDate=first;const d=safeDate(first);if(d){viewYear=d.getFullYear();viewMonth=d.getMonth();}}
+        }
+        locationMessage=`현재 위치를 입력했습니다: ${draft.area}. 건물명과 상세 주소를 확인해 주세요.`;
+        renderCalendar();
+      }catch(error){
+        say(`현재 위치를 확인하지 못했습니다. 주소를 직접 입력해 주세요. ${String(error.message||'').slice(0,120)}`);
+        if(button){button.disabled=false;button.textContent='◎ 내 위치';}
+      }
+    },error=>{
+      const message=error.code===1?'위치 권한이 거부되었습니다. 브라우저 주소창에서 위치 권한을 허용해 주세요.':error.code===3?'위치 확인 시간이 초과되었습니다. 다시 시도하거나 주소를 직접 입력해 주세요.':'현재 위치를 확인하지 못했습니다. 주소를 직접 입력해 주세요.';
+      say(message);
+      if(button){button.disabled=false;button.textContent='◎ 내 위치';}
+    },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+  }
   function monthLabel(){return `${viewYear}년 ${viewMonth+1}월`;}
   function renderCalendar(){
     providerCache=null;profileCache=null;
@@ -2603,36 +2671,137 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     }
     const areaText=esc(draft.area);
     root.innerHTML=`<div class="cp-v12-calendar-head"><div><span class="pill">AI AVAILABILITY</span><h1>수거 가능 날짜 캘린더</h1><p>초록색 날짜는 해당 지역과 폐기물 종류를 취급하는 업체가 운영 가능한 날입니다. 날짜별 업체 수를 한눈에 확인하세요.</p></div><button class="light" type="button" id="cpV12BackToAi">← AI 신청으로 돌아가기</button></div>
-      <div class="cp-v12-request-summary card"><div><small>AI 분석 품목</small><b>${esc(draft.itemName)} · ${esc(draft.category)}</b></div><div><small>수거 위치</small><div class="cp-v12-area-edit"><input id="cpV12Area" value="${areaText}" aria-label="수거 위치"><button type="button" id="cpV12ApplyArea">지역 변경</button></div></div><div><small>수량</small><b>${esc(q)}</b></div></div>
+      <div class="cp-v12-request-summary card"><div><small>AI 분석 품목</small><b>${esc(draft.itemName)} · ${esc(draft.category)}</b></div><div><small>수거 위치</small><div class="cp-v12-area-edit"><input id="cpV12Area" value="${areaText}" aria-label="수거 위치"><button type="button" id="cpV12UseMyLocation" class="light">◎ 내 위치</button><button type="button" id="cpV12ApplyArea">지역 변경</button></div><small id="cpV12LocationStatus" class="tiny" aria-live="polite">${esc(locationMessage)}</small></div><div><small>수량</small><b>${esc(q)}</b></div></div>
       <div class="cp-v12-calendar-layout"><section class="card cp-v12-calendar-card"><div class="cp-v12-monthbar"><button type="button" id="cpV12Prev" aria-label="이전 달" ${viewYear===new Date().getFullYear()&&viewMonth===new Date().getMonth()?'disabled':''}>‹</button><h2>${monthLabel()}</h2><button type="button" id="cpV12Next" aria-label="다음 달">›</button></div>
         <div class="cp-v12-weekdays">${['월','화','수','목','금','토','일'].map((d,i)=>`<span class="${i===5?'sat':i===6?'sun':''}">${d}</span>`).join('')}</div>
         <div class="cp-v12-days">${cells}</div><div class="cp-v12-legend"><span><i class="is-open"></i> 수거 가능 업체 있음</span><span><i class="is-closed"></i> 가능 업체 없음</span></div>
       </section><aside class="card cp-v12-date-panel"><span class="pill">SELECTED DATE</span><h2>${formatLong(selectedDate)}</h2><div class="cp-v12-provider-count"><b>${providers.length}</b><span>개 업체 운영 가능</span></div>
         ${providers.length?providers.map(p=>{const s=scheduleOf(p);return `<article class="cp-v12-provider"><div><b>${esc(p.name)}</b><span class="cp-v12-provider-tag">${p.demo?'예시 업체':'등록 업체'}</span></div><p>${esc(s.startTime||'시간 협의')} ~ ${esc(s.endTime||'시간 협의')}</p><small>${esc((p.services||[]).join(' · ')||'수거 서비스')}</small></article>`;}).join(''):'<div class="cp-v12-none"><b>이 날짜에는 가능 업체가 없습니다.</b><p>달력에서 초록색 날짜를 선택하거나, 업체 관리에서 운영 일정을 확인해 주세요.</p></div>'}
         <div class="cp-v12-optional"><details><summary>추가 조건 수정 (선택)</summary><div class="formgrid"><div class="field"><label>수량</label><input id="cpV12Qty" type="number" min="0" step="0.1" value="${esc(draft.quantity.amount)}" placeholder="미입력 시 협의"></div><div class="field"><label>단위</label><select id="cpV12Unit"><option value="">협의</option>${['개','포대','kg','톤','박스','대','세트','장','자루'].map(u=>`<option value="${u}" ${draft.quantity.unit===u?'selected':''}>${u}</option>`).join('')}</select></div><div class="field full"><label>희망 시간대</label><select id="cpV12Time"><option value="시간 협의" ${draft.time==='시간 협의'?'selected':''}>시간 협의</option><option value="오전" ${draft.time==='오전'?'selected':''}>오전</option><option value="오후" ${draft.time==='오후'?'selected':''}>오후</option></select></div></div></details></div>
-        <button type="button" class="cp-v12-submit" id="cpV12Submit" ${providers.length?'':'disabled'}>이 날짜로 견적 요청하기</button><p class="tiny">선택한 날짜에 운영 가능한 업체에만 견적 요청을 전달합니다. 예약 확정은 업체의 회신과 최종 확인 후 진행됩니다.</p>
+        <button type="button" class="cp-v12-submit" id="cpV12Submit" ${providers.length?'':'disabled'}>신청 내용 최종 확인</button><p class="tiny">다음 화면에서 수량·위치·날짜를 최종 수정하고 확정할 수 있습니다. 예약 확정은 업체의 회신과 최종 확인 후 진행됩니다.</p>
       </aside></div>`;
     $('cpV12BackToAi').onclick=()=>window.go('find');
+    $('cpV12UseMyLocation').onclick=useMyLocationForCalendar;
     $('cpV12Prev').onclick=()=>{const now=new Date();if(viewYear===now.getFullYear()&&viewMonth===now.getMonth())return;viewMonth--;if(viewMonth<0){viewMonth=11;viewYear--;}renderCalendar();};
     $('cpV12Next').onclick=()=>{viewMonth++;if(viewMonth>11){viewMonth=0;viewYear++;}renderCalendar();};
     root.querySelectorAll('[data-cp-v12-date]').forEach(b=>b.onclick=()=>{selectedDate=b.dataset.cpV12Date;renderCalendar();});
-    $('cpV12ApplyArea').onclick=()=>{const v=$('cpV12Area').value.trim();if(!v){alert('수거 위치를 입력해 주세요.');return;}draft.area=v;const hidden=$('area');if(hidden)hidden.value=v;const first=firstAvailable(today(),180);selectedDate=first||today();const sd=safeDate(selectedDate);if(sd){viewYear=sd.getFullYear();viewMonth=sd.getMonth();}renderCalendar();};
+    $('cpV12ApplyArea').onclick=()=>{const v=$('cpV12Area').value.trim();if(!v){alert('수거 위치를 입력해 주세요.');return;}draft.area=v;locationMessage='입력한 수거 위치를 적용했습니다. 해당 지역의 가능 업체 일정으로 캘린더를 갱신했습니다.';const hidden=$('area');if(hidden){hidden.value=v;hidden.dataset.source='manual';}const latInput=$('locationLat'),lonInput=$('locationLon');if(latInput)latInput.value='';if(lonInput)lonInput.value='';const first=firstAvailable(today(),180);selectedDate=first||today();const sd=safeDate(selectedDate);if(sd){viewYear=sd.getFullYear();viewMonth=sd.getMonth();}renderCalendar();};
     $('cpV12Submit').onclick=submitCalendarRequest;
   }
-  function submitCalendarRequest(){
+  function ensureFinalReviewStyles(){
+    if($('cpFinalReviewStyle'))return;
+    const style=document.createElement('style');style.id='cpFinalReviewStyle';
+    style.textContent=`
+      #cpFinalReviewOverlay{position:fixed;inset:0;z-index:10050;background:rgba(9,22,16,.62);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+      #cpFinalReviewDialog{width:min(760px,100%);max-height:min(92vh,900px);overflow:auto;background:#fff;border-radius:22px;box-shadow:0 28px 90px rgba(0,0,0,.28);padding:24px;color:#1b2b22}
+      #cpFinalReviewDialog h2{font-size:23px;margin:8px 0 6px}#cpFinalReviewDialog .cp-fr-sub{font-size:13px;color:#6c7a70;margin:0 0 18px;line-height:1.6}
+      #cpFinalReviewDialog .cp-fr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      #cpFinalReviewDialog .cp-fr-field{display:flex;flex-direction:column;gap:6px;min-width:0}#cpFinalReviewDialog .cp-fr-field.full{grid-column:1/-1}
+      #cpFinalReviewDialog label{font-size:12px;font-weight:800;color:#45564a}
+      #cpFinalReviewDialog input,#cpFinalReviewDialog select,#cpFinalReviewDialog textarea{width:100%;min-width:0;border:1px solid #d5dfd7;border-radius:11px;padding:11px 12px;background:#fff;color:#1b2b22;font:inherit;font-size:14px}
+      #cpFinalReviewDialog textarea{min-height:86px;resize:vertical}
+      #cpFinalReviewDialog .cp-fr-location{display:flex;gap:7px}#cpFinalReviewDialog .cp-fr-location button{white-space:nowrap;padding:0 12px}
+      #cpFinalReviewDialog .cp-fr-candidates{border:1px solid #e0e8e1;border-radius:13px;padding:13px;margin-top:14px;background:#f8faf7}
+      #cpFinalReviewDialog .cp-fr-candidate-list{display:grid;gap:7px;margin-top:10px}
+      #cpFinalReviewDialog .cp-fr-provider{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e3eae4;border-radius:10px;padding:9px 11px;font-size:13px}
+      #cpFinalReviewDialog .cp-fr-provider small{color:#748177}
+      #cpFinalReviewDialog .cp-fr-no-match{font-size:12px;color:#9a4b36;margin-top:8px}
+      #cpFinalReviewDialog .cp-fr-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px;position:sticky;bottom:-24px;background:#fff;padding:14px 0 2px}
+      #cpFinalReviewDialog button{border:0;border-radius:11px;padding:12px 16px;font-weight:800;cursor:pointer}
+      #cpFinalReviewDialog .cp-fr-confirm{background:#176b4b;color:white}#cpFinalReviewDialog .cp-fr-confirm:disabled{opacity:.42;cursor:not-allowed}
+      #cpFinalReviewDialog .cp-fr-back{background:#edf2ec;color:#425247}
+      #cpFinalReviewDialog .cp-fr-tiny{font-size:11px;color:#758178;margin:8px 0 0;line-height:1.5}
+      @media(max-width:600px){#cpFinalReviewOverlay{padding:8px;align-items:flex-start}#cpFinalReviewDialog{padding:17px;border-radius:17px;max-height:96vh}#cpFinalReviewDialog .cp-fr-grid{grid-template-columns:1fr}#cpFinalReviewDialog .cp-fr-field.full{grid-column:auto}#cpFinalReviewDialog .cp-fr-location{flex-direction:column}#cpFinalReviewDialog .cp-fr-actions{bottom:-17px}}
+    `;document.head.appendChild(style);
+  }
+  function finalCandidates(area,category,date){
+    providerCache=null;profileCache=null;
+    if(!area||!category||!date||date<today())return [];
+    return matchingProviders(area,category,date);
+  }
+  function openFinalRequestReview(){
     if(!draft||!selectedDate)return;
-    const area=$('cpV12Area')?.value?.trim()||draft.area;draft.area=area;
-    const live=matchingProviders(area,draft.category,selectedDate);
-    if(!live.length){alert('선택 날짜에 가능한 업체가 없어 신청할 수 없습니다. 다른 초록색 날짜를 선택해 주세요.');renderCalendar();return;}
-    const qty=$('cpV12Qty')?.value?.trim()||draft.quantity.amount;
-    const unit=$('cpV12Unit')?.value||draft.quantity.unit;
-    const time=$('cpV12Time')?.value||draft.time||'시간 협의';
-    const req={id:Date.now(),name:draft.itemName,itemName:draft.itemName,cat:draft.category,area,userType:draft.userType,amount:qty?Number(qty):'',unit:qty?(unit||'개'):'수량 협의',date:selectedDate,time,detail:draft.originalText+(qty?'': '\n수량은 업체와 협의'),requestText:draft.originalText,aiClassification:{category:draft.category,reason:draft.reason,confidence:draft.confidence,source:draft.source},source:draft.source==='ai'?'ai':'ai_fallback',status:`${live.length}개 업체에 견적 요청 전달 완료`,statusKey:'wait',quote:null,offers:live.map(p=>({providerId:p.id,providerName:p.name,estimateFrom:Math.round(Number(p.price)||0),quote:null,status:'업체 견적 회신 대기',services:p.services||[],specialty:p.specialty||'',demo:!!p.demo})),messages:[{from:'system',text:`${formatLong(selectedDate)} 수거 일정으로 ${live.map(p=>p.name).join(', ')} ${live.length}곳에 견적 요청을 전달했습니다. 선택한 날짜에 운영 가능한 업체만 포함했습니다.`}],created:new Date().toLocaleString('ko-KR')};
-    const all=read(REQUEST_KEY,[]);all.unshift(req);
-    try{write(REQUEST_KEY,all);if(typeof items!=='undefined')items=all;}catch(e){alert('견적 요청 저장에 실패했습니다. 브라우저 저장 공간을 확인해 주세요.');return;}
-    try{window.renderMy?.();window.renderAdmin?.();window.renderPartner?.();}catch(e){console.warn('request refresh skipped',e);}
-    draft=null;selectedDate='';window.go('my');
-    const status=$('myList');if(status){const note=document.createElement('div');note.className='notice';note.innerHTML=`<b>AI 견적 요청이 접수되었습니다.</b><br>${esc(req.name)} · ${esc(formatLong(req.date))} · ${live.length}개 업체에 전달`;status.prepend(note);}
+    ensureFinalReviewStyles();
+    $('cpFinalReviewOverlay')?.remove();
+    const initialArea=$('cpV12Area')?.value?.trim()||draft.area||'';
+    const initialQty=$('cpV12Qty')?String($('cpV12Qty').value||'').trim():(draft.quantity.amount||'');
+    const initialUnit=$('cpV12Unit')?String($('cpV12Unit').value||''):(draft.quantity.unit||'');
+    const initialTime=$('cpV12Time')?.value||draft.time||'시간 협의';
+    const overlay=document.createElement('div');overlay.id='cpFinalReviewOverlay';
+    overlay.innerHTML=`<section id="cpFinalReviewDialog" role="dialog" aria-modal="true" aria-labelledby="cpFinalReviewTitle">
+      <span class="pill">FINAL REQUEST REVIEW</span><h2 id="cpFinalReviewTitle">견적 요청 내용을 최종 확인해 주세요</h2><p class="cp-fr-sub">AI가 정리한 내용을 확인하고 필요한 항목을 수정한 뒤 확정할 수 있어요. 아래에서 수정한 값이 실제 업체 견적 요청에 전달됩니다.</p>
+      <form id="cpFinalReviewForm">
+       <div class="cp-fr-grid">
+        <div class="cp-fr-field"><label for="cpFrItem">폐기물 품목 *</label><input id="cpFrItem" maxlength="100" required value="${esc(draft.itemName)}"></div>
+        <div class="cp-fr-field"><label for="cpFrCategory">폐기물 분류 *</label><select id="cpFrCategory">${CATS.map(c=>`<option value="${esc(c)}" ${draft.category===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+        <div class="cp-fr-field full"><label for="cpFrArea">수거 위치 *</label><div class="cp-fr-location"><input id="cpFrArea" maxlength="200" required value="${esc(initialArea)}" placeholder="예: 충남 아산시 모종동"><button type="button" class="cp-fr-back" id="cpFrUseLocation">◎ 내 위치</button></div><small id="cpFrLocationStatus" class="cp-fr-tiny">주소를 수정하면 해당 지역의 가능 업체가 다시 계산됩니다.</small></div>
+        <div class="cp-fr-field"><label for="cpFrDate">희망 수거 날짜 *</label><input id="cpFrDate" type="date" required min="${today()}" value="${esc(selectedDate)}"></div>
+        <div class="cp-fr-field"><label for="cpFrTime">희망 시간대</label><select id="cpFrTime"><option value="시간 협의" ${initialTime==='시간 협의'?'selected':''}>시간 협의</option><option value="오전" ${initialTime==='오전'?'selected':''}>오전</option><option value="오후" ${initialTime==='오후'?'selected':''}>오후</option></select></div>
+        <div class="cp-fr-field"><label for="cpFrAmount">수량 / 물량</label><input id="cpFrAmount" type="number" min="0.1" step="0.1" value="${esc(initialQty)}" placeholder="예: 2"></div>
+        <div class="cp-fr-field"><label for="cpFrUnit">단위</label><select id="cpFrUnit"><option value="" ${!initialUnit?'selected':''}>수량 협의</option>${['개','포대','kg','톤','박스','대','세트','장','자루'].map(u=>`<option value="${u}" ${initialUnit===u?'selected':''}>${u}</option>`).join('')}</select></div>
+        <div class="cp-fr-field full"><label for="cpFrDetail">상세 요청 내용</label><textarea id="cpFrDetail" maxlength="1200">${esc(draft.originalText||'')}</textarea></div>
+       </div>
+       <div class="cp-fr-candidates"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>선택 조건에 맞는 업체</b><b id="cpFrProviderCount">확인 중…</b></div><div id="cpFrProviderList" class="cp-fr-candidate-list"></div><div id="cpFrAvailabilityMessage" class="cp-fr-no-match" aria-live="polite"></div></div>
+       <p class="cp-fr-tiny">수량을 비워두면 ‘수량 협의’로 전달됩니다. 이 단계에서 확정해도 예약이 확정되는 것은 아니며, 업체가 견적을 회신한 뒤 진행됩니다.</p>
+       <div class="cp-fr-actions"><button type="button" class="cp-fr-back" id="cpFrCancel">이전으로</button><button type="submit" class="cp-fr-confirm" id="cpFrConfirm">이 내용으로 견적 요청 확정</button></div>
+      </form>
+    </section>`;
+    document.body.appendChild(overlay);
+    const byId=id=>overlay.querySelector('#'+id);
+    let currentCandidates=[];
+    const refresh=()=>{
+      const area=byId('cpFrArea').value.trim(),category=byId('cpFrCategory').value,date=byId('cpFrDate').value;
+      currentCandidates=finalCandidates(area,category,date);
+      byId('cpFrProviderCount').textContent=`${currentCandidates.length}곳 가능`;
+      byId('cpFrProviderList').innerHTML=currentCandidates.length?currentCandidates.map(p=>{const sch=scheduleOf(p);return `<div class="cp-fr-provider"><b>${esc(p.name)}</b><small>${esc(sch.startTime||'시간 협의')}~${esc(sch.endTime||'시간 협의')}</small></div>`;}).join(''):'<div class="cp-v12-none">해당 조건에 맞는 업체가 없습니다.</div>';
+      byId('cpFrAvailabilityMessage').textContent=currentCandidates.length?'확인된 가능 업체에만 견적 요청이 전달됩니다.':'지역·분류·날짜를 바꾸거나 업체 운영 일정을 확인해 주세요.';
+      const amount=byId('cpFrAmount').value.trim(),unit=byId('cpFrUnit').value;
+      const amountOk=!amount||(Number.isFinite(Number(amount))&&Number(amount)>0&&!!unit);
+      byId('cpFrConfirm').disabled=!currentCandidates.length||!area||!date||date<today()||!byId('cpFrItem').value.trim()||!amountOk;
+    };
+    ['cpFrArea','cpFrDate','cpFrCategory','cpFrAmount','cpFrUnit','cpFrItem'].forEach(id=>byId(id).addEventListener(id==='cpFrArea'?'input':'change',refresh));
+    byId('cpFrItem').addEventListener('input',refresh);
+    byId('cpFrCancel').onclick=()=>overlay.remove();
+    overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove();});
+    byId('cpFrUseLocation').onclick=()=>{
+      const b=byId('cpFrUseLocation'),status=byId('cpFrLocationStatus');
+      if(!navigator.geolocation){status.textContent='이 브라우저에서는 위치 확인을 지원하지 않습니다. 주소를 직접 입력해 주세요.';return;}
+      b.disabled=true;b.textContent='위치 확인 중…';status.textContent='현재 위치를 주소로 변환하고 있습니다…';
+      navigator.geolocation.getCurrentPosition(async pos=>{
+        try{
+          const url=`https://summer-pine-07be.i53584287.workers.dev/reverse-geocode?lat=${encodeURIComponent(pos.coords.latitude)}&lon=${encodeURIComponent(pos.coords.longitude)}`;
+          const res=await fetch(url,{headers:{'Accept':'application/json'},cache:'no-store'});const data=await res.json();
+          if(!res.ok||!data.address)throw new Error(data.detail||data.error||`HTTP ${res.status}`);
+          byId('cpFrArea').value=String(data.address).trim();status.textContent='현재 위치를 입력했습니다. 건물명과 상세 주소를 확인해 주세요.';refresh();
+        }catch(err){status.textContent=`주소 변환에 실패했습니다. 직접 입력해 주세요. ${String(err.message||'').slice(0,100)}`;}
+        finally{b.disabled=false;b.textContent='◎ 내 위치';}
+      },err=>{status.textContent=err.code===1?'위치 권한이 거부되었습니다. 브라우저에서 위치 권한을 허용하거나 주소를 직접 입력해 주세요.':'현재 위치를 확인하지 못했습니다. 주소를 직접 입력해 주세요.';b.disabled=false;b.textContent='◎ 내 위치';},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+    };
+    byId('cpFinalReviewForm').onsubmit=e=>{
+      e.preventDefault();
+      const itemName=byId('cpFrItem').value.trim(),category=byId('cpFrCategory').value,area=byId('cpFrArea').value.trim(),date=byId('cpFrDate').value;
+      const amountRaw=byId('cpFrAmount').value.trim(),unitValue=byId('cpFrUnit').value,time=byId('cpFrTime').value,detail=byId('cpFrDetail').value.trim();
+      if(!itemName||!area||!date){alert('품목, 수거 위치, 희망 날짜를 입력해 주세요.');return;}
+      if(date<today()){alert('오늘 이후 날짜를 선택해 주세요.');return;}
+      if(amountRaw&&(!Number.isFinite(Number(amountRaw))||Number(amountRaw)<=0||!unitValue)){alert('수량을 입력했다면 0보다 큰 숫자와 단위를 선택해 주세요.');return;}
+      const live=finalCandidates(area,category,date);
+      if(!live.length){refresh();alert('선택한 조건에 가능한 업체가 없습니다. 날짜나 위치를 다시 확인해 주세요.');return;}
+      const qty=amountRaw?Number(amountRaw):'';
+      const requestDetail=detail||draft.originalText||'';
+      const req={id:Date.now(),name:itemName,itemName,cat:category,area,userType:draft.userType||'가정',amount:qty,unit:qty?unitValue:'수량 협의',date,time,detail:requestDetail,requestText:requestDetail,aiClassification:{category,reason:draft.reason,confidence:draft.confidence,source:draft.source},source:draft.source==='ai'?'ai':'ai_fallback',status:`${live.length}개 업체에 견적 요청 전달 완료`,statusKey:'wait',quote:null,offers:live.map(p=>({providerId:p.id,providerName:p.name,estimateFrom:Math.round(Number(p.price)||0),quote:null,status:'업체 견적 회신 대기',services:p.services||[],specialty:p.specialty||'',demo:!!p.demo})),messages:[{from:'system',text:`${formatLong(date)} 수거 일정으로 ${live.map(p=>p.name).join(', ')} ${live.length}곳에 견적 요청을 전달했습니다. 최종 확인에서 입력한 수량·위치·희망 시간을 포함했습니다.`}],created:new Date().toLocaleString('ko-KR'),finalReviewConfirmed:true};
+      const all=read(REQUEST_KEY,[]);all.unshift(req);
+      try{write(REQUEST_KEY,all);if(typeof items!=='undefined')items=all;}catch(err){alert('견적 요청 저장에 실패했습니다. 브라우저 저장 공간을 확인해 주세요.');return;}
+      overlay.remove();
+      try{window.renderMy?.();window.renderAdmin?.();window.renderPartner?.();}catch(err){console.warn('request refresh skipped',err);}
+      draft=null;selectedDate='';window.go('my');
+      const status=$('myList');if(status){const note=document.createElement('div');note.className='notice';note.innerHTML=`<b>AI 견적 요청이 접수되었습니다.</b><br>${esc(req.name)} · ${esc(formatLong(req.date))} · ${live.length}개 업체에 전달`;status.prepend(note);}
+    };
+    refresh();
+    byId('cpFrItem').focus();
+  }
+  function submitCalendarRequest(){
+    // Do not save immediately. Always give the customer one final editable review.
+    openFinalRequestReview();
   }
 
   // AI button now performs classification only, then opens the month calendar.
@@ -2655,13 +2824,26 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
       finally{clearTimeout(timer);}
       if(!classification||classification.needsClarification||!CATS.includes(classification.wasteCategory))classification=classifyFallback(raw);
       if(!classification||!CATS.includes(classification.wasteCategory))throw new Error(problem||'품목을 분류하지 못했습니다. 소파, 침대, 생활쓰레기처럼 품목을 조금 더 구체적으로 입력해 주세요.');
-      const quantity=parseQuantity(raw),area=parseArea(raw);
-      draft={itemName:String(classification.itemName||classification.wasteCategory).slice(0,80),category:classification.wasteCategory,originalText:raw,area,quantity,time:/오후|저녁/.test(raw)?'오후':/오전|아침/.test(raw)?'오전':'시간 협의',userType:/사업장|회사|매장|사무실|공장|식당/.test(raw)?'사업장':'가정',reason:String(classification.reason||'입력한 키워드를 기준으로 품목을 분류했습니다.'),confidence:classification.confidence||'medium',source:classification.source==='keyword_fallback'?'server_fallback':(problem?'local_fallback':'ai')};
+      const customerContext=String(window.cpChatQuantitySource||raw),quantity=parseQuantity(customerContext),area=parseArea(raw);window.cpChatQuantitySource='';
+      draft={itemName:String(classification.itemName||classification.wasteCategory).slice(0,80),category:classification.wasteCategory,originalText:raw,area,quantity,time:/오후|저녁/.test(customerContext)?'오후':/오전|아침/.test(customerContext)?'오전':'시간 협의',userType:/사업장|회사|매장|사무실|공장|식당/.test(customerContext+' '+raw)?'사업장':'가정',reason:String(classification.reason||'입력한 품목과 설명을 기준으로 분류했습니다.'),confidence:classification.confidence||'medium',source:classification.source==='keyword_fallback'?'server_fallback':(problem?'local_fallback':'ai')};
       if($('waste'))$('waste').value=draft.category;if($('area'))$('area').value=area;
       const start=firstAvailable(today(),180),firstDate=safeDate(start||today());selectedDate=start||today();if(firstDate){viewYear=firstDate.getFullYear();viewMonth=firstDate.getMonth();}
       renderCalendar();window.go('availability');
     }catch(e){console.error('AI classify and calendar error',e);say(`분석을 완료하지 못했습니다: ${String(e.message||e).slice(0,170)}`);}
-    finally{if(button){button.disabled=false;button.textContent='AI로 업체와 수거 가능 날짜 찾기';}}
+    finally{window.cpChatQuantitySource='';if(button){button.disabled=false;button.textContent='AI로 업체와 수거 가능 날짜 찾기';}}
+  };
+
+  // The chat and the one-line homepage AI intake now share the exact same request pipeline.
+  window.cpStartQuoteRequestFromChat=function(transcript,customerText){
+    const target=$('cpAiRequestText');
+    const text=String(transcript||'').trim();
+    if(!target||!text){alert('상담 내용을 먼저 입력해 주세요.');return;}
+    // Only quantities explicitly typed by the customer prefill the review; AI examples never become assumed volume.
+    window.cpChatQuantitySource=String(customerText||'').trim();
+    target.value=('[AI 상담에서 확인한 견적 요청 내용]\n'+text).slice(0,1180);
+    $('cpAiPanel')?.classList.remove('open');
+    window.go('find');
+    window.cpSubmitAiRequest?.();
   };
 
   // Partner Center: dedicated cross-company registry/management screen.
