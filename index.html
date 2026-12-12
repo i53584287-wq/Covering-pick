@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#142e27"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<title>COVERING PICK | Smart Waste Service Platform</title>
+<title>COVERING PICK | 폐기물 수거 업체 견적 비교 플랫폼</title>
 <style>
 :root{--green:#176b4b;--deep:#103d2d;--mint:#eaf5ee;--bg:#f4f7f5;--ink:#182820;--muted:#718078;--line:#e1e9e4;--white:#fff;--gold:#fff2dc;--blue:#eef3ff;--red:#fff0ef}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}button,input,select,textarea{font:inherit}button{border:0;border-radius:11px;padding:10px 14px;background:var(--green);color:#fff;font-weight:800;cursor:pointer}button:hover{filter:brightness(.96)}button:disabled{opacity:.45;cursor:not-allowed}.light{background:#edf4ef;color:var(--green)}.linebtn{background:#fff;color:var(--green);border:1px solid #c9ddd0}.danger{background:var(--red);color:#a33b32;border:1px solid #f1d3cf}.mini{padding:7px 10px;font-size:12px}
@@ -857,7 +857,8 @@ renderMy();renderPartner();
         body: JSON.stringify({
           messages: history.slice(-8),
           language: (typeof lang === "string" ? lang : "ko"),
-          location: (document.getElementById("area")?.value || "").trim()
+          location: (document.getElementById("area")?.value || "").trim(),
+          providers: (window.cpGetProviderMatches ? window.cpGetProviderMatches(document.getElementById("area")?.value || "", "") : [])
         })
       });
       const data = await readJsonResponse(response);
@@ -1042,4 +1043,99 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
 }));
 </script>
 
+<script id="covering-pick-marketplace-v1">
+(function(){
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const won = n => Number(n||0).toLocaleString('ko-KR')+'원';
+  const STORAGE_PROVIDERS='cp_marketplace_providers_v1';
+  let providers=[];
+  try{providers=JSON.parse(localStorage.getItem(STORAGE_PROVIDERS)||'[]')}catch(e){providers=[]}
+  if(!providers.length){
+    providers=[
+      {id:'demo-a',name:'데모 수거업체 A',areas:['아산시','모종동','배방읍','탕정면'],cats:['대형폐기물','생활폐기물'],price:35000,services:['방문 수거','가구 운반'],active:true,demo:true},
+      {id:'demo-b',name:'데모 수거업체 B',areas:['아산시','모종동','온양동','배방읍'],cats:['대형폐기물','재활용품'],price:42000,services:['방문 수거','분해 작업 협의'],active:true,demo:true},
+      {id:'demo-c',name:'데모 수거업체 C',areas:['아산시','모종동','둔포면'],cats:['대형폐기물','사업장폐기물'],price:50000,services:['실내 운반','대형 가구 수거'],active:true,demo:true}
+    ]; localStorage.setItem(STORAGE_PROVIDERS,JSON.stringify(providers));
+  }
+  const saveProviders=()=>localStorage.setItem(STORAGE_PROVIDERS,JSON.stringify(providers));
+  const originalGo=window.go;
+  window.go=function(id){originalGo(id);if(id==='admin')renderProviderAdmin();if(id==='partner')renderPartner();if(id==='my')renderMy();};
+
+  // Keep the marketplace positioning after the user changes the interface language.
+  const marketplaceCopy={
+    ko:{hero_title:'버릴 물건만 알려주세요.<br>수거 업체 견적을 비교해 드려요.',hero_desc:'폐기물 종류와 수거 위치를 등록하면 조건에 맞는 업체를 찾고, 업체별 견적과 수거 조건을 한곳에서 비교할 수 있습니다.',hero_tagline:'업체 찾기 · 견적 비교 · 원하는 업체 선택',find_title:'수거 업체 견적 요청',find_sub:'품목과 수거 위치를 등록하면 조건에 맞는 업체에 견적 요청을 보냅니다.',btn_search:'조건에 맞는 업체 찾고 견적 요청하기',compare_title:'수거 업체 비교',compare_sub:'업체별 수거 가능 품목과 서비스 조건을 확인하고 견적을 비교하세요.',compare_notice:'실제 제휴 업체가 등록되기 전에는 데모 업체만 표시됩니다. 데모 업체와 가격은 실제 업체·견적이 아닙니다.',j2:'조건에 맞는 업체에 견적 요청',j2d:'지역과 품목에 맞는 수거 업체에 한 번에 견적을 요청합니다.',j3:'원하는 업체 선택',j3d:'업체가 제출한 가격과 서비스 조건을 비교하고 예약을 진행합니다.'},
+    en:{hero_title:'Tell us what you need removed.<br>Compare collection provider quotes.',hero_desc:'Enter the item and pickup location. We find matching providers so you can compare their quotes and service conditions in one place.',hero_tagline:'Find providers · Compare quotes · Choose your provider',find_title:'Request collection quotes',find_sub:'Enter the item and pickup location to request quotes from matching providers.',btn_search:'Find matching providers and request quotes',compare_title:'Compare collection providers',compare_sub:'Compare accepted items, service conditions and provider quotes.',compare_notice:'Demo providers appear until real partners are registered. Demo names and prices are not real providers or quotes.',j2:'Request quotes from matching providers',j2d:'Send one request to providers that match your location and item.',j3:'Choose your preferred provider',j3d:'Compare submitted prices and service conditions, then proceed to booking.'}
+  };
+  Object.keys(I18N).forEach(k=>{if(I18N[k])Object.assign(I18N[k],marketplaceCopy[k]||marketplaceCopy.en);});
+  // Reposition the product around provider discovery and quote comparison.
+  const heroTitle=document.querySelector('.hero h1');
+  if(heroTitle)heroTitle.innerHTML='버릴 물건만 알려주세요.<br>수거 업체 견적을 비교해 드려요.';
+  const heroDesc=document.querySelector('.hero p');
+  if(heroDesc)heroDesc.textContent='폐기물 종류와 수거 위치를 등록하면 조건에 맞는 업체를 찾고, 업체별 견적과 수거 조건을 한곳에서 비교할 수 있습니다.';
+  const tagline=document.querySelector('[data-i18n="hero_tagline"]');if(tagline)tagline.textContent='업체 찾기 · 견적 비교 · 원하는 업체 선택';
+  const j2=document.querySelector('[data-i18n="j2"]');if(j2)j2.textContent='조건에 맞는 업체에 견적 요청';
+  const j2d=document.querySelector('[data-i18n="j2d"]');if(j2d)j2d.textContent='지역과 품목에 맞는 수거 업체에 한 번에 견적을 요청합니다.';
+  const journey=document.querySelectorAll('#home .section .grid .card');
+  if(journey.length>=3){journey[1].querySelector('h3').textContent='업체별 견적 비교';journey[1].querySelector('p').textContent='업체가 제시한 가격, 수거 가능일, 운반·분해 조건을 비교합니다.';journey[2].querySelector('h3').textContent='원하는 업체 선택';journey[2].querySelector('p').textContent='마음에 드는 업체를 선택해 예약을 진행합니다.';}
+  const footer=document.querySelector('.footer');if(footer)footer.innerHTML='COVERING PICK · 폐기물 수거 업체 매칭 플랫폼<br>고객의 견적 요청과 업체의 실제 견적을 연결합니다.';
+  const findSub=document.querySelector('#find .head .muted');if(findSub)findSub.textContent='품목과 수거 위치를 등록하면 조건에 맞는 업체에 견적 요청을 보냅니다.';
+  const findButton=document.querySelector('#find .actions button');if(findButton)findButton.textContent='조건에 맞는 업체 찾고 견적 요청하기';
+  const compareSub=document.querySelector('#compare .head .muted');if(compareSub)compareSub.textContent='업체별 수거 가능 품목과 서비스 조건을 확인하고 견적을 비교하세요.';
+  const compareNotice=document.querySelector('#compare .notice');if(compareNotice)compareNotice.textContent='실제 제휴 업체가 등록되기 전에는 데모 업체만 표시됩니다. 데모 업체와 가격은 실제 업체·견적이 아닙니다.';
+
+  // Admin: provider data is entered by the operator; no fabricated real-world provider claims.
+  function renderProviderAdmin(){
+    const admin=$('admin');if(!admin)return;
+    let panel=$('cpProviderAdmin');
+    if(!panel){panel=document.createElement('div');panel.id='cpProviderAdmin';panel.className='section card';const list=$('adminList');list?.parentNode.insertBefore(panel,list.parentNode.firstChild.nextSibling);}
+    panel.innerHTML=`<div class="head"><div><span class="pill">PROVIDER DATABASE</span><h3>수거 업체 데이터 등록·관리</h3><p class="tiny">관리자가 실제 업체와 확인된 요금 기준을 입력합니다. 데모 업체는 실제 제휴 업체가 아닙니다.</p></div><span class="status">${providers.filter(p=>p.active&&!p.demo).length}개 실제 등록</span></div>
+      <div class="formgrid"><div class="field"><label>업체명</label><input id="cpPName" placeholder="업체명 입력"></div><div class="field"><label>기본 예상 시작가(원)</label><input id="cpPPrice" type="number" min="0" placeholder="예: 35000"></div><div class="field"><label>서비스 지역</label><input id="cpPAreas" placeholder="예: 아산시, 모종동, 배방읍"></div><div class="field"><label>취급 폐기물 분류</label><select id="cpPCat"><option>대형폐기물</option><option>생활폐기물</option><option>재활용품</option><option>사업장폐기물</option></select></div><div class="field full"><label>제공 서비스</label><input id="cpPServices" placeholder="예: 방문 수거, 실내 운반, 분해 작업"></div><div class="field full"><button type="button" id="cpAddProvider">업체 등록</button></div></div>
+      <div class="section"><h3>등록된 업체</h3><div id="cpProviderRows"></div></div>`;
+    $('cpAddProvider').onclick=()=>{const name=$('cpPName').value.trim(),price=Number($('cpPPrice').value),areas=$('cpPAreas').value.split(',').map(x=>x.trim()).filter(Boolean),cat=$('cpPCat').value,services=$('cpPServices').value.split(',').map(x=>x.trim()).filter(Boolean);if(!name||!areas.length||!Number.isFinite(price)||price<0){alert('업체명, 기본 시작가, 서비스 지역을 정확히 입력해 주세요.');return;}providers.unshift({id:'p-'+Date.now(),name,price,areas,cats:[cat],services,active:true,demo:false});saveProviders();$('cpPName').value='';$('cpPPrice').value='';$('cpPAreas').value='';$('cpPServices').value='';renderProviderAdmin();renderCompare();alert('업체 데이터가 이 브라우저에 저장되었습니다. 실제 여러 고객과 공유하려면 서버 DB 연결이 필요합니다.');};
+    $('cpProviderRows').innerHTML=providers.map(p=>`<div class="provider" style="border-bottom:1px solid var(--line);padding:10px 0"><div><b>${esc(p.name)} ${p.demo?'<span class="pill gold">데모</span>':'<span class="pill">관리자 등록</span>'}</b><p>${esc(p.areas.join(', '))} · ${esc(p.cats.join(', '))}</p><span class="tiny">시작가 ${won(p.price)} · ${esc((p.services||[]).join(', '))}</span></div><div class="actions"><button class="danger mini" data-del-provider="${esc(p.id)}">삭제</button></div></div>`).join('');
+    panel.querySelectorAll('[data-del-provider]').forEach(b=>b.onclick=()=>{const p=providers.find(x=>x.id===b.dataset.delProvider);if(p?.demo){alert('데모 데이터는 초기 예시로 유지됩니다.');return;}if(confirm('이 업체 데이터를 삭제할까요?')){providers=providers.filter(x=>x.id!==b.dataset.delProvider);saveProviders();renderProviderAdmin();renderCompare();}});
+  }
+  window.renderProviderAdmin=renderProviderAdmin;
+
+  // Requests are sent to all active providers matching both category and region.
+  window.searchProviders=function(){
+    const area=$('area').value.trim(),cat=$('waste').value,amount=Math.max(1,Number($('amount').value)||1),unit=$('unit').value;
+    if(!area){alert('수거 지역을 입력해 주세요.');return;}
+    const normalized=area.replace(/\s/g,'');
+    const matches=providers.filter(p=>p.active&&p.cats.includes(cat)&&p.areas.some(a=>normalized.includes(a.replace(/\s/g,''))||a.replace(/\s/g,'').includes(normalized)));
+    const req={id:Date.now(),name:$('detail').value.trim()||cat,cat,area, userType:$('userType').value,amount,unit,date:$('date').value,time:$('time').value,detail:$('detail').value,photoName:$('photo').files?.[0]?.name||'',status:'업체 견적 요청 중',statusKey:'wait',quote:null,offers:matches.map(p=>({providerId:p.id,providerName:p.name,estimateFrom:Math.round(p.price),quote:null,status:'요청 대기',services:p.services||[],demo:!!p.demo})),messages:[{from:'system',text:`조건에 맞는 업체 ${matches.length}곳에 견적 요청을 생성했습니다.`}],created:new Date().toLocaleString('ko-KR')};
+    items.unshift(req);save();
+    $('findResult').classList.remove('hide');
+    $('findCards').innerHTML=`<div class="card" style="margin-bottom:12px"><span class="pill">견적 요청 생성</span><h3>${matches.length}개 업체를 찾았습니다.</h3><p>${esc(area)} · ${esc(cat)} · ${amount}${esc(unit)}</p><p class="tiny">아래 예상 시작가는 업체 데이터에 등록된 기준입니다. 업체의 최종 견적과 다를 수 있습니다.</p></div>`+(matches.length?matches.map(p=>`<div class="card provider"><div><span class="pill">${p.demo?'데모 업체':'등록 업체'}</span><h3>${esc(p.name)}</h3><p>${esc(p.services.join(' · ')||'수거 서비스')}</p><div class="meta"><span class="tiny">가능 지역: ${esc(p.areas.join(', '))}</span><span class="tiny">취급: ${esc(p.cats.join(', '))}</span></div></div><div><div class="price">${won(p.price)}~</div><div class="tiny">등록된 예상 시작가</div><span class="status wait">견적 요청 대기</span></div></div>`).join(''):`<div class="card empty"><b>현재 조건에 맞는 등록 업체가 없습니다.</b>지역 또는 품목을 바꾸거나, 업체 등록 후 다시 검색해 주세요.</div>`)+`<div class="actions"><button onclick="go('my');openDetail(${req.id})">내 견적 요청 확인</button></div>`;
+    go('find');$('findResult').classList.remove('hide');
+  };
+
+  // Render customer quote comparison, including each provider's submitted amount.
+  const baseRenderMy=window.renderMy;
+  window.renderMy=function(){baseRenderMy();const list=$('myList');if(!list)return;items.forEach(r=>{const el=[...list.querySelectorAll('button')].find(b=>(b.getAttribute('onclick')||'').includes(`openDetail(${r.id})`));if(el&&r.offers?.length){const parent=el.closest('.provider');if(parent){const note=document.createElement('div');note.className='tiny';note.textContent=`업체 ${r.offers.length}곳 요청 · 견적 회신 ${r.offers.filter(o=>o.quote).length}곳`;parent.firstElementChild.appendChild(note);}}});};
+  const baseOpenDetail=window.openDetail;
+  window.openDetail=function(id){baseOpenDetail(id);const r=items.find(x=>x.id===id);if(!r)return;const box=$('myDetail');if(!box||!r.offers?.length)return;const offers=document.createElement('div');offers.className='section card';offers.innerHTML=`<h3>업체별 견적 비교</h3><p class="tiny">업체가 회신한 금액을 비교하고 원하는 업체를 선택하세요. 회신 전 금액은 예상 시작가입니다.</p>`+r.offers.map(o=>`<div class="provider" style="border-bottom:1px solid var(--line);padding:12px 0"><div><b>${esc(o.providerName)} ${o.demo?'<span class="pill gold">데모</span>':''}</b><p>${esc((o.services||[]).join(' · '))}</p><span class="status ${o.quote?'':'wait'}">${o.quote?'견적 회신 완료':'회신 대기'}</span></div><div><div class="price">${o.quote?won(o.quote):won(o.estimateFrom)+'~'}</div><div class="tiny">${o.quote?'업체 제출 견적':'예상 시작가'}</div>${o.quote?`<button class="mini" onclick="chooseOffer(${r.id},'${esc(o.providerId)}')">이 업체 선택</button>`:''}</div></div>`).join('');box.appendChild(offers);};
+  window.chooseOffer=function(requestId,providerId){const r=items.find(x=>x.id===requestId),o=r?.offers?.find(x=>x.providerId===providerId);if(!r||!o||!o.quote){alert('업체가 실제 견적을 회신한 뒤 선택할 수 있습니다.');return;}r.selectedProviderId=providerId;r.selectedProviderName=o.providerName;r.quote=o.quote;r.status='업체 선택 완료';r.statusKey='quote';r.messages.push({from:'me',text:`${o.providerName} 업체를 선택했습니다. 견적 ${won(o.quote)}`});save();openDetail(requestId);};
+
+  // Partner desk: each provider can respond to a request with its own quote.
+  window.renderPartner=function(){
+    const requests=items.filter(r=>r.offers?.length);$('pNew').textContent=requests.filter(r=>r.offers.some(o=>!o.quote)).length;$('pQuote').textContent=requests.filter(r=>r.offers.some(o=>o.quote)).length;$('pBook').textContent=items.filter(r=>r.statusKey==='book').length;$('pCancel').textContent=items.filter(r=>r.statusKey==='cancel').length;
+    const list=$('partnerList');if(!list)return;
+    list.innerHTML=requests.length?requests.map(r=>`<div class="card" style="margin:10px 0"><div class="head"><div><b>${esc(r.name)} · ${esc(r.cat)}</b><p class="tiny">${esc(r.area)} · ${r.amount}${esc(r.unit)} · 희망일 ${esc(r.date||'협의')}</p></div><span class="status">요청 #${String(r.id).slice(-5)}</span></div>${r.offers.map(o=>`<div class="provider"><div><b>${esc(o.providerName)}</b><p class="tiny">${esc((o.services||[]).join(' · '))} · ${o.quote?'견적 '+won(o.quote):'견적 미회신'}</p></div><div class="actions">${o.quote?'<span class="status">회신 완료</span>':`<button class="mini" onclick="partnerSubmitOffer(${r.id},'${esc(o.providerId)}')">이 업체 견적 제출</button>`}</div></div>`).join('')}</div>`).join(''):`<div class="empty"><b>아직 업체 견적 요청이 없습니다.</b>고객이 품목과 지역을 등록하면 이곳에 표시됩니다.</div>`;
+  };
+  window.partnerSubmitOffer=function(rid,pid){const r=items.find(x=>x.id===rid),o=r?.offers?.find(x=>x.providerId===pid);if(!o)return;const v=prompt(`${o.providerName}의 최종 견적 금액(원)을 입력하세요.`,String(o.estimateFrom));if(v===null)return;const n=Number(v);if(!Number.isFinite(n)||n<1){alert('1원 이상의 금액을 입력해 주세요.');return;}o.quote=Math.round(n);o.status='견적 회신';r.status='업체 견적 회신 도착';r.statusKey='answer';r.messages.push({from:'partner',text:`${o.providerName} 업체 견적 회신: ${won(n)}`});save();renderPartner();alert('견적 회신을 저장했습니다. 고객의 마이페이지에서 비교할 수 있습니다.');};
+
+  // Keep quote confirmation tied to a chosen provider.
+  window.confirmBooking=function(id){const r=items.find(x=>x.id===id);if(!r)return;if(!r.selectedProviderId){alert('먼저 업체별 견적에서 원하는 업체를 선택해 주세요.');return;}if(!confirm('선택한 업체로 예약을 진행할까요?'))return;r.status='예약 요청';r.statusKey='book';r.messages.push({from:'me',text:`${r.selectedProviderName} 업체로 예약 요청`});save();openDetail(id);};
+  // Expose only compact provider records to the AI chat; the Worker must treat these as unverified operator data.
+  window.cpGetProviderMatches=function(location,category){const q=String(location||'').replace(/\s/g,'');return providers.filter(p=>p.active&&(!category||p.cats.includes(category))&&(!q||p.areas.some(a=>q.includes(a.replace(/\s/g,''))||a.replace(/\s/g,'').includes(q)))).slice(0,12).map(p=>({name:p.name,areas:p.areas,categories:p.cats,startingPrice:p.price,services:p.services,demo:!!p.demo}));};
+  window.renderCompare=function(){const el=$('compareCards');if(!el)return;const cat=window.catFilter||'전체';const list=providers.filter(p=>p.active&&(cat==='전체'||p.cats.includes(cat)));el.innerHTML=list.length?list.map(p=>`<div class=\"card provider\"><div><span class=\"pill\">${p.demo?'데모 업체':'등록 업체'}</span><h3>${esc(p.name)}</h3><p>${esc((p.services||[]).join(' · '))}</p><div class=\"meta\"><span class=\"tiny\">지역: ${esc(p.areas.join(', '))}</span><span class=\"tiny\">품목: ${esc(p.cats.join(', '))}</span></div></div><div><div class=\"price\">${won(p.price)}~</div><div class=\"tiny\">업체 등록 시작가</div></div></div>`).join(''):`<div class=\"card empty\">해당 분류에 등록된 업체가 없습니다.</div>`;};
+  // The demo operator and partner screens are intentionally reachable only through explicit test links.
+  window.openCpTestDesk=function(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='admin')renderProviderAdmin();if(page==='partner')renderPartner();window.scrollTo({top:0,behavior:'smooth'});};
+  const foot=document.querySelector('.footer');if(foot){foot.insertAdjacentHTML('beforeend',`<div class=\"actions\" style=\"justify-content:center;margin-top:14px\"><button class=\"light mini\" onclick=\"openCpTestDesk('admin')\">운영자 데이터 관리 (테스트)</button><button class=\"linebtn mini\" onclick=\"openCpTestDesk('partner')\">업체 견적 회신 (테스트)</button></div><p class=\"tiny\">테스트용 관리 화면이며 실제 로그인·권한 보호 기능은 아직 연결되지 않았습니다.</p>`);}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{renderCompare();});else renderCompare();
+})();
+
+</script>
 </body></html>
