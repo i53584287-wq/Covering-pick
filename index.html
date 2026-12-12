@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#142e27"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <title>COVERING PICK | Smart Waste Service Platform</title>
 <style>
 :root{--green:#176b4b;--deep:#103d2d;--mint:#eaf5ee;--bg:#f4f7f5;--ink:#182820;--muted:#718078;--line:#e1e9e4;--white:#fff;--gold:#fff2dc;--blue:#eef3ff;--red:#fff0ef}
@@ -10,19 +10,107 @@ header{position:sticky;top:0;z-index:10;background:#fffffff0;backdrop-filter:blu
 main{max-width:1220px;margin:25px auto;padding:0 20px 55px}.page{display:none}.page.active{display:block}.hero{background:linear-gradient(120deg,#103d2d,#1d694a);border-radius:25px;color:white;padding:40px;display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:center}.eyebrow{font-size:11px;letter-spacing:2px;color:#bde0cc;font-weight:900}.hero h1{font-size:clamp(32px,5vw,51px);line-height:1.13;letter-spacing:-2px;margin:12px 0}.hero p{color:#d8e9df;max-width:620px}.hero .light{background:#fff;color:var(--deep)}.heroPanel{background:#ffffff13;border:1px solid #ffffff30;border-radius:20px;padding:23px}.heroIcon{font-size:62px}.heroStats{display:flex;gap:8px;margin-top:16px}.heroStats div{flex:1;background:#ffffff15;padding:10px;border-radius:11px}.heroStats b{display:block;font-size:17px}.heroStats span{font-size:10px;color:#d8e9df}.pill{display:inline-block;border-radius:99px;padding:4px 9px;background:var(--mint);color:var(--green);font-size:11px;font-weight:900}.pill.gold{background:var(--gold);color:#875912}.pill.blue{background:var(--blue);color:#435b98}.section{margin-top:26px}.head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:13px}.head h2{margin:7px 0 0;font-size:23px;letter-spacing:-.6px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid4{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 5px 18px #103d2d08}.card h3{margin:7px 0 5px}.card p{color:var(--muted);margin:5px 0}.icon{width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:21px}.feature{display:flex;gap:12px}.feature .icon{flex:none}.feature h3{margin:0}.feature p{font-size:12px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:850;color:#526158}input,select,textarea{width:100%;padding:10px 11px;border:1px solid #d9e3dc;border-radius:10px;background:white;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:#70a889;box-shadow:0 0 0 3px #e5f3ea}textarea{min-height:78px;resize:vertical}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.notice{background:#fff8eb;border:1px solid #efdfbd;color:#75551d;border-radius:11px;padding:11px 13px;font-size:12px;margin-top:12px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:13px}.stat b{display:block;font-size:22px;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button{background:white;color:#526158;border:1px solid var(--line);padding:7px 11px;font-size:12px}.tabs button.active{background:var(--green);color:#fff;border-color:var(--green)}.provider{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:9px 0}.provider h3{margin:0}.price{font-size:21px;font-weight:950;color:var(--green);text-align:right}.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.status{display:inline-block;border-radius:99px;padding:4px 8px;background:var(--mint);color:var(--green);font-size:11px;font-weight:900}.wait{background:var(--gold);color:#875912}.gray{background:#edf0ee;color:#65716a}.empty{text-align:center;padding:27px;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:5px}.split{display:grid;grid-template-columns:1fr 1fr;gap:13px}.chat{background:#f7faf8;border:1px solid var(--line);border-radius:11px;padding:9px;max-height:230px;overflow:auto}.bubble{background:white;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.bubble.me{margin-left:auto;background:var(--mint)}.bubble.partner{background:var(--blue)}.bubble small{display:block;color:var(--muted);font-weight:800}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}.table th{font-size:10px;color:var(--muted)}.footer{text-align:center;color:var(--muted);font-size:11px;padding:32px}.hide{display:none!important}.profileline{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;background:var(--mint);color:var(--green);display:grid;place-items:center;font-weight:900}.stepbar{display:flex;gap:5px;margin:12px 0}.stepbar span{height:5px;border-radius:9px;background:#e5ebe7;flex:1}.stepbar span.on{background:#4a9a70}
 @media(max-width:850px){.nav{align-items:flex-start;flex-direction:column}.navright{justify-content:flex-start}.hero{grid-template-columns:1fr;padding:26px}.grid,.grid4{grid-template-columns:1fr 1fr}.formgrid,.split{grid-template-columns:1fr}.field.full{grid-column:auto}.provider{grid-template-columns:1fr}.price{text-align:left}.head{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.grid,.grid4{grid-template-columns:1fr}.navlinks button{padding:7px 8px}.hero h1{font-size:34px}}
-</style></head>
+
+/* COVERING PICK smart quote + location improvements */
+.hero{background:radial-gradient(circle at 83% 20%,#31785a 0,#1c6949 34%,#103d2d 75%);overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff18;border-radius:50%;right:-120px;top:-150px;pointer-events:none}
+.heroPanel{position:relative;min-height:330px;overflow:hidden}
+.heroArt{height:205px;position:relative;margin:9px 0 12px;isolation:isolate}
+.heroGlow{position:absolute;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,#a4d9b2 0,#61a77e55 45%,transparent 72%);left:50%;top:45%;transform:translate(-50%,-50%);filter:blur(1px)}
+.heroScan{position:absolute;left:5%;top:17px;width:150px;height:120px;border:1px solid #d6f2df7d;border-radius:18px;background:linear-gradient(145deg,#ffffff28,#ffffff0d);backdrop-filter:blur(8px);padding:13px;transform:rotate(-7deg);box-shadow:0 14px 30px #06261733}
+.heroScan span,.heroQuote small{display:block;font-size:9px;letter-spacing:1.5px;color:#d4f2dd;font-weight:900}
+.heroScan b{display:grid;place-items:center;margin:10px auto 6px;width:38px;height:38px;border-radius:50%;background:#d7f2df;color:#176b4b;font-size:22px}
+.heroScan small{font-size:11px;color:#fff}
+.heroQuote{position:absolute;right:2%;top:38px;width:190px;padding:16px;border-radius:18px;background:#fff;color:#183b2c;transform:rotate(5deg);box-shadow:0 18px 38px #06261755}
+.heroQuote small{color:#4d8c66;letter-spacing:0;font-size:10px}
+.heroQuote strong{display:block;font-size:17px;line-height:1.35;margin:8px 0}
+.heroQuote span{font-size:9px;color:#73847a}
+.heroTruck{position:absolute;left:43%;bottom:0;font-size:47px;filter:drop-shadow(0 8px 10px #06261755);transform:rotate(-6deg)}
+.heroSpark{position:absolute;right:9%;top:5px;font-size:25px;color:#f2dca0}
+.locationRow{display:flex;gap:8px;align-items:stretch}
+.locationRow input{min-width:0;flex:1}
+.locationButton{white-space:nowrap;padding:9px 12px;font-size:12px;border:1px solid #c9ddd0}
+.locationAttribution{font-size:10px;color:#89958e}
+#languageStatus{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cpAiPhotoRow{display:none;align-items:center;gap:9px;padding:8px 12px;background:#f4f8f5;border-top:1px solid #e1e8e3}
+#cpAiPhotoRow.visible{display:flex}
+#cpAiPhotoPreview{width:48px;height:48px;object-fit:cover;border-radius:9px;border:1px solid #d9e3dc}
+#cpAiPhotoName{font-size:12px;color:#526158;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cpAiPhotoRemove{background:#edf4ef;color:#176b4b;padding:6px 9px;font-size:12px}
+#cpAiPhotoButton{border:1px solid #c9ddd0;background:#edf4ef;color:#176b4b;padding:0 12px;border-radius:12px;font-size:18px}
+#cpAiForm{align-items:center}
+#cpAiInput{min-width:0}
+#cpAiMessages .cp-ai-image{max-width:160px;max-height:140px;display:block;margin-top:7px;border-radius:10px}
+@media(max-width:700px){.heroPanel{min-height:0}.heroArt{height:180px}.heroScan{left:0;width:135px}.heroQuote{right:0;width:170px}.heroTruck{left:40%}.locationRow{flex-wrap:wrap}.locationButton{flex:none}}
+
+</style>
+<style id="covering-pick-final-typography-and-checkout">
+:root{--cp-accent:#c7f36a;--cp-ink:#17231e;--cp-deep:#10231b;--cp-bg:#f5f7f2;--cp-card:#fff;--cp-line:#e1e8dc}
+html{scroll-behavior:smooth}
+body,button,input,select,textarea{font-family:'Manrope','Noto Sans KR',Pretendard,'Apple SD Gothic Neo',sans-serif!important}
+body{font-size:15px;line-height:1.72;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:break-word;background:var(--cp-bg)}
+h1,h2,h3,h4,p,label,small,span,li,strong,b{word-break:keep-all;line-break:strict}
+p{line-height:1.78}
+h1,h2,h3{letter-spacing:-.045em}
+.hero{padding:clamp(28px,4.4vw,58px);border-radius:30px;gap:clamp(20px,3vw,42px);background:linear-gradient(120deg,#10231b 0%,#193f2f 58%,#2f6847 100%)}
+.hero h1{font-size:clamp(34px,4.4vw,58px);line-height:1.22;letter-spacing:-.055em;max-width:700px;margin:16px 0 18px}
+.hero p{font-size:clamp(15px,1.3vw,17px);line-height:1.85;max-width:590px}
+.heroTagline,.heroPanel h2{line-height:1.5;word-break:keep-all}
+.heroQuote strong{line-height:1.45;word-break:keep-all}
+.section{margin-top:48px}.head h2{font-size:clamp(23px,2.5vw,30px);line-height:1.35}.card{padding:clamp(18px,2vw,24px);border-radius:22px}.feature{min-width:0;align-items:flex-start}.feature h3{font-size:17px;line-height:1.5}.feature p{font-size:13px;line-height:1.75}
+.grid,.grid4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.nav{gap:15px}.brand{display:inline-flex;align-items:center;text-decoration:none;font-family:'Manrope','Noto Sans KR',sans-serif;font-size:22px;line-height:1.2;font-weight:900;letter-spacing:-1.1px;background:transparent;color:#173b2b;padding:7px 2px;border-radius:9px;white-space:nowrap}.brand span{color:#8bad4c}.brand:focus-visible{outline:3px solid #c7f36a;outline-offset:4px}
+.navlinks button{font-size:13px;white-space:nowrap}.lang{font-family:'Manrope','Noto Sans KR',sans-serif;font-size:13px;max-width:175px}
+input,select,textarea{font-size:15px;line-height:1.55;min-width:0}.field label{font-size:13px;line-height:1.5}.locationRow{min-width:0}.locationRow input{min-width:0}
+.pill{line-height:1.35}.notice{line-height:1.8}
+/* Clear payment layout */
+.payment-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:18px;align-items:start}
+.payment-main,.payment-side{padding:clamp(18px,2.5vw,28px)}
+.payment-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:23px}
+.payment-steps span{display:flex;gap:7px;align-items:center;color:#8b958d;background:#f3f5f0;border-radius:12px;padding:10px;font-size:12px;font-weight:700}
+.payment-steps span.current{background:#eaf3db;color:#294c2e}
+.payment-steps b{font-size:12px}
+.payment-summary{border:1px solid var(--cp-line);background:#f8faf5;border-radius:18px;padding:26px;text-align:center;margin-bottom:24px}
+.payment-summary h3{font-size:19px;margin:9px 0 5px}.payment-summary p{margin:0 auto 15px;max-width:460px;color:#66736a;font-size:13px}
+.payment-empty-icon{width:48px;height:48px;border-radius:15px;background:#eaf3db;color:#315634;display:grid;place-items:center;margin:auto;font-size:22px;font-weight:900}
+.payment-method-block h3,.payment-side h3{font-size:18px;margin:0 0 13px}
+.payment-methods{display:grid;gap:9px}
+.payment-method{display:flex;align-items:center;gap:12px;border:1px solid #e1e8dc;border-radius:14px;padding:13px;cursor:pointer;background:#fff}
+.payment-method:has(input:checked){border-color:#9fbe64;background:#f8fbf1;box-shadow:0 0 0 2px #e7f1d5}
+.payment-method input{width:17px;height:17px;accent-color:#456c30;flex:none}.method-icon{width:39px;height:39px;border-radius:12px;background:#eff5e8;display:grid;place-items:center;font-size:20px;color:#355b37;flex:none}
+.payment-method b,.payment-method small{display:block}.payment-method b{font-size:14px}.payment-method small{font-size:12px;color:#758078;margin-top:2px}
+.payment-notice{margin-top:18px}.payment-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:17px}.payment-actions button{min-width:205px}.payment-side{position:sticky;top:95px}.payment-side ul{padding-left:20px;color:#58675d;font-size:13px;line-height:1.9}.payment-help{border-top:1px solid #e3e9df;padding-top:17px;margin-top:20px}.payment-help p{font-size:13px;color:#6b776f}.payment-empty-quote{border-radius:15px;background:#fff;padding:14px;text-align:left;border:1px solid #e3e9df;margin-top:12px}.payment-empty-quote strong{font-size:22px;color:#284d32}
+#cpAiPanel{font-family:'Manrope','Noto Sans KR',sans-serif!important}#cpAiHead{gap:10px}#cpAiMessages{scroll-behavior:smooth}.cp-ai-msg{font-size:14px;line-height:1.8;word-break:keep-all}.cp-ai-msg.bot{background:#f0f5e9;color:#1b2b20}.cp-ai-msg.user{background:#17382a;color:#fff}.cp-ai-sources{display:flex;flex-direction:column;gap:5px;margin-top:9px;font-size:11px}.cp-ai-sources a{color:#416f36;text-decoration:underline;overflow-wrap:anywhere}.cp-ai-status{font-size:11px;color:#d4e8c5;margin-top:3px}.cp-ai-error{border:1px solid #f1d0ca;background:#fff5f3;color:#8f3125;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.7}
+@media(max-width:900px){.payment-grid{grid-template-columns:1fr}.payment-side{position:static}.hero{grid-template-columns:1fr}.nav{align-items:flex-start}.navright{width:100%}}
+@media(max-width:600px){body{font-size:14px}.nav{padding:10px 14px}.navright{gap:8px}.navlinks{gap:1px}.navlinks button{font-size:12px;padding:7px 8px}.lang{max-width:145px}.hero{padding:25px 21px;border-radius:23px}.hero h1{font-size:34px;line-height:1.28}.heroPanel{min-height:0}.heroArt{height:180px}.payment-steps{gap:5px}.payment-steps span{display:block;padding:8px 6px;text-align:center}.payment-steps b{display:block;margin-top:3px}.payment-actions button{width:100%}}
+</style>
+
+
+<style id="covering-pick-typography-fix">
+html,body,button,input,select,textarea{font-family:"Noto Sans KR","Pretendard","Apple SD Gothic Neo",sans-serif}
+body{font-size:15.5px;line-height:1.72;word-break:keep-all;overflow-wrap:normal;letter-spacing:-.018em}
+h1,h2,h3,h4,p,label,small,span,li,strong,b{word-break:keep-all;line-break:strict;overflow-wrap:normal}
+.hero h1{font-size:clamp(36px,4.5vw,60px);line-height:1.2;letter-spacing:-.045em;word-break:keep-all;max-width:690px}
+.hero p,.head p,.card p{line-height:1.8;letter-spacing:-.02em}
+.head h2,.card h3{letter-spacing:-.035em;line-height:1.4}
+.brand{cursor:pointer}
+.navlinks button{word-break:keep-all}
+@media(max-width:720px){body{font-size:15px}.hero h1{font-size:clamp(32px,8vw,42px);line-height:1.28;letter-spacing:-.04em}.head h2{font-size:25px}}
+</style>
+
+</head>
 <body>
-<header><div class="nav"><div class="brand">COVERING<span> PICK</span></div><div class="navright"><nav class="navlinks"><button class="active" data-page="home" data-i18n="nav_home">홈</button><button data-page="find" data-i18n="nav_find">서비스 찾기</button><button data-page="compare" data-i18n="nav_compare">업체 비교</button><button data-page="my" data-i18n="nav_my">마이페이지</button><button data-page="guide" data-i18n="nav_guide">이용 안내</button></nav><select class="lang" id="language" aria-label="Language"><option value="ko">🇰🇷 한국어</option><option value="en">🇺🇸 English</option><option value="zh">🇨🇳 中文</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="ja">🇯🇵 日本語</option><option value="es">🇪🇸 Español</option><option value="id">🇮🇩 Bahasa Indonesia</option><option value="th">🇹🇭 ภาษาไทย</option></select></div></div></header>
+<header><div class="nav"><a class="brand" id="brandHome" href="#home" aria-label="COVERING PICK 홈으로 이동" onclick="event.preventDefault();go('home')">COVERING<span> PICK</span></a><div class="navright"><nav class="navlinks"><button class="active" data-page="home" data-i18n="nav_home">홈</button><button data-page="find" data-i18n="nav_find">서비스 찾기</button><button data-page="compare" data-i18n="nav_compare">업체 비교</button><button data-page="my" data-i18n="nav_my">마이페이지</button><button data-page="payment" data-i18n="nav_payment">결제</button><button data-page="guide" data-i18n="nav_guide">이용 안내</button></nav><select class="lang" id="language" aria-label="Language"><option value="ko">🇰🇷 한국어</option><option value="en">🇺🇸 English (US)</option><option value="zh">🇨🇳 简体中文</option><option value="ja">🇯🇵 日本語</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="fil">🇵🇭 Filipino</option><option value="my">🇲🇲 မြန်မာ</option><option value="uz">🇺🇿 Oʻzbekcha</option><option value="hi">🇮🇳 हिन्दी</option><option value="ne">🇳🇵 नेपाली</option></select><span id="languageStatus" class="tiny" aria-live="polite"></span></div></div></header>
 <main>
 <section id="home" class="page active">
-<div class="hero"><div><div class="eyebrow">WASTE SERVICE · ONE PLATFORM</div><h1 data-i18n="hero_title">폐기물 수거,<br>이제 한 곳에서 비교하고 예약하세요.</h1><p data-i18n="hero_desc">복잡한 수거 서비스 탐색부터 견적 요청, 업체 선택, 예약 관리까지. COVERING PICK은 고객과 수거 업체를 연결하는 통합 비교 플랫폼입니다.</p><div class="actions"><button class="light" onclick="go('find')" data-i18n="cta_find">내 수거 서비스 찾기 →</button><button class="linebtn" onclick="go('guide')" data-i18n="cta_guide">이용 방법 보기</button></div></div><div class="heroPanel"><span class="pill">COVERING PICK PLATFORM</span><div class="heroIcon">♻️</div><h2 data-i18n="hero_tagline">비교 · 견적 · 예약</h2><div class="tiny" style="color:#d8e9df" data-i18n="hero_sub">고객과 업체를 하나의 흐름으로 연결</div><div class="heroStats"><div><b>01</b><span data-i18n="step1">정보 입력</span></div><div><b>02</b><span data-i18n="step2">업체 비교</span></div><div><b>03</b><span data-i18n="step3">예약 관리</span></div></div></div></div>
+<div class="hero"><div><div class="eyebrow">WASTE SERVICE · ONE PLATFORM</div><h1 data-i18n="hero_title">버리는 방법부터 가격까지,<br>AI가 한 번에 찾아드립니다.</h1><p data-i18n="hero_desc">사진이나 간단한 설명만 입력하면 AI가 폐기물을 분석하고, 처리 방법과 실제 요금 정보를 확인해 예약까지 연결합니다.</p><div class="actions"><button class="light" onclick="go('find')" data-i18n="cta_find">내 수거 서비스 찾기 →</button><button class="linebtn" onclick="document.getElementById('cpAiLauncher').click()" data-i18n="cta_ai">AI로 견적 상담하기</button></div></div><div class="heroPanel"><span class="pill">COVERING PICK · AI PICK</span><div class="heroArt" aria-hidden="true"><div class="heroGlow"></div><div class="heroScan"><span>AI ITEM SCAN</span><b>✓</b><small>품목 분석 완료</small></div><div class="heroQuote"><small>AI 맞춤 견적</small><strong>내 조건에 맞는<br>처리 방법 찾기</strong><span>지역 · 품목 · 수량 · 작업 조건</span></div><div class="heroTruck">♻️</div><div class="heroSpark">✦</div></div><h2 data-i18n="hero_tagline">사진 분석 · 맞춤 견적 · 예약</h2><div class="tiny" style="color:#d8e9df" data-i18n="hero_sub">처음부터 수거 완료까지 하나의 흐름</div><div class="heroStats"><div><b>01</b><span data-i18n="step1">사진·정보 입력</span></div><div><b>02</b><span data-i18n="step2">AI 맞춤 견적</span></div><div><b>03</b><span data-i18n="step3">예약·수거 관리</span></div></div></div></div>
 <div class="section"><div class="head"><div><span class="pill">CORE VALUE</span><h2 data-i18n="core_title">왜 COVERING PICK인가요?</h2></div><span class="tiny muted" data-i18n="core_sub">고객의 탐색 비용을 줄이는 통합 경험</span></div><div class="grid"><div class="card feature"><div class="icon">🔎</div><div><h3 data-i18n="f1_title">한눈에 비교</h3><p data-i18n="f1_desc">여러 업체의 서비스 범위와 가격 산정 방식을 한 화면에서 확인</p></div></div><div class="card feature"><div class="icon">💬</div><div><h3 data-i18n="f2_title">온라인 견적</h3><p data-i18n="f2_desc">전화 문의에 의존하지 않고 플랫폼 안에서 문의와 답변 관리</p></div></div><div class="card feature"><div class="icon">📅</div><div><h3 data-i18n="f3_title">예약 통합 관리</h3><p data-i18n="f3_desc">신청부터 일정 변경, 취소 요청까지 한곳에서 관리</p></div></div></div></div>
 <div class="section"><div class="head"><div><span class="pill">SERVICE CATEGORIES</span><h2 data-i18n="category_title">폐기물 유형별 서비스</h2></div></div><div class="grid4"><div class="card"><div class="icon">🗑️</div><h3 data-i18n="cat_life">생활폐기물</h3><p data-i18n="cat_life_desc">일상에서 발생하는 일반 생활 쓰레기</p></div><div class="card"><div class="icon">🛋️</div><h3 data-i18n="cat_large">대형폐기물</h3><p data-i18n="cat_large_desc">가구·가전 등 부피가 큰 폐기물</p></div><div class="card"><div class="icon">♻️</div><h3 data-i18n="cat_recycle">재활용품</h3><p data-i18n="cat_recycle_desc">종이·금속·플라스틱 등 재활용 자원</p></div><div class="card"><div class="icon">🏭</div><h3 data-i18n="cat_business">사업장폐기물</h3><p data-i18n="cat_business_desc">사업장에서 배출되는 폐기물</p></div></div></div>
-<div class="section"><div class="head"><div><span class="pill">USER JOURNEY</span><h2 data-i18n="journey_title">이용 흐름</h2></div></div><div class="grid"><div class="card"><span class="pill">STEP 01</span><h3 data-i18n="j1">수거 정보 등록</h3><p data-i18n="j1d">지역·폐기물 종류·수량·희망 일정을 입력합니다.</p></div><div class="card"><span class="pill">STEP 02</span><h3 data-i18n="j2">조건별 업체 비교</h3><p data-i18n="j2d">가능 지역과 서비스 범위, 요금 기준을 확인합니다.</p></div><div class="card"><span class="pill">STEP 03</span><h3 data-i18n="j3">견적·예약 진행</h3><p data-i18n="j3d">업체에 견적을 요청하고 회신을 확인해 예약합니다.</p></div></div></div>
-<div class="notice" data-i18n="demo_notice">발표용 시뮬레이션입니다. 업체·요금은 기능 설명을 위한 예시이며 실제 제휴나 실시간 가격을 뜻하지 않습니다.</div></section>
+<div class="section"><div class="head"><div><span class="pill">USER JOURNEY</span><h2 data-i18n="journey_title">이용 흐름</h2></div></div><div class="grid"><div class="card"><span class="pill">STEP 01</span><h3 data-i18n="j1">사진 또는 말로 설명</h3><p data-i18n="j1d">버릴 물건을 사진이나 문장으로 알려주세요.</p></div><div class="card"><span class="pill">STEP 02</span><h3 data-i18n="j2">AI가 방법과 가격 계산</h3><p data-i18n="j2d">지역·품목·수량·작업 조건에 맞춰 처리 방법과 비용을 확인합니다.</p></div><div class="card"><span class="pill">STEP 03</span><h3 data-i18n="j3">가격 확인 후 예약</h3><p data-i18n="j3d">조건과 최종 금액을 확인한 다음 가능한 일정으로 예약합니다.</p></div></div></div>
+<div class="notice" data-i18n="demo_notice">현재 서비스는 개발 중인 프로토타입입니다. 실시간 업체·지역별 요금·결제 연결은 검증된 제휴 및 운영 데이터가 확보된 지역부터 적용됩니다.</div></section>
 
 <section id="find" class="page"><div class="head"><div><span class="pill">01 · REQUEST</span><h2 data-i18n="find_title">수거 서비스 찾기</h2><p class="muted" data-i18n="find_sub">폐기물 정보를 입력하면 해당 분류에 맞는 서비스 유형을 확인할 수 있습니다.</p></div></div>
-<div class="card"><div class="formgrid"><div class="field"><label data-i18n="label_area">수거 지역</label><input id="area" value="충청남도 아산시" placeholder="예: 충청남도 아산시"></div><div class="field"><label data-i18n="label_user">이용 유형</label><select id="userType"><option value="가정" data-i18n="opt_home">가정</option><option value="사업장" data-i18n="opt_business">사업장</option></select></div><div class="field"><label data-i18n="label_waste">폐기물 분류</label><select id="waste" onchange="updateWasteHint()"><option value="생활폐기물" data-i18n="cat_life">생활폐기물</option><option value="대형폐기물" data-i18n="cat_large">대형폐기물</option><option value="재활용품" data-i18n="cat_recycle">재활용품</option><option value="사업장폐기물" data-i18n="cat_business">사업장폐기물</option></select></div><div class="field"><label data-i18n="label_amount">예상 수량 / 무게</label><div style="display:flex;gap:6px"><input id="amount" type="number" min="1" value="5"><select id="unit" style="max-width:95px"><option>kg</option><option data-i18n="unit_piece">개</option><option data-i18n="unit_bag">포대</option></select></div></div><div class="field"><label data-i18n="label_date">희망 수거일</label><input id="date" type="date"></div><div class="field"><label data-i18n="label_time">희망 시간대</label><select id="time"><option data-i18n="time_am">오전</option><option data-i18n="time_pm">오후</option><option data-i18n="time_flex">시간 협의</option></select></div><div class="field full"><label data-i18n="label_detail">상세 내용</label><textarea id="detail" placeholder="폐기물 종류·크기·수량·건물 층수·엘리베이터 여부 등"></textarea></div><div class="field full"><label data-i18n="label_photo">사진 첨부 (시연용)</label><input id="photo" type="file" accept="image/*"><span class="tiny" data-i18n="photo_note">파일 선택 화면만 시연하며 실제 서버 업로드는 하지 않습니다.</span></div></div><div id="wasteHint" class="notice"></div><div class="actions"><button onclick="searchProviders()" data-i18n="btn_search">서비스 유형 확인 및 비교하기</button><button class="light" onclick="resetForm()" data-i18n="btn_reset">초기화</button></div></div><div id="findResult" class="section hide"><div class="head"><div><span class="pill">MATCHING</span><h2 data-i18n="match_title">검색 결과</h2></div></div><div id="findCards"></div></div></section>
+<div class="card"><div class="formgrid"><div class="field"><label data-i18n="label_area">수거 위치</label><div class="locationRow"><input id="area" value="충청남도 아산시" placeholder="예: 충청남도 아산시" autocomplete="street-address"><button type="button" id="useMyLocation" class="light locationButton" data-i18n="location_button">◎ 내 위치</button></div><span id="locationStatus" class="tiny" aria-live="polite" data-i18n="location_help">주소를 직접 입력하거나 내 위치를 눌러 자동 입력할 수 있습니다.</span><input type="hidden" id="locationLat"><input type="hidden" id="locationLon"><span class="tiny locationAttribution">© OpenStreetMap contributors · <span data-i18n="location_precision">자동 주소는 주변 위치 기준이며 동·호수는 직접 확인해 주세요.</span></span></div><div class="field"><label data-i18n="label_user">이용 유형</label><select id="userType"><option value="가정" data-i18n="opt_home">가정</option><option value="사업장" data-i18n="opt_business">사업장</option></select></div><div class="field"><label data-i18n="label_waste">폐기물 분류</label><select id="waste" onchange="updateWasteHint()"><option value="생활폐기물" data-i18n="cat_life">생활폐기물</option><option value="대형폐기물" data-i18n="cat_large">대형폐기물</option><option value="재활용품" data-i18n="cat_recycle">재활용품</option><option value="사업장폐기물" data-i18n="cat_business">사업장폐기물</option></select></div><div class="field"><label data-i18n="label_amount">예상 수량 / 무게</label><div style="display:flex;gap:6px"><input id="amount" type="number" min="1" value="5"><select id="unit" style="max-width:95px"><option>kg</option><option data-i18n="unit_piece">개</option><option data-i18n="unit_bag">포대</option></select></div></div><div class="field"><label data-i18n="label_date">희망 수거일</label><input id="date" type="date"></div><div class="field"><label data-i18n="label_time">희망 시간대</label><select id="time"><option data-i18n="time_am">오전</option><option data-i18n="time_pm">오후</option><option data-i18n="time_flex">시간 협의</option></select></div><div class="field full"><label data-i18n="label_detail">상세 내용</label><textarea id="detail" placeholder="폐기물 종류·크기·수량·건물 층수·엘리베이터 여부 등"></textarea></div><div class="field full"><label data-i18n="label_photo">사진 첨부</label><input id="photo" type="file" accept="image/*"><span class="tiny" data-i18n="photo_note">파일 선택 사진을 선택하면 AI 상담창에 첨부됩니다.</span></div></div><div id="wasteHint" class="notice"></div><div class="actions"><button onclick="searchProviders()" data-i18n="btn_search">서비스 유형 확인 및 비교하기</button><button class="light" onclick="resetForm()" data-i18n="btn_reset">초기화</button></div></div><div id="findResult" class="section hide"><div class="head"><div><span class="pill">MATCHING</span><h2 data-i18n="match_title">검색 결과</h2></div></div><div id="findCards"></div></div></section>
 
 <section id="compare" class="page"><div class="head"><div><span class="pill">02 · COMPARE</span><h2 data-i18n="compare_title">업체 서비스 비교</h2><p class="muted" data-i18n="compare_sub">서비스 유형별 비교 기준을 확인하고 견적 요청을 진행하세요.</p></div></div><div class="tabs" id="compareTabs"><button class="active" data-cat="전체" data-i18n="all">전체</button><button data-cat="생활폐기물" data-i18n="cat_life">생활폐기물</button><button data-cat="대형폐기물" data-i18n="cat_large">대형폐기물</button><button data-cat="재활용품" data-i18n="cat_recycle">재활용품</button><button data-cat="사업장폐기물" data-i18n="cat_business">사업장폐기물</button></div><div id="compareCards"></div><div class="notice" data-i18n="compare_notice">업체명은 서비스 비교 구조를 설명하기 위한 예시입니다. 실제 제휴 및 서비스 가능 지역은 확인되지 않았습니다.</div></section>
 
@@ -33,12 +121,51 @@ main{max-width:1220px;margin:25px auto;padding:0 20px 55px}.page{display:none}.p
 <div class="section grid"><div class="card"><div class="profileline"><div class="avatar">U</div><div><b data-i18n="profile_title">내 프로필</b><div class="tiny" data-i18n="profile_desc">발표용 사용자 계정</div></div></div><div class="actions"><button class="light mini" onclick="editProfile()" data-i18n="edit_profile">프로필 수정</button><button class="light mini" onclick="showPreferences()" data-i18n="preferences">언어·알림 설정</button></div></div><div class="card"><b data-i18n="help_title">도움이 필요하신가요?</b><p data-i18n="help_desc">문의 내역이나 예약 변경 관련 도움말을 확인할 수 있습니다.</p><div class="actions"><button class="linebtn mini" onclick="showHelp()" data-i18n="help_btn">도움말 보기</button><button class="linebtn mini" onclick="contactSupport()" data-i18n="contact_btn">고객센터 문의</button></div></div></div>
 </section>
 
-<section id="partner" class="page"><div class="head"><div><span class="pill">04 · PARTNER</span><h2 data-i18n="partner_title">파트너센터</h2><p class="muted" data-i18n="partner_sub">업체 담당자가 고객 문의를 확인하고 견적·예약을 관리합니다.</p></div><div class="actions"><button class="linebtn mini" onclick="go('admin')">관리자 센터로 돌아가기</button></div></div><div class="grid4"><div class="stat"><b id="pNew">0</b><span data-i18n="p_new">신규 문의</span></div><div class="stat"><b id="pQuote">0</b><span data-i18n="p_quote">견적 회신</span></div><div class="stat"><b id="pBook">0</b><span data-i18n="p_book">예약 확정</span></div><div class="stat"><b id="pCancel">0</b><span data-i18n="p_cancel">취소·변경 요청</span></div></div><div class="section card"><div class="head"><h3 data-i18n="partner_requests">고객 요청 관리</h3><select id="partnerFilter" onchange="renderPartner()" style="max-width:180px"><option value="전체">전체 요청</option><option value="wait">신규 견적</option><option value="quote">견적 회신</option><option value="book">예약 확정</option><option value="cancel">취소 요청</option></select></div><div id="partnerList"></div></div><div class="notice" data-i18n="partner_notice">실제 운영 시 업체별 로그인·권한 관리와 서버 DB가 필요합니다. 현재는 고객과 업체의 화면 흐름을 시연합니다.</div></section>
+
+<section id="payment" class="page">
+  <div class="head">
+    <div><span class="pill">CHECKOUT</span><h2 data-i18n="payment_title">예약 정보와 결제</h2><p class="muted" data-i18n="payment_desc">확정된 견적과 수거 조건을 확인한 뒤 결제를 진행하는 화면입니다.</p></div>
+  </div>
+  <div class="payment-grid">
+    <div class="card payment-main">
+      <div class="payment-steps"><span class="current">01 <b data-i18n="payment_step_quote">견적 확인</b></span><span>02 <b data-i18n="payment_step_method">결제 수단</b></span><span>03 <b data-i18n="payment_step_done">결제 완료</b></span></div>
+      <div class="payment-summary" id="paymentSummary">
+        <div class="payment-empty-icon">₩</div>
+        <h3 data-i18n="payment_empty_title">아직 결제할 견적이 없습니다.</h3>
+        <p data-i18n="payment_empty_desc">AI 상담에서 폐기물 정보를 확인하고 견적을 받은 뒤 이곳에서 결제할 수 있습니다.</p>
+        <button type="button" onclick="document.getElementById('cpAiLauncher').click()" data-i18n="payment_start_ai">AI 견적 상담 시작</button>
+      </div>
+      <div class="payment-method-block">
+        <h3 data-i18n="payment_method_title">결제 수단 선택</h3>
+        <div class="payment-methods">
+          <label class="payment-method"><input type="radio" name="cpPaymentMethod" value="card" checked><span class="method-icon">▣</span><span><b data-i18n="pay_card">신용·체크카드</b><small data-i18n="pay_card_desc">카드 결제</small></span></label>
+          <label class="payment-method"><input type="radio" name="cpPaymentMethod" value="bank"><span class="method-icon">▤</span><span><b data-i18n="pay_bank">계좌이체</b><small data-i18n="pay_bank_desc">은행 계좌를 통한 이체</small></span></label>
+          <label class="payment-method"><input type="radio" name="cpPaymentMethod" value="easy"><span class="method-icon">✦</span><span><b data-i18n="pay_easy">간편결제</b><small data-i18n="pay_easy_desc">지원 가능한 간편결제 수단</small></span></label>
+        </div>
+      </div>
+      <div class="notice payment-notice"><b data-i18n="payment_pending_title">실제 결제 연결 전</b><br><span data-i18n="payment_pending_desc">결제 화면과 수단 선택 UI를 준비했습니다. 실제 결제는 PG 가맹점 등록, 서버 결제 검증, 취소·환불 연동을 마친 뒤 활성화됩니다. 지금은 카드 정보나 계좌 정보를 입력하지 마세요.</span></div>
+      <div class="payment-actions"><button type="button" id="cpPayNow" disabled data-i18n="payment_disabled">실제 결제 연동 후 이용 가능</button><span class="tiny" data-i18n="payment_secure_note">실결제 기능은 승인된 결제 서버가 연결된 뒤에만 사용할 수 있습니다.</span></div>
+    </div>
+    <aside class="card payment-side">
+      <span class="pill" data-i18n="payment_guide_badge">PAYMENT GUIDE</span>
+      <h3 data-i18n="payment_side_title">결제 전 확인해 주세요</h3>
+      <ul>
+        <li data-i18n="payment_rule_1">견적서에 표시된 품목·수량·수거 위치가 맞는지 확인</li>
+        <li data-i18n="payment_rule_2">추가 작업비와 포함 서비스 범위를 확인</li>
+        <li data-i18n="payment_rule_3">예약 확정 전 취소·환불 조건 확인</li>
+        <li data-i18n="payment_rule_4">결제 완료 후 영수증과 예약 상태 확인</li>
+      </ul>
+      <div class="payment-help"><b data-i18n="payment_help_title">견적이 아직 없나요?</b><p data-i18n="payment_help_desc">AI 상담에 사진이나 폐기물 정보를 보내면 필요한 내용을 확인해 드립니다.</p><button type="button" class="linebtn" onclick="document.getElementById('cpAiLauncher').click()" data-i18n="payment_help_btn">AI에게 먼저 물어보기</button></div>
+    </aside>
+  </div>
+</section>
+
+<section id="partner" class="page"><div class="head"><div><span class="pill">04 · PARTNER</span><h2 data-i18n="partner_title">파트너센터</h2><p class="muted" data-i18n="partner_sub">업체 담당자가 고객 문의를 확인하고 견적·예약을 관리합니다.</p></div></div><div class="grid4"><div class="stat"><b id="pNew">0</b><span data-i18n="p_new">신규 문의</span></div><div class="stat"><b id="pQuote">0</b><span data-i18n="p_quote">견적 회신</span></div><div class="stat"><b id="pBook">0</b><span data-i18n="p_book">예약 확정</span></div><div class="stat"><b id="pCancel">0</b><span data-i18n="p_cancel">취소·변경 요청</span></div></div><div class="section card"><div class="head"><h3 data-i18n="partner_requests">고객 요청 관리</h3><select id="partnerFilter" onchange="renderPartner()" style="max-width:180px"><option value="전체">전체 요청</option><option value="wait">신규 견적</option><option value="quote">견적 회신</option><option value="book">예약 확정</option><option value="cancel">취소 요청</option></select></div><div id="partnerList"></div></div><div class="notice" data-i18n="partner_notice">실제 운영 시 업체별 로그인·권한 관리와 서버 DB가 필요합니다. 현재는 고객과 업체의 화면 흐름을 시연합니다.</div></section>
 
 <section id="guide" class="page"><div class="head"><div><span class="pill">SERVICE GUIDE</span><h2 data-i18n="guide_title">서비스 안내</h2><p class="muted" data-i18n="guide_sub">고객과 업체가 사용하는 통합 운영 구조를 소개합니다.</p></div></div><div class="grid"><div class="card"><div class="icon">🏠</div><h3 data-i18n="guide_home">가정 고객</h3><p data-i18n="guide_home_d">생활·대형 폐기물 수거가 필요한 품목을 등록하고 업체를 비교합니다.</p></div><div class="card"><div class="icon">🏢</div><h3 data-i18n="guide_biz">사업장 고객</h3><p data-i18n="guide_biz_d">폐기물 종류와 발생량을 등록하고 전문 업체에 별도 견적을 요청합니다.</p></div><div class="card"><div class="icon">🚚</div><h3 data-i18n="guide_partner">수거 업체</h3><p data-i18n="guide_partner_d">서비스 지역과 취급 품목을 등록하고 문의·견적·예약을 관리합니다.</p></div></div>
 <div class="section card"><h3 data-i18n="quote_process_title">견적 진행 방식</h3><p data-i18n="quote_process_desc">업체는 먼저 고객이 등록한 폐기물 종류·수량·사진·주소 등의 정보를 확인한 뒤 견적을 안내합니다. 정보만으로 금액 산정이 어려운 경우에만 고객과 협의해 현장 확인을 진행할 수 있으며, 현장 방문이 항상 필요한 것은 아닙니다.</p></div>
 <div class="section card"><h3 data-i18n="class_title">폐기물 분류별 연결 원칙</h3><table class="table"><tr><th>분류</th><th>연결 대상</th><th>가격 방식</th></tr><tr><td data-i18n="cat_life">생활폐기물</td><td>가정 생활폐기물 수거 서비스</td><td>기본료 + 중량 / 정액제</td></tr><tr><td data-i18n="cat_large">대형폐기물</td><td>가구·가전 등 대형 품목 처리</td><td>품목·크기별 견적</td></tr><tr><td data-i18n="cat_recycle">재활용품</td><td>재활용품 수거·선별·매입 업체</td><td>품목·품질·수량별 확인</td></tr><tr><td data-i18n="cat_business">사업장폐기물</td><td>사업장 전문 수거·처리 업체</td><td>종류·발생량별 계약 견적</td></tr></table><p class="tiny" data-i18n="class_note">분류별 연결 대상은 플랫폼 설계 기준이며 실제 업체 확보와 취급 품목 확인이 필요합니다.</p></div>
-<div class="section card"><h3 data-i18n="multi_title">다국어 이용 지원</h3><p data-i18n="multi_desc">상단 언어 선택에서 한국어·영어·중국어·베트남어·일본어·스페인어·인도네시아어·태국어를 선택할 수 있습니다. 현재는 주요 화면 문구를 중심으로 번역했으며, 실제 서비스에서는 번역 API와 다국어 고객지원 콘텐츠를 연동할 수 있습니다.</p><div class="meta"><span class="pill">한국어</span><span class="pill">English</span><span class="pill">中文</span><span class="pill">Tiếng Việt</span><span class="pill">日本語</span><span class="pill">Español</span><span class="pill">Bahasa Indonesia</span><span class="pill">ภาษาไทย</span></div></div>
+<div class="section card"><h3 data-i18n="multi_title">다국어 이용 지원</h3><p data-i18n="multi_desc">상단 언어 선택에서 한국어·영어·중국어·베트남어·일본어·스페인어·인도네시아어·태국어를 선택할 수 있습니다. 현재는 주요 화면 문구를 중심으로 번역했으며, 실제 서비스에서는 번역 API와 다국어 고객지원 콘텐츠를 연동할 수 있습니다.</p><div class="meta language-badges"><span class="pill">🇰🇷 한국어</span><span class="pill">🇺🇸 English</span><span class="pill">🇨🇳 中文</span><span class="pill">🇯🇵 日本語</span><span class="pill">🇻🇳 Tiếng Việt</span><span class="pill">🇵🇭 Filipino</span><span class="pill">🇲🇲 မြန်မာ</span><span class="pill">🇺🇿 Oʻzbekcha</span><span class="pill">🇮🇳 हिन्दी</span><span class="pill">🇳🇵 नेपाली</span></div></div>
 <div class="section card"><h3 data-i18n="production_title">실제 서비스 전환 시 필요한 시스템</h3><div class="grid"><div><b>고객 웹</b><p>회원가입, 신청, 파일 업로드, 메시지, 예약</p></div><div><b>업체 웹</b><p>업체 인증, 서비스 등록, 견적 회신, 일정 관리</p></div><div><b>관리자 웹</b><p>업체 승인, 운영 현황, 민원 및 정산 관리</p></div></div></div></section>
 
 <section id="admin" class="page">
@@ -71,14 +198,14 @@ main{max-width:1220px;margin:25px auto;padding:0 20px 55px}.page{display:none}.p
   </div>
   <div class="notice">현재 관리자·파트너 화면은 발표용 프로토타입입니다. 실제 운영 시에는 서버 기반 계정 인증과 권한 검사가 필요합니다.</div>
 </section>
-<div class="footer">COVERING PICK · Smart Waste Service Platform<br>과제 발표용 인터랙티브 프로토타입 · 실제 업체 연동 및 실시간 데이터 아님
+<div class="footer">COVERING PICK · Smart Waste Service Platform<br>사진과 AI 상담으로 폐기물 처리 방법과 확인 가능한 요금 기준을 안내합니다. 수거 예약·결제는 지원 지역과 서비스 연동 범위에 따라 제공됩니다.
 <br>
-<button class="linebtn mini" onclick="go('admin')" data-i18n="nav_admin" style="margin-top:12px">운영자 화면</button>
+
 </div>
 </main>
 <script>
 const I18N={
-ko:{nav_admin:"운영자 화면",quote_process_title:"견적 진행 방식",quote_process_desc:"업체는 먼저 고객이 등록한 폐기물 종류·수량·사진·주소 등의 정보를 확인한 뒤 견적을 안내합니다. 정보만으로 금액 산정이 어려운 경우에만 고객과 협의해 현장 확인을 진행할 수 있으며, 현장 방문이 항상 필요한 것은 아닙니다.",nav_home:"홈",nav_find:"서비스 찾기",nav_compare:"업체 비교",nav_my:"마이페이지",nav_partner:"파트너센터",nav_guide:"이용 안내",hero_title:"폐기물 수거,<br>이제 한 곳에서 비교하고 예약하세요.",hero_desc:"복잡한 수거 서비스 탐색부터 견적 요청, 업체 선택, 예약 관리까지. COVERING PICK은 고객과 수거 업체를 연결하는 통합 비교 플랫폼입니다.",cta_find:"내 수거 서비스 찾기 →",cta_guide:"이용 방법 보기",hero_tagline:"비교 · 견적 · 예약",hero_sub:"고객과 업체를 하나의 흐름으로 연결",step1:"정보 입력",step2:"업체 비교",step3:"예약 관리",core_title:"왜 COVERING PICK인가요?",core_sub:"고객의 탐색 비용을 줄이는 통합 경험",f1_title:"한눈에 비교",f1_desc:"여러 업체의 서비스 범위와 가격 산정 방식을 한 화면에서 확인",f2_title:"온라인 견적",f2_desc:"전화 문의에 의존하지 않고 플랫폼 안에서 문의와 답변 관리",f3_title:"예약 통합 관리",f3_desc:"신청부터 일정 변경, 취소 요청까지 한곳에서 관리",category_title:"폐기물 유형별 서비스",cat_life:"생활폐기물",cat_large:"대형폐기물",cat_recycle:"재활용품",cat_business:"사업장폐기물",cat_life_desc:"일상에서 발생하는 일반 생활 쓰레기",cat_large_desc:"가구·가전 등 부피가 큰 폐기물",cat_recycle_desc:"종이·금속·플라스틱 등 재활용 자원",cat_business_desc:"사업장에서 배출되는 폐기물",journey_title:"이용 흐름",j1:"수거 정보 등록",j1d:"지역·폐기물 종류·수량·희망 일정을 입력합니다.",j2:"조건별 업체 비교",j2d:"가능 지역과 서비스 범위, 요금 기준을 확인합니다.",j3:"견적·예약 진행",j3d:"업체에 견적을 요청하고 회신을 확인해 예약합니다.",demo_notice:"발표용 시뮬레이션입니다. 업체·요금은 기능 설명을 위한 예시이며 실제 제휴나 실시간 가격을 뜻하지 않습니다.",find_title:"수거 서비스 찾기",find_sub:"폐기물 정보를 입력하면 해당 분류에 맞는 서비스 유형을 확인할 수 있습니다.",label_area:"수거 지역",label_user:"이용 유형",label_waste:"폐기물 분류",label_amount:"예상 수량 / 무게",label_date:"희망 수거일",label_time:"희망 시간대",label_detail:"상세 내용",label_photo:"사진 첨부 (시연용)",photo_note:"파일 선택 화면만 시연하며 실제 서버 업로드는 하지 않습니다.",opt_home:"가정",opt_business:"사업장",unit_piece:"개",unit_bag:"포대",time_am:"오전",time_pm:"오후",time_flex:"시간 협의",btn_search:"서비스 유형 확인 및 비교하기",btn_reset:"초기화",match_title:"검색 결과",compare_title:"업체 서비스 비교",compare_sub:"서비스 유형별 비교 기준을 확인하고 견적 요청을 진행하세요.",all:"전체",compare_notice:"업체명은 서비스 비교 구조를 설명하기 위한 예시입니다. 실제 제휴 및 서비스 가능 지역은 확인되지 않았습니다.",my_title:"마이페이지",my_sub:"견적 요청, 업체 답변, 예약 상태를 통합 관리합니다.",new_request:"＋ 새 견적 요청",stat_all:"전체 신청",stat_wait:"답변 대기",stat_quote:"견적 도착",stat_book:"예약 확정",manage_title:"신청 내역 관리",manage_sub:"상태별로 신청 내역을 확인하고 필요한 작업을 진행하세요.",filter_all:"전체",filter_wait:"답변 대기",filter_quote:"견적 도착",filter_book:"예약 확정",filter_cancel:"취소",profile_title:"내 프로필",profile_desc:"발표용 사용자 계정",edit_profile:"프로필 수정",preferences:"언어·알림 설정",help_title:"도움이 필요하신가요?",help_desc:"문의 내역이나 예약 변경 관련 도움말을 확인할 수 있습니다.",help_btn:"도움말 보기",contact_btn:"고객센터 문의",partner_title:"파트너센터",partner_sub:"업체 담당자가 고객 문의를 확인하고 견적·예약을 관리합니다.",p_new:"신규 문의",p_quote:"견적 회신",p_book:"예약 확정",p_cancel:"취소·변경 요청",partner_requests:"고객 요청 관리",partner_notice:"실제 운영 시 업체별 로그인·권한 관리와 서버 DB가 필요합니다. 현재는 고객과 업체의 화면 흐름을 시연합니다.",guide_title:"서비스 안내",guide_sub:"고객과 업체가 사용하는 통합 운영 구조를 소개합니다.",guide_home:"가정 고객",guide_home_d:"생활·대형 폐기물 수거가 필요한 품목을 등록하고 업체를 비교합니다.",guide_biz:"사업장 고객",guide_biz_d:"폐기물 종류와 발생량을 등록하고 전문 업체에 별도 견적을 요청합니다.",guide_partner:"수거 업체",guide_partner_d:"서비스 지역과 취급 품목을 등록하고 문의·견적·예약을 관리합니다.",class_title:"폐기물 분류별 연결 원칙",class_note:"분류별 연결 대상은 플랫폼 설계 기준이며 실제 업체 확보와 취급 품목 확인이 필요합니다.",multi_title:"다국어 이용 지원",multi_desc:"상단 언어 선택에서 한국어·영어·중국어·베트남어를 선택할 수 있도록 구성했습니다. 실제 서비스에서는 번역 API와 다국어 고객지원 콘텐츠를 연동할 수 있습니다.",production_title:"실제 서비스 전환 시 필요한 시스템",hint_life:"생활폐기물: 가정에서 발생하는 일반 생활 쓰레기 수거 서비스를 기준으로 비교합니다.",hint_large:"대형폐기물: 가구·가전 등 품목별 크기와 배출 방식에 따라 견적이 달라질 수 있습니다.",hint_recycle:"재활용품: 품목·상태·수량을 확인할 수 있는 수거·선별·매입 업체 연결이 필요합니다.",hint_business:"사업장폐기물: 종류·배출량·처리 요건을 확인한 뒤 전문 업체의 별도 견적이 필요합니다.",request:"견적 요청",price_check:"요청 내용 확인 후 견적 안내",detail:"상세 보기",msg:"메시지",quote_reply:"견적 회신",reply:"답변 회신",confirm:"예약 확정",reschedule:"일정 변경",cancel:"취소 요청",no_requests:"아직 등록된 요청이 없습니다.",go_find:"서비스 찾기",status_wait:"견적 요청 접수",status_quote:"견적 도착",status_book:"예약 확정",status_cancel:"취소 요청",status_change:"일정 변경 요청",status_answer:"업체 답변 도착",quote_amount:"회신 견적",no_quote:"대기 중",save:"저장",close:"닫기",search_placeholder:"업체명 또는 폐기물 검색",empty_partner:"접수된 고객 요청이 없습니다.",profile_prompt:"표시할 이름을 입력하세요.",help_text:"1. 수거 정보를 입력합니다. 2. 업체를 비교하고 견적을 요청합니다. 3. 업체 답변과 견적을 확인합니다. 4. 예약 확정 또는 일정 변경·취소 요청을 진행합니다.",support_text:"발표용 고객센터입니다. 문의 내용은 데모 메시지로 등록됩니다.",msg_prompt:"업체에 보낼 메시지를 입력하세요.",reply_prompt:"고객에게 보낼 답변을 입력하세요.",quote_prompt:"견적 금액(원)을 숫자로 입력하세요.",date_prompt:"변경 희망 날짜를 입력하세요.",confirm_prompt:"회신된 견적으로 예약을 확정할까요?",cancel_prompt:"취소 요청을 등록할까요?",empty_search:"조건에 맞는 서비스 유형을 찾지 못했습니다.",demo_saved:"발표용 데모에 등록되었습니다. 실제 업체로 전송되지는 않았습니다.",category:"분류",method:"요금 기준",area:"서비스 지역",target:"대상",strength:"특징",not_linked:"실제 제휴 확인 전",demo_price:"데모 계산 예시"},
+ko:{nav_admin:"운영자 화면",quote_process_title:"견적 진행 방식",quote_process_desc:"AI가 폐기물 종류·크기·수량·위치와 작업 조건을 확인한 뒤 검증된 요금표를 바탕으로 금액을 계산합니다. 요금 데이터가 없는 지역이나 특수 작업처럼 금액을 확정할 수 없는 경우에만 필요한 확인 사항과 이유를 구체적으로 안내합니다.",nav_home:"홈",nav_find:"서비스 찾기",nav_compare:"업체 비교",nav_my:"마이페이지",nav_partner:"파트너센터",nav_guide:"이용 안내",hero_title:"버릴 것만 알려주세요.<br>방법과 가격은 AI가 찾을게요.",hero_desc:"사진이나 말로 설명하면 AI가 품목을 파악하고, 지역별 처리 방법과 확인된 요금 기준을 찾아 예약까지 연결합니다.",cta_find:"내 폐기물 견적 시작하기 →",cta_guide:"이용 방법 보기",hero_tagline:"AI 분석 · 처리 방법 추천 · 견적 · 예약",hero_sub:"처음부터 수거 완료까지 한 곳에서",step1:"사진·정보 입력",step2:"AI 견적 계산",step3:"예약·수거 관리",core_title:"왜 COVERING PICK인가요?",core_sub:"버리는 방법을 찾는 수고부터 줄이는 서비스",f1_title:"사진 한 장으로 분석",f1_desc:"품목과 수량을 파악하고 필요한 정보만 추가로 질문",f2_title:"가격을 먼저 확인",f2_desc:"검증된 요금 기준으로 비용을 계산하고 구성 내역까지 안내",f3_title:"처리부터 수거까지",f3_desc:"적합한 처리 방법을 선택하고 예약과 진행 상황을 한곳에서 확인",category_title:"폐기물 유형별 서비스",cat_life:"생활폐기물",cat_large:"대형폐기물",cat_recycle:"재활용품",cat_business:"사업장폐기물",cat_life_desc:"일상에서 발생하는 일반 생활 쓰레기",cat_large_desc:"가구·가전 등 부피가 큰 폐기물",cat_recycle_desc:"종이·금속·플라스틱 등 재활용 자원",cat_business_desc:"사업장에서 배출되는 폐기물",journey_title:"이용 흐름",j1:"사진 또는 말로 설명",j1d:"버릴 물건을 사진이나 문장으로 알려주세요.",j2:"AI가 방법과 가격 계산",j2d:"지역·품목·수량·작업 조건에 맞춰 처리 방법과 비용을 확인합니다.",j3:"가격 확인 후 예약",j3d:"조건과 최종 금액을 확인한 다음 가능한 일정으로 예약합니다.",demo_notice:"발표용 시뮬레이션입니다. 업체·요금은 기능 설명을 위한 예시이며 실제 제휴나 실시간 가격을 뜻하지 않습니다.",find_title:"AI 맞춤 견적 받기",find_sub:"폐기물 정보와 위치를 입력하면 가능한 처리 방법을 확인할 수 있습니다.",label_area:"수거 위치",label_user:"이용 유형",label_waste:"폐기물 분류",label_amount:"예상 수량 / 무게",label_date:"희망 수거일",label_time:"희망 시간대",label_detail:"상세 내용",label_photo:"폐기물 사진",photo_note:"사진을 선택하면 AI 상담창에 첨부되어 품목 분석에 사용할 수 있습니다.",opt_home:"가정",opt_business:"사업장",unit_piece:"개",unit_bag:"포대",time_am:"오전",time_pm:"오후",time_flex:"시간 협의",btn_search:"서비스 유형 확인 및 비교하기",btn_reset:"초기화",match_title:"검색 결과",compare_title:"처리 방법과 서비스 비교",compare_sub:"지역과 품목에 맞는 처리 방법, 서비스 범위와 가격 기준을 확인하세요.",all:"전체",compare_notice:"업체명은 서비스 비교 구조를 설명하기 위한 예시입니다. 실제 제휴 및 서비스 가능 지역은 확인되지 않았습니다.",my_title:"마이페이지",my_sub:"견적 요청, 업체 답변, 예약 상태를 통합 관리합니다.",new_request:"＋ 새 견적 요청",stat_all:"전체 신청",stat_wait:"답변 대기",stat_quote:"견적 도착",stat_book:"예약 확정",manage_title:"신청 내역 관리",manage_sub:"상태별로 신청 내역을 확인하고 필요한 작업을 진행하세요.",filter_all:"전체",filter_wait:"답변 대기",filter_quote:"견적 도착",filter_book:"예약 확정",filter_cancel:"취소",profile_title:"내 프로필",profile_desc:"발표용 사용자 계정",edit_profile:"프로필 수정",preferences:"언어·알림 설정",help_title:"도움이 필요하신가요?",help_desc:"문의 내역이나 예약 변경 관련 도움말을 확인할 수 있습니다.",help_btn:"도움말 보기",contact_btn:"고객센터 문의",partner_title:"파트너센터",partner_sub:"업체 담당자가 고객 문의를 확인하고 견적·예약을 관리합니다.",p_new:"신규 문의",p_quote:"견적 회신",p_book:"예약 확정",p_cancel:"취소·변경 요청",partner_requests:"고객 요청 관리",partner_notice:"실제 운영 시 업체별 로그인·권한 관리와 서버 DB가 필요합니다. 현재는 고객과 업체의 화면 흐름을 시연합니다.",guide_title:"서비스 안내",guide_sub:"고객과 업체가 사용하는 통합 운영 구조를 소개합니다.",guide_home:"가정 고객",guide_home_d:"생활·대형 폐기물 수거가 필요한 품목을 등록하고 업체를 비교합니다.",guide_biz:"사업장 고객",guide_biz_d:"폐기물 종류와 발생량을 등록하고 전문 업체에 별도 견적을 요청합니다.",guide_partner:"수거 업체",guide_partner_d:"서비스 지역과 취급 품목을 등록하고 문의·견적·예약을 관리합니다.",class_title:"폐기물 분류별 연결 원칙",class_note:"분류별 연결 대상은 플랫폼 설계 기준이며 실제 업체 확보와 취급 품목 확인이 필요합니다.",multi_title:"다국어 이용 지원",multi_desc:"한국어·영어·중국어·일본어·베트남어·필리핀어·미얀마어·우즈베크어·힌디어·네팔어를 지원하도록 구성했습니다.",production_title:"실제 서비스 전환 시 필요한 시스템",hint_life:"생활폐기물: 가정에서 발생하는 일반 생활 쓰레기 수거 서비스를 기준으로 비교합니다.",hint_large:"대형폐기물: 가구·가전 등 품목별 크기와 배출 방식에 따라 견적이 달라질 수 있습니다.",hint_recycle:"재활용품: 품목·상태·수량을 확인할 수 있는 수거·선별·매입 업체 연결이 필요합니다.",hint_business:"사업장폐기물: 종류·배출량·처리 요건을 확인한 뒤 전문 업체의 별도 견적이 필요합니다.",request:"견적 요청",price_check:"요금 기준 확인 후 예상 금액 안내",detail:"상세 보기",msg:"메시지",quote_reply:"견적 회신",reply:"답변 회신",confirm:"예약 확정",reschedule:"일정 변경",cancel:"취소 요청",no_requests:"아직 등록된 요청이 없습니다.",go_find:"서비스 찾기",status_wait:"견적 요청 접수",status_quote:"견적 도착",status_book:"예약 확정",status_cancel:"취소 요청",status_change:"일정 변경 요청",status_answer:"업체 답변 도착",quote_amount:"회신 견적",no_quote:"대기 중",save:"저장",close:"닫기",search_placeholder:"업체명 또는 폐기물 검색",empty_partner:"접수된 고객 요청이 없습니다.",profile_prompt:"표시할 이름을 입력하세요.",help_text:"1. 수거 정보를 입력합니다. 2. 업체를 비교하고 견적을 요청합니다. 3. 업체 답변과 견적을 확인합니다. 4. 예약 확정 또는 일정 변경·취소 요청을 진행합니다.",support_text:"발표용 고객센터입니다. 문의 내용은 데모 메시지로 등록됩니다.",msg_prompt:"업체에 보낼 메시지를 입력하세요.",reply_prompt:"고객에게 보낼 답변을 입력하세요.",quote_prompt:"견적 금액(원)을 숫자로 입력하세요.",date_prompt:"변경 희망 날짜를 입력하세요.",confirm_prompt:"회신된 견적으로 예약을 확정할까요?",cancel_prompt:"취소 요청을 등록할까요?",empty_search:"조건에 맞는 서비스 유형을 찾지 못했습니다.",demo_saved:"발표용 데모에 등록되었습니다. 실제 업체로 전송되지는 않았습니다.",category:"분류",method:"요금 기준",area:"서비스 지역",target:"대상",strength:"특징",not_linked:"실제 제휴 확인 전",demo_price:"데모 계산 예시"},
 en:{nav_admin:"Operator view",quote_process_title:"How quotations work",quote_process_desc:"The provider first reviews the waste type, quantity, photos and address submitted by the customer. If the price cannot be estimated from the information alone, a site visit may be arranged with the customer. An in-person visit is not always required.",nav_home:"Home",nav_find:"Find service",nav_compare:"Compare",nav_my:"My page",nav_partner:"Partner center",nav_guide:"Guide",hero_title:"Waste collection,<br>compare and book in one place.",hero_desc:"Find collection services, request quotes, choose providers and manage bookings in one platform.",cta_find:"Find a collection service →",cta_guide:"How it works",hero_tagline:"Compare · Quote · Book",hero_sub:"Connecting customers and providers",step1:"Enter details",step2:"Compare",step3:"Manage booking",core_title:"Why COVERING PICK?",core_sub:"A simpler way to find waste services",f1_title:"Compare at a glance",f1_desc:"Review service coverage and pricing methods in one place",f2_title:"Online quotations",f2_desc:"Send inquiries and manage replies without relying on phone calls",f3_title:"Booking management",f3_desc:"Manage requests, schedule changes and cancellations",category_title:"Service categories",cat_life:"Household waste",cat_large:"Bulky waste",cat_recycle:"Recyclables",cat_business:"Commercial waste",cat_life_desc:"Everyday household waste",cat_large_desc:"Furniture and large appliances",cat_recycle_desc:"Paper, metal, plastic and reusable materials",cat_business_desc:"Waste generated by businesses",journey_title:"How it works",j1:"Submit waste details",j1d:"Enter your area, waste type, quantity and preferred date.",j2:"Compare providers",j2d:"Review service areas, coverage and pricing methods.",j3:"Request a quote and book",j3d:"Request a quote and confirm your booking after the reply.",demo_notice:"Presentation demo only. Providers and prices are examples, not confirmed partnerships or live prices.",find_title:"Find a collection service",find_sub:"Enter your waste details to see matching service categories.",label_area:"Collection area",label_user:"Customer type",label_waste:"Waste category",label_amount:"Estimated quantity / weight",label_date:"Preferred collection date",label_time:"Preferred time",label_detail:"Additional details",label_photo:"Attach photo (demo)",photo_note:"File selection is for demonstration; files are not uploaded.",opt_home:"Household",opt_business:"Business",unit_piece:"items",unit_bag:"bags",time_am:"Morning",time_pm:"Afternoon",time_flex:"Flexible",btn_search:"Find and compare services",btn_reset:"Reset",match_title:"Matching results",compare_title:"Compare providers",compare_sub:"Review service categories and request a quote.",all:"All",compare_notice:"Provider names are examples for demonstration. Partnerships and service coverage are not verified.",my_title:"My page",my_sub:"Manage quote requests, provider replies and bookings.",new_request:"＋ New quote request",stat_all:"All requests",stat_wait:"Awaiting reply",stat_quote:"Quotes received",stat_book:"Bookings confirmed",manage_title:"Manage requests",manage_sub:"Filter requests by status and take action.",filter_all:"All",filter_wait:"Awaiting",filter_quote:"Quoted",filter_book:"Booked",filter_cancel:"Cancelled",profile_title:"My profile",profile_desc:"Demo user account",edit_profile:"Edit profile",preferences:"Language & alerts",help_title:"Need help?",help_desc:"View help about inquiries and booking changes.",help_btn:"View help",contact_btn:"Contact support",partner_title:"Partner center",partner_sub:"Providers can review inquiries and manage quotes and bookings.",p_new:"New inquiries",p_quote:"Quotes sent",p_book:"Bookings",p_cancel:"Changes / cancellations",partner_requests:"Customer requests",partner_notice:"A live service requires provider accounts, permissions and a server database. This screen demonstrates the workflow.",guide_title:"Service guide",guide_sub:"An overview of the customer and provider workflow.",guide_home:"Households",guide_home_d:"Submit household or bulky waste details and compare providers.",guide_biz:"Businesses",guide_biz_d:"Submit waste types and volumes to request specialist quotes.",guide_partner:"Collection providers",guide_partner_d:"Register service areas and categories, then manage inquiries and bookings.",class_title:"Matching by waste category",class_note:"These are platform design categories. Actual providers and accepted materials must be verified.",multi_title:"Multilingual support",multi_desc:"Choose Korean, English, Chinese, Vietnamese, Japanese, Spanish, Indonesian or Thai. Core interface text is translated; a live service can connect a translation API and multilingual support content.",production_title:"Systems needed for a live service",hint_life:"Household waste: compare providers for everyday residential waste collection.",hint_large:"Bulky waste: quotes may depend on item size and local disposal rules.",hint_recycle:"Recyclables: connect collection, sorting or purchasing businesses based on material, condition and quantity.",hint_business:"Commercial waste: specialist quotes require waste type, volume and handling requirements.",request:"Request quote",price_check:"Quote after reviewing request details",detail:"Details",msg:"Message",quote_reply:"Send quote",reply:"Reply",confirm:"Confirm booking",reschedule:"Change date",cancel:"Request cancellation",no_requests:"No requests yet.",go_find:"Find a service",status_wait:"Quote requested",status_quote:"Quote received",status_book:"Booking confirmed",status_cancel:"Cancellation requested",status_change:"Schedule change requested",status_answer:"Provider replied",quote_amount:"Quote",no_quote:"Pending",save:"Save",close:"Close",search_placeholder:"Search provider or waste type",empty_partner:"No customer requests yet.",profile_prompt:"Enter the name to display.",help_text:"1. Enter waste details. 2. Compare providers and request a quote. 3. Review the provider reply and quote. 4. Confirm, reschedule or cancel.",support_text:"Demo support center. Your message will be added to the demo inbox.",msg_prompt:"Enter a message for the provider.",reply_prompt:"Enter a reply for the customer.",quote_prompt:"Enter quote amount in KRW.",date_prompt:"Enter preferred new date.",confirm_prompt:"Confirm booking with this quote?",cancel_prompt:"Submit a cancellation request?",empty_search:"No matching service category found.",demo_saved:"Saved in the presentation demo. It was not sent to a real provider.",category:"Category",method:"Pricing",area:"Service area",target:"For",strength:"Feature",not_linked:"Partnership not verified",demo_price:"Demo estimate"},
 zh:{nav_admin:"运营者页面",quote_process_title:"报价流程",quote_process_desc:"服务商会先查看客户提交的废弃物类型、数量、照片和地址。如果仅凭这些信息无法估价，可与客户协商现场查看；并非每次都需要上门。",nav_home:"首页",nav_find:"查找服务",nav_compare:"服务比较",nav_my:"我的页面",nav_partner:"合作商中心",nav_guide:"使用指南",hero_title:"垃圾清运，<br>比较和预约一站完成。",hero_desc:"在一个平台上查找清运服务、申请报价、选择服务商并管理预约。",cta_find:"查找清运服务 →",cta_guide:"查看使用方法",hero_tagline:"比较 · 报价 · 预约",hero_sub:"连接客户与清运服务商",step1:"填写信息",step2:"比较服务商",step3:"管理预约",core_title:"为什么选择 COVERING PICK？",core_sub:"更轻松地寻找清运服务",f1_title:"一目了然地比较",f1_desc:"在同一页面查看服务范围和计价方式",f2_title:"在线报价",f2_desc:"无需只依赖电话即可提交咨询并管理回复",f3_title:"预约统一管理",f3_desc:"统一管理申请、时间变更和取消",category_title:"废弃物服务类别",cat_life:"生活垃圾",cat_large:"大型废弃物",cat_recycle:"可回收物",cat_business:"商业废弃物",cat_life_desc:"日常家庭生活垃圾",cat_large_desc:"家具和大型家电",cat_recycle_desc:"纸张、金属、塑料等可回收资源",cat_business_desc:"企业产生的废弃物",journey_title:"使用流程",j1:"提交清运信息",j1d:"填写地区、废弃物类型、数量和期望日期。",j2:"比较服务商",j2d:"查看服务地区、范围和计价标准。",j3:"申请报价并预约",j3d:"申请报价并在收到回复后确认预约。",demo_notice:"仅用于课程展示。服务商和价格均为示例，并非已确认合作或实时价格。",find_title:"查找清运服务",find_sub:"输入废弃物信息以查看匹配的服务类别。",label_area:"清运地区",label_user:"用户类型",label_waste:"废弃物类别",label_amount:"预计数量 / 重量",label_date:"期望清运日期",label_time:"期望时间",label_detail:"详细说明",label_photo:"添加照片（演示）",photo_note:"仅演示文件选择，不会上传文件。",opt_home:"家庭",opt_business:"企业",unit_piece:"件",unit_bag:"袋",time_am:"上午",time_pm:"下午",time_flex:"时间协商",btn_search:"查找并比较服务",btn_reset:"重置",match_title:"匹配结果",compare_title:"服务商比较",compare_sub:"查看服务类别并申请报价。",all:"全部",compare_notice:"服务商名称仅为演示示例，合作关系和服务地区尚未核实。",my_title:"我的页面",my_sub:"管理报价申请、服务商回复和预约状态。",new_request:"＋ 新报价申请",stat_all:"全部申请",stat_wait:"等待回复",stat_quote:"已收到报价",stat_book:"已确认预约",manage_title:"申请管理",manage_sub:"按状态筛选申请并进行操作。",filter_all:"全部",filter_wait:"等待回复",filter_quote:"已报价",filter_book:"已预约",filter_cancel:"已取消",profile_title:"我的资料",profile_desc:"演示用户账户",edit_profile:"编辑资料",preferences:"语言与通知设置",help_title:"需要帮助吗？",help_desc:"查看咨询和预约变更帮助。",help_btn:"查看帮助",contact_btn:"联系客服",partner_title:"合作商中心",partner_sub:"服务商可查看客户咨询并管理报价和预约。",p_new:"新咨询",p_quote:"已发送报价",p_book:"已确认预约",p_cancel:"变更 / 取消",partner_requests:"客户申请管理",partner_notice:"正式服务需要服务商账户、权限管理和服务器数据库。此页面用于演示流程。",guide_title:"服务指南",guide_sub:"介绍客户与服务商的统一操作流程。",guide_home:"家庭用户",guide_home_d:"提交生活垃圾或大型废弃物信息并比较服务商。",guide_biz:"企业用户",guide_biz_d:"提交废弃物类型和数量，申请专业报价。",guide_partner:"清运服务商",guide_partner_d:"登记服务地区和类别，并管理咨询、报价和预约。",class_title:"按废弃物类别匹配",class_note:"以上为平台设计类别，实际服务商和可处理物品需另行确认。",multi_title:"多语言支持",multi_desc:"可在顶部选择韩语、英语、中文或越南语。正式服务可连接翻译 API 和多语言客服内容。",production_title:"正式运营所需系统",hint_life:"生活垃圾：比较家庭日常生活垃圾清运服务。",hint_large:"大型废弃物：报价可能取决于物品尺寸和当地处理规定。",hint_recycle:"可回收物：根据材料、状态和数量连接回收、分拣或收购企业。",hint_business:"商业废弃物：专业报价需确认废弃物类型、数量和处理要求。",request:"申请报价",price_check:"服务商确认申请信息后报价",detail:"查看详情",msg:"发送消息",quote_reply:"发送报价",reply:"回复",confirm:"确认预约",reschedule:"更改日期",cancel:"申请取消",no_requests:"暂无申请记录。",go_find:"查找服务",status_wait:"已申请报价",status_quote:"已收到报价",status_book:"预约已确认",status_cancel:"已申请取消",status_change:"已申请更改时间",status_answer:"服务商已回复",quote_amount:"报价",no_quote:"等待中",save:"保存",close:"关闭",search_placeholder:"搜索服务商或废弃物",empty_partner:"暂无客户申请。",profile_prompt:"请输入显示名称。",help_text:"1. 输入废弃物信息。2. 比较服务商并申请报价。3. 查看回复和报价。4. 确认预约或申请更改、取消。",support_text:"这是演示客服中心，消息将添加到演示收件箱。",msg_prompt:"请输入发送给服务商的消息。",reply_prompt:"请输入给客户的回复。",quote_prompt:"请输入韩元报价金额。",date_prompt:"请输入希望更改的日期。",confirm_prompt:"是否按此报价确认预约？",cancel_prompt:"是否提交取消申请？",empty_search:"未找到匹配的服务类别。",demo_saved:"已保存在演示页面中，未发送给真实服务商。",category:"类别",method:"计价方式",area:"服务地区",target:"适用对象",strength:"特点",not_linked:"合作关系未确认",demo_price:"演示估算"},
 vi:{nav_admin:"Trang quản lý",quote_process_title:"Quy trình báo giá",quote_process_desc:"Đơn vị thu gom trước tiên xem loại và số lượng rác, hình ảnh và địa chỉ khách hàng cung cấp. Nếu chưa thể tính giá chỉ từ thông tin này, hai bên có thể hẹn khảo sát thực tế. Không phải trường hợp nào cũng cần đến tận nơi.",nav_home:"Trang chủ",nav_find:"Tìm dịch vụ",nav_compare:"So sánh",nav_my:"Trang của tôi",nav_partner:"Trung tâm đối tác",nav_guide:"Hướng dẫn",hero_title:"Thu gom rác thải,<br>so sánh và đặt lịch tại một nơi.",hero_desc:"Tìm dịch vụ thu gom, yêu cầu báo giá, chọn đơn vị và quản lý lịch hẹn trên cùng một nền tảng.",cta_find:"Tìm dịch vụ thu gom →",cta_guide:"Cách sử dụng",hero_tagline:"So sánh · Báo giá · Đặt lịch",hero_sub:"Kết nối khách hàng và đơn vị thu gom",step1:"Nhập thông tin",step2:"So sánh",step3:"Quản lý lịch",core_title:"Vì sao chọn COVERING PICK?",core_sub:"Tìm dịch vụ thu gom dễ dàng hơn",f1_title:"So sánh dễ dàng",f1_desc:"Xem phạm vi dịch vụ và cách tính giá của nhiều đơn vị",f2_title:"Báo giá trực tuyến",f2_desc:"Gửi yêu cầu và quản lý phản hồi ngay trên nền tảng",f3_title:"Quản lý lịch hẹn",f3_desc:"Quản lý yêu cầu, đổi lịch và hủy lịch tại một nơi",category_title:"Danh mục rác thải",cat_life:"Rác sinh hoạt",cat_large:"Rác cồng kềnh",cat_recycle:"Rác tái chế",cat_business:"Rác thải doanh nghiệp",cat_life_desc:"Rác sinh hoạt hằng ngày",cat_large_desc:"Đồ nội thất và thiết bị gia dụng lớn",cat_recycle_desc:"Giấy, kim loại, nhựa và vật liệu tái chế",cat_business_desc:"Rác thải phát sinh từ doanh nghiệp",journey_title:"Quy trình sử dụng",j1:"Nhập thông tin rác thải",j1d:"Nhập khu vực, loại rác, số lượng và ngày mong muốn.",j2:"So sánh đơn vị thu gom",j2d:"Kiểm tra khu vực phục vụ, phạm vi và cách tính phí.",j3:"Yêu cầu báo giá và đặt lịch",j3d:"Yêu cầu báo giá và xác nhận lịch sau khi nhận phản hồi.",demo_notice:"Chỉ là bản trình diễn cho bài thuyết trình. Đơn vị và giá chỉ là ví dụ, không phải đối tác hoặc giá trực tiếp đã xác nhận.",find_title:"Tìm dịch vụ thu gom",find_sub:"Nhập thông tin rác thải để xem loại dịch vụ phù hợp.",label_area:"Khu vực thu gom",label_user:"Loại khách hàng",label_waste:"Loại rác thải",label_amount:"Số lượng / trọng lượng dự kiến",label_date:"Ngày thu gom mong muốn",label_time:"Khung giờ mong muốn",label_detail:"Thông tin chi tiết",label_photo:"Đính kèm ảnh (bản demo)",photo_note:"Chỉ mô phỏng chọn tệp; ảnh không được tải lên máy chủ.",opt_home:"Hộ gia đình",opt_business:"Doanh nghiệp",unit_piece:"món",unit_bag:"bao",time_am:"Buổi sáng",time_pm:"Buổi chiều",time_flex:"Thỏa thuận thời gian",btn_search:"Tìm và so sánh dịch vụ",btn_reset:"Đặt lại",match_title:"Kết quả phù hợp",compare_title:"So sánh đơn vị thu gom",compare_sub:"Xem loại dịch vụ và gửi yêu cầu báo giá.",all:"Tất cả",compare_notice:"Tên đơn vị chỉ là ví dụ minh họa. Quan hệ đối tác và khu vực phục vụ chưa được xác minh.",my_title:"Trang của tôi",my_sub:"Quản lý yêu cầu báo giá, phản hồi và lịch hẹn.",new_request:"＋ Yêu cầu báo giá mới",stat_all:"Tất cả yêu cầu",stat_wait:"Chờ phản hồi",stat_quote:"Đã nhận báo giá",stat_book:"Đã xác nhận lịch",manage_title:"Quản lý yêu cầu",manage_sub:"Lọc yêu cầu theo trạng thái và thực hiện thao tác.",filter_all:"Tất cả",filter_wait:"Đang chờ",filter_quote:"Đã báo giá",filter_book:"Đã đặt lịch",filter_cancel:"Đã hủy",profile_title:"Hồ sơ của tôi",profile_desc:"Tài khoản người dùng demo",edit_profile:"Sửa hồ sơ",preferences:"Ngôn ngữ và thông báo",help_title:"Bạn cần trợ giúp?",help_desc:"Xem hướng dẫn về yêu cầu và thay đổi lịch.",help_btn:"Xem trợ giúp",contact_btn:"Liên hệ hỗ trợ",partner_title:"Trung tâm đối tác",partner_sub:"Đơn vị thu gom có thể xem yêu cầu và quản lý báo giá, lịch hẹn.",p_new:"Yêu cầu mới",p_quote:"Đã gửi báo giá",p_book:"Lịch đã xác nhận",p_cancel:"Yêu cầu đổi / hủy",partner_requests:"Quản lý yêu cầu khách hàng",partner_notice:"Dịch vụ thực tế cần tài khoản đối tác, phân quyền và cơ sở dữ liệu máy chủ. Trang này mô phỏng quy trình.",guide_title:"Hướng dẫn dịch vụ",guide_sub:"Giới thiệu quy trình dành cho khách hàng và đối tác.",guide_home:"Khách hàng hộ gia đình",guide_home_d:"Đăng thông tin rác sinh hoạt hoặc rác cồng kềnh và so sánh đơn vị.",guide_biz:"Khách hàng doanh nghiệp",guide_biz_d:"Đăng loại và khối lượng rác để yêu cầu báo giá chuyên nghiệp.",guide_partner:"Đơn vị thu gom",guide_partner_d:"Đăng khu vực và loại rác nhận thu gom, quản lý yêu cầu và lịch hẹn.",class_title:"Nguyên tắc kết nối theo loại rác",class_note:"Đây là danh mục thiết kế của nền tảng. Cần xác minh đơn vị thực tế và loại rác được tiếp nhận.",multi_title:"Hỗ trợ nhiều ngôn ngữ",multi_desc:"Chọn tiếng Hàn, tiếng Anh, tiếng Trung hoặc tiếng Việt ở phía trên. Phiên bản thực tế có thể kết nối API dịch thuật và nội dung hỗ trợ đa ngôn ngữ.",production_title:"Hệ thống cần có khi vận hành thực tế",hint_life:"Rác sinh hoạt: so sánh dịch vụ thu gom rác sinh hoạt hằng ngày.",hint_large:"Rác cồng kềnh: báo giá có thể phụ thuộc kích thước và quy định địa phương.",hint_recycle:"Rác tái chế: kết nối đơn vị thu gom, phân loại hoặc thu mua theo vật liệu, tình trạng và số lượng.",hint_business:"Rác doanh nghiệp: cần xác nhận loại, khối lượng và yêu cầu xử lý để nhận báo giá chuyên môn.",request:"Yêu cầu báo giá",price_check:"Báo giá sau khi đơn vị xem thông tin",detail:"Chi tiết",msg:"Tin nhắn",quote_reply:"Gửi báo giá",reply:"Trả lời",confirm:"Xác nhận lịch",reschedule:"Đổi ngày",cancel:"Yêu cầu hủy",no_requests:"Chưa có yêu cầu nào.",go_find:"Tìm dịch vụ",status_wait:"Đã yêu cầu báo giá",status_quote:"Đã nhận báo giá",status_book:"Đã xác nhận lịch",status_cancel:"Đã yêu cầu hủy",status_change:"Đã yêu cầu đổi lịch",status_answer:"Đơn vị đã phản hồi",quote_amount:"Báo giá",no_quote:"Đang chờ",save:"Lưu",close:"Đóng",search_placeholder:"Tìm đơn vị hoặc loại rác",empty_partner:"Chưa có yêu cầu từ khách hàng.",profile_prompt:"Nhập tên hiển thị.",help_text:"1. Nhập thông tin rác. 2. So sánh đơn vị và yêu cầu báo giá. 3. Xem phản hồi và báo giá. 4. Xác nhận, đổi lịch hoặc hủy.",support_text:"Đây là trung tâm hỗ trợ demo. Tin nhắn sẽ được thêm vào hộp thư demo.",msg_prompt:"Nhập tin nhắn gửi cho đơn vị.",reply_prompt:"Nhập câu trả lời cho khách hàng.",quote_prompt:"Nhập số tiền báo giá bằng KRW.",date_prompt:"Nhập ngày mới mong muốn.",confirm_prompt:"Xác nhận lịch theo báo giá này?",cancel_prompt:"Gửi yêu cầu hủy?",empty_search:"Không tìm thấy loại dịch vụ phù hợp.",demo_saved:"Đã lưu trong bản demo, chưa gửi cho đơn vị thực tế.",category:"Danh mục",method:"Cách tính phí",area:"Khu vực phục vụ",target:"Đối tượng",strength:"Đặc điểm",not_linked:"Chưa xác minh đối tác",demo_price:"Giá ước tính demo"}
@@ -89,43 +216,229 @@ I18N.es={...I18N.en,nav_home:"Inicio",nav_find:"Buscar servicio",nav_compare:"Co
 I18N.id={...I18N.en,nav_home:"Beranda",nav_find:"Cari layanan",nav_compare:"Bandingkan penyedia",nav_my:"Halaman saya",nav_guide:"Panduan",nav_admin:"Panel pengelola",hero_title:"Pengangkutan sampah,<br>bandingkan dan pesan di satu tempat.",hero_desc:"Cari layanan, minta penawaran, pilih penyedia, dan kelola pemesanan dalam satu platform.",cta_find:"Cari layanan →",cta_guide:"Cara penggunaan",hero_tagline:"Bandingkan · Penawaran · Pesan",core_title:"Mengapa COVERING PICK?",f1_title:"Mudah dibandingkan",f1_desc:"Lihat cakupan layanan dan metode harga beberapa penyedia dalam satu layar",f2_title:"Penawaran online",f2_desc:"Kelola pertanyaan dan balasan melalui platform",f3_title:"Kelola pemesanan",f3_desc:"Kelola permintaan, perubahan jadwal, dan pembatalan",category_title:"Kategori sampah",journey_title:"Alur penggunaan",find_title:"Cari layanan pengangkutan",label_area:"Area penjemputan",label_user:"Jenis pelanggan",label_waste:"Kategori sampah",label_amount:"Perkiraan jumlah / berat",label_date:"Tanggal penjemputan",label_time:"Waktu yang diinginkan",label_detail:"Rincian",label_photo:"Lampirkan foto (demo)",btn_search:"Cari dan bandingkan layanan",btn_reset:"Atur ulang",compare_title:"Bandingkan penyedia",my_title:"Halaman saya",my_sub:"Kelola permintaan penawaran, balasan penyedia, dan pemesanan.",new_request:"＋ Permintaan baru",stat_all:"Semua permintaan",stat_wait:"Menunggu balasan",stat_quote:"Penawaran diterima",stat_book:"Pesanan dikonfirmasi",manage_title:"Kelola permintaan",filter_all:"Semua",filter_wait:"Menunggu",filter_quote:"Sudah ditawarkan",filter_book:"Dipesan",filter_cancel:"Dibatalkan",partner_title:"Pusat mitra",guide_title:"Panduan layanan",quote_process_title:"Proses penawaran harga",quote_process_desc:"Penyedia terlebih dahulu memeriksa jenis dan jumlah sampah, foto, serta alamat yang dikirim pelanggan. Jika harga belum dapat dihitung dari informasi tersebut, penyedia dapat mengatur kunjungan lokasi bersama pelanggan. Kunjungan langsung tidak selalu diperlukan.",request:"Minta penawaran",price_check:"Penawaran setelah detail diperiksa",quote_reply:"Kirim penawaran",reply:"Balas",confirm:"Konfirmasi pesanan",cancel:"Ajukan pembatalan",status_wait:"Permintaan diterima",status_answer:"Penyedia membalas",status_quote:"Penawaran diterima",status_book:"Pesanan dikonfirmasi",status_cancel:"Pembatalan diajukan"};
 I18N.th={...I18N.en,nav_home:"หน้าแรก",nav_find:"ค้นหาบริการ",nav_compare:"เปรียบเทียบผู้ให้บริการ",nav_my:"หน้าของฉัน",nav_guide:"คู่มือ",nav_admin:"หน้าผู้ดูแล",hero_title:"บริการเก็บขยะ<br>เปรียบเทียบและจองได้ในที่เดียว",hero_desc:"ค้นหาบริการ ขอใบเสนอราคา เลือกผู้ให้บริการ และจัดการการจองผ่านแพลตฟอร์มเดียว",cta_find:"ค้นหาบริการ →",cta_guide:"วิธีใช้งาน",hero_tagline:"เปรียบเทียบ · ใบเสนอราคา · จอง",core_title:"ทำไมต้อง COVERING PICK?",f1_title:"เปรียบเทียบได้ง่าย",f1_desc:"ดูขอบเขตบริการและวิธีคิดราคาของหลายผู้ให้บริการในหน้าเดียว",f2_title:"ขอใบเสนอราคาออนไลน์",f2_desc:"จัดการคำถามและคำตอบผ่านแพลตฟอร์ม",f3_title:"จัดการการจอง",f3_desc:"จัดการคำขอ การเปลี่ยนวัน และการยกเลิก",category_title:"ประเภทขยะ",journey_title:"ขั้นตอนการใช้งาน",find_title:"ค้นหาบริการเก็บขยะ",label_area:"พื้นที่เก็บขยะ",label_user:"ประเภทผู้ใช้",label_waste:"ประเภทขยะ",label_amount:"ปริมาณ / น้ำหนักโดยประมาณ",label_date:"วันที่ต้องการให้เก็บ",label_time:"ช่วงเวลาที่ต้องการ",label_detail:"รายละเอียด",label_photo:"แนบรูปภาพ (เดโม)",btn_search:"ค้นหาและเปรียบเทียบบริการ",btn_reset:"ล้างข้อมูล",compare_title:"เปรียบเทียบผู้ให้บริการ",my_title:"หน้าของฉัน",my_sub:"จัดการคำขอใบเสนอราคา คำตอบจากผู้ให้บริการ และการจอง",new_request:"＋ ขอใบเสนอราคาใหม่",stat_all:"คำขอทั้งหมด",stat_wait:"รอคำตอบ",stat_quote:"ได้รับใบเสนอราคา",stat_book:"ยืนยันการจองแล้ว",manage_title:"จัดการคำขอ",filter_all:"ทั้งหมด",filter_wait:"รอดำเนินการ",filter_quote:"ได้รับราคาแล้ว",filter_book:"จองแล้ว",filter_cancel:"ยกเลิก",partner_title:"ศูนย์พาร์ทเนอร์",guide_title:"คู่มือบริการ",quote_process_title:"ขั้นตอนการเสนอราคา",quote_process_desc:"ผู้ให้บริการจะตรวจสอบประเภทและปริมาณขยะ รูปภาพ และที่อยู่ก่อน หากยังประเมินราคาไม่ได้จากข้อมูลดังกล่าว อาจนัดหมายเข้าตรวจสถานที่ร่วมกับลูกค้า การเข้าตรวจสถานที่ไม่จำเป็นในทุกกรณี",request:"ขอใบเสนอราคา",price_check:"เสนอราคาหลังตรวจสอบข้อมูล",quote_reply:"ส่งใบเสนอราคา",reply:"ตอบกลับ",confirm:"ยืนยันการจอง",cancel:"ขอยกเลิก",status_wait:"รับคำขอแล้ว",status_answer:"ผู้ให้บริการตอบกลับแล้ว",status_quote:"ได้รับใบเสนอราคา",status_book:"ยืนยันการจองแล้ว",status_cancel:"ส่งคำขอยกเลิกแล้ว"};
 
-let lang='ko',items=[];try{items=JSON.parse(localStorage.getItem('cp_v3_requests')||'[]')}catch(e){}let filter='전체',activeId=null,profileName='Demo User';
-const $=id=>document.getElementById(id),t=k=>I18N[lang][k]||I18N.ko[k]||k;
-function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{let k=el.dataset.i18n;if(I18N[lang][k])el.innerHTML=I18N[lang][k]});$('mySearch').placeholder=t('search_placeholder');updateWasteHint();renderCompare();renderMy();renderPartner()}
-$('language').addEventListener('change',e=>{lang=e.target.value;localStorage.setItem('cp_v3_lang',lang);applyLang()});
+// New user-facing location and AI controls. UI translations for five additional
+// languages are generated once through the secured Worker and cached in this browser.
+Object.assign(I18N.ko, {
+  hero_title:"버리는 방법부터 가격까지,<br>AI가 한 번에 찾아드립니다.",
+  hero_desc:"사진이나 간단한 설명만 입력하면 AI가 폐기물을 분석하고, 처리 방법과 실제 요금 정보를 확인해 예약까지 연결합니다.",
+  hero_tagline:"사진 분석 · 맞춤 견적 · 예약",
+  hero_sub:"처음부터 수거 완료까지 하나의 흐름",
+  demo_notice:"현재 서비스는 개발 중인 프로토타입입니다. 실시간 업체·지역별 요금·결제 연결은 검증된 제휴 및 운영 데이터가 확보된 지역부터 적용됩니다.",
+  step1:"사진·정보 입력",step2:"AI 맞춤 견적",step3:"예약·수거 관리",
+  cta_ai:"AI로 견적 상담하기",
+  location_button:"◎ 내 위치",
+  location_help:"주소를 직접 입력하거나 내 위치를 눌러 자동 입력할 수 있습니다.",
+  location_precision:"자동 주소는 주변 위치 기준이며 동·호수는 직접 확인해 주세요.",
+  location_loading:"현재 위치를 확인하고 주소로 변환하고 있습니다…",
+  location_success:"현재 위치를 입력했습니다. 건물명과 상세 주소를 확인해 주세요.",
+  location_permission:"위치 권한이 거부되었습니다. 브라우저 주소창에서 위치 권한을 허용해 주세요.",
+  location_unsupported:"이 브라우저에서는 위치 확인을 지원하지 않습니다. 주소를 직접 입력해 주세요.",
+  location_timeout:"위치 확인 시간이 초과되었습니다. 다시 시도하거나 주소를 직접 입력해 주세요.",
+  location_error:"현재 위치를 확인하지 못했습니다. 주소를 직접 입력해 주세요.",
+  ai_launcher:"AI 견적 상담",
+  ai_subtitle:"사진과 대화로 폐기물 정보를 확인합니다",
+  ai_placeholder:"버릴 물건이나 궁금한 내용을 입력하세요.",
+  ai_send:"전송",
+  ai_hint:"사진은 품목 분석을 위해 AI로 전송됩니다. 사진만으로 정확한 무게나 확정 요금을 판단하지 않습니다.",
+  ai_photo:"사진 첨부",
+  ai_photo_remove:"사진 제거",
+  ai_photo_ready:"사진이 첨부되었습니다. 물건에 대해 질문해 주세요.",
+  ai_photo_invalid:"JPG, PNG, WEBP 사진만 첨부할 수 있습니다.",
+  ai_welcome:"안녕하세요! 버릴 물건을 설명하거나 사진을 첨부해 주세요. 필요한 정보만 질문하고, 확인된 요금 데이터가 있을 때만 금액을 계산합니다.",
+  quote_data_pending:"실제 요금 데이터 연결 준비 중",
+  price_data_note:"요금표·수거 가능 지역 확인 후 안내",
+  translation_loading:"번역 중…",
+  translation_fallback:"번역 연결이 원활하지 않아 영어로 표시합니다."
+});
+Object.assign(I18N.en, {
+  hero_title:"From disposal to pricing,<br>AI helps you handle it in one place.",
+  hero_desc:"Upload a photo or describe an item. AI helps identify it, find suitable disposal options, check verified rate data, and continue to booking.",
+  hero_tagline:"Photo analysis · Tailored quote · Booking",
+  hero_sub:"One connected journey through pickup completion",
+  demo_notice:"This is a development prototype. Live providers, local rates and payments will be enabled only where verified partner and operating data are available.",
+  step1:"Add photo & details",step2:"AI quote",step3:"Booking & pickup",
+  cta_ai:"Get an AI quote",
+  location_button:"◎ Use my location",
+  location_help:"Enter an address or use your current location to fill it in.",
+  location_precision:"The address is approximate. Please check building, unit and room details yourself.",
+  location_loading:"Finding your location and converting it to an address…",
+  location_success:"Your location has been added. Please check the building and detailed address.",
+  location_permission:"Location permission was denied. Allow location access in your browser's address bar.",
+  location_unsupported:"Location is unavailable in this browser. Please enter an address manually.",
+  location_timeout:"Location lookup timed out. Try again or enter the address manually.",
+  location_error:"Could not determine your location. Please enter the address manually.",
+  ai_launcher:"AI quote assistant",
+  ai_subtitle:"Describe or photograph an item for help",
+  ai_placeholder:"Describe what you want to dispose of…",
+  ai_send:"Send",
+  ai_hint:"Photos are sent to AI for item analysis. A photo alone cannot establish exact weight or a confirmed price.",
+  ai_photo:"Attach photo",
+  ai_photo_remove:"Remove photo",
+  ai_photo_ready:"Photo attached. Ask a question about the item.",
+  ai_photo_invalid:"Please attach a JPG, PNG, or WEBP image.",
+  ai_welcome:"Hello! Describe an item or attach a photo. I will ask only for missing details and calculate a price only when verified rate data is available.",
+  quote_data_pending:"Verified rate data not connected yet",
+  price_data_note:"Price shown after rate and service-area verification",
+  translation_loading:"Translating…",
+  translation_fallback:"Translation is temporarily unavailable, so English is shown."
+});
+Object.assign(I18N.zh, {
+  cta_ai:"使用 AI 获取报价",
+  location_button:"◎ 使用我的位置",
+  location_help:"可以手动输入地址，也可以使用当前位置自动填写。",
+  location_precision:"自动地址为附近位置。请自行确认楼栋、单元和房号。",
+  location_loading:"正在获取位置并转换为地址…",
+  location_success:"已填写当前位置，请确认楼栋和详细地址。",
+  location_permission:"位置权限被拒绝。请在浏览器地址栏允许位置访问。",
+  location_unsupported:"此浏览器不支持定位，请手动输入地址。",
+  location_timeout:"定位超时，请重试或手动输入地址。",
+  location_error:"无法获取当前位置，请手动输入地址。",
+  ai_launcher:"AI 报价咨询",
+  ai_subtitle:"通过照片和对话了解废弃物信息",
+  ai_placeholder:"请描述您要处理的物品…",
+  ai_send:"发送",
+  ai_hint:"照片会发送给 AI 进行物品分析。仅凭照片无法确认准确重量或最终价格。",
+  ai_photo:"添加照片",
+  ai_photo_remove:"移除照片",
+  ai_photo_ready:"照片已添加，请提出有关物品的问题。",
+  ai_photo_invalid:"请上传 JPG、PNG 或 WEBP 图片。",
+  ai_welcome:"您好！请描述物品或上传照片。我会询问必要信息，并且只有在有已核实的价格数据时才计算费用。",
+  translation_loading:"翻译中…",
+  translation_fallback:"翻译暂时不可用，当前显示英文。"
+});
+Object.assign(I18N.vi, {
+  cta_ai:"Nhận báo giá bằng AI",
+  location_button:"◎ Dùng vị trí của tôi",
+  location_help:"Nhập địa chỉ hoặc dùng vị trí hiện tại để tự động điền.",
+  location_precision:"Địa chỉ tự động chỉ là vị trí gần đúng. Vui lòng tự kiểm tra tòa nhà và số phòng.",
+  location_loading:"Đang xác định vị trí và chuyển thành địa chỉ…",
+  location_success:"Đã điền vị trí hiện tại. Vui lòng kiểm tra địa chỉ chi tiết.",
+  location_permission:"Bạn đã từ chối quyền vị trí. Hãy cho phép truy cập vị trí trong trình duyệt.",
+  location_unsupported:"Trình duyệt không hỗ trợ vị trí. Vui lòng nhập địa chỉ thủ công.",
+  location_timeout:"Đã hết thời gian xác định vị trí. Hãy thử lại hoặc nhập địa chỉ.",
+  location_error:"Không thể xác định vị trí. Vui lòng nhập địa chỉ thủ công.",
+  ai_launcher:"Tư vấn báo giá AI",
+  ai_subtitle:"Mô tả hoặc chụp ảnh đồ cần bỏ",
+  ai_placeholder:"Hãy mô tả món đồ bạn muốn bỏ…",
+  ai_send:"Gửi",
+  ai_hint:"Ảnh được gửi cho AI để phân tích đồ vật. Chỉ từ ảnh không thể xác định chính xác cân nặng hoặc giá cuối cùng.",
+  ai_photo:"Đính kèm ảnh",
+  ai_photo_remove:"Xóa ảnh",
+  ai_photo_ready:"Đã đính kèm ảnh. Hãy đặt câu hỏi về món đồ.",
+  ai_photo_invalid:"Chỉ chấp nhận ảnh JPG, PNG hoặc WEBP.",
+  ai_welcome:"Xin chào! Hãy mô tả món đồ hoặc đính kèm ảnh. Tôi sẽ hỏi thông tin còn thiếu và chỉ tính giá khi có dữ liệu giá đã được xác minh.",
+  translation_loading:"Đang dịch…",
+  translation_fallback:"Tạm thời không thể dịch, nội dung tiếng Anh đang được hiển thị."
+});
+Object.assign(I18N.ja, {
+  cta_ai:"AIで見積もり相談",
+  location_button:"◎ 現在地を使う",
+  location_help:"住所を入力するか、現在地から自動入力できます。",
+  location_precision:"自動住所は近隣の目安です。建物名・部屋番号はご自身で確認してください。",
+  location_loading:"現在地を確認して住所に変換しています…",
+  location_success:"現在地を入力しました。建物名と詳細住所を確認してください。",
+  location_permission:"位置情報へのアクセスが拒否されました。ブラウザーで位置情報を許可してください。",
+  location_unsupported:"このブラウザーでは位置情報を利用できません。住所を手入力してください。",
+  location_timeout:"位置情報の取得がタイムアウトしました。再試行するか住所を入力してください。",
+  location_error:"現在地を取得できませんでした。住所を手入力してください。",
+  ai_launcher:"AI見積もり相談",
+  ai_subtitle:"写真と会話で廃棄物を確認します",
+  ai_placeholder:"処分したい物を入力してください…",
+  ai_send:"送信",
+  ai_hint:"写真は品目分析のためAIに送信されます。写真だけでは正確な重量や確定料金は判断できません。",
+  ai_photo:"写真を添付",
+  ai_photo_remove:"写真を削除",
+  ai_photo_ready:"写真を添付しました。品物について質問してください。",
+  ai_photo_invalid:"JPG、PNG、WEBP画像を添付してください。",
+  ai_welcome:"こんにちは！処分したい物を説明するか、写真を添付してください。不足情報だけを確認し、検証済みの料金データがある場合にのみ金額を計算します。",
+  translation_loading:"翻訳中…",
+  translation_fallback:"翻訳を利用できないため、英語で表示しています。"
+});
+Object.assign(I18N.zh, {
+  hero_title:"从处理方式到价格，<br>AI 帮您一站式找到方案。",
+  hero_desc:"上传照片或简单描述，AI 帮助识别废弃物、查找处理方式，并在有已核实价格数据时继续预约。",
+  hero_tagline:"照片分析 · 个性化报价 · 预约",
+  hero_sub:"从咨询到收运完成的一站式流程",
+  demo_notice:"当前网站为开发原型。仅在已验证合作伙伴和运营数据的地区提供实时服务、地区价格及支付。",
+  cta_ai:"使用 AI 获取报价",
+  quote_data_pending:"尚未连接已验证的价格数据",
+  price_data_note:"核实价格表和服务区域后显示价格"
+});
+Object.assign(I18N.vi, {
+  hero_title:"Từ cách xử lý đến chi phí,<br>AI hỗ trợ bạn trong một nơi.",
+  hero_desc:"Tải ảnh lên hoặc mô tả món đồ. AI giúp nhận diện, tìm cách xử lý phù hợp và tiếp tục đặt lịch khi có dữ liệu giá đã xác minh.",
+  hero_tagline:"Phân tích ảnh · Báo giá phù hợp · Đặt lịch",
+  hero_sub:"Một quy trình từ tư vấn đến hoàn tất thu gom",
+  demo_notice:"Đây là bản mẫu đang phát triển. Dịch vụ trực tiếp, giá theo khu vực và thanh toán chỉ được mở tại nơi đã xác minh đối tác và dữ liệu vận hành.",
+  cta_ai:"Nhận báo giá bằng AI",
+  quote_data_pending:"Chưa kết nối dữ liệu giá đã xác minh",
+  price_data_note:"Hiển thị giá sau khi xác minh bảng giá và khu vực phục vụ"
+});
+Object.assign(I18N.ja, {
+  hero_title:"処分方法から料金まで、<br>AIがまとめてご案内します。",
+  hero_desc:"写真または簡単な説明を入力すると、AIが品目を分析し、適切な処理方法を探します。確認済みの料金データがある場合は予約へ進めます。",
+  hero_tagline:"写真分析 · 個別見積もり · 予約",
+  hero_sub:"相談から回収完了まで一つの流れで",
+  demo_notice:"現在は開発中のプロトタイプです。実際の事業者、地域別料金、決済は、検証済みの提携先と運営データがある地域から提供します。",
+  cta_ai:"AIで見積もり相談",
+  quote_data_pending:"検証済み料金データは未接続です",
+  price_data_note:"料金表と対応地域の確認後に価格を表示します"
+});
+I18N.fil = {...I18N.en};
+I18N.my = {...I18N.en};
+I18N.uz = {...I18N.en};
+I18N.hi = {...I18N.en};
+I18N.ne = {...I18N.en};
+const CP_WORKER_URL = "https://summer-pine-07be.i53584287.workers.dev";
+const AI_TRANSLATION_LANGUAGES = {fil:"Filipino",my:"Burmese",uz:"Uzbek",hi:"Hindi",ne:"Nepali"};
+let lang='ko',items=[];try{items=JSON.parse(localStorage.getItem('cp_v3_requests')||'[]')}catch(e){}
+let filter='전체',activeId=null,profileName='Demo User';
+const $=id=>document.getElementById(id);
+const t=k=>I18N[lang]?.[k]||I18N.en?.[k]||I18N.ko[k]||k;
+async function ensureLanguageTranslation(){
+  if(!AI_TRANSLATION_LANGUAGES[lang]) return;
+  const cacheKey=`cp_translation_${lang}_v3`;
+  try{
+    const cached=localStorage.getItem(cacheKey);
+    if(cached){const parsed=JSON.parse(cached);Object.assign(I18N[lang],parsed);return;}
+  }catch(e){}
+  $('languageStatus').textContent=t('translation_loading');
+  try{
+    const response=await fetch(`${CP_WORKER_URL}/translate`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({targetLanguage:lang,strings:I18N.ko})});
+    const data=await response.json();
+    if(!response.ok||!data.translations) throw new Error(data.error||`HTTP ${response.status}`);
+    Object.assign(I18N[lang],data.translations);
+    try{localStorage.setItem(cacheKey,JSON.stringify(data.translations))}catch(e){}
+    $('languageStatus').textContent='';
+  }catch(error){
+    $('languageStatus').textContent=t('translation_fallback');
+    console.warn('COVERING PICK translation error:',error);
+  }
+}
+async function applyLang(){
+  await ensureLanguageTranslation();
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;const value=t(k);if(value&&value!==k)el.innerHTML=value;});
+  if($('mySearch')) $('mySearch').placeholder=t('search_placeholder');
+  if($('area')) $('area').placeholder=lang==='ko'?'예: 충청남도 아산시':(lang==='en'?'e.g. Asan-si, Chungcheongnam-do':t('label_area'));
+  updateWasteHint();renderCompare();renderMy();renderPartner();
+  window.dispatchEvent(new Event('cp-language-ready'));
+}
+$('language').addEventListener('change',async e=>{lang=e.target.value;localStorage.setItem('cp_v3_lang',lang);await applyLang();});
 try{let saved=localStorage.getItem('cp_v3_lang');if(saved&&I18N[saved]){lang=saved;$('language').value=saved}}catch(e){}
 function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='my')renderMy();if(id==='partner')renderPartner();if(id==='compare')renderCompare();window.scrollTo({top:0,behavior:'smooth'})}
-window.operatorLoginFromForm=function(event){
-  if(event)event.preventDefault();
-  const field=document.getElementById('operatorPassword');
-  const error=document.getElementById('operatorLoginError');
-  if(!field)return false;
-  if(field.value.trim()==='4287'){
-    try{sessionStorage.setItem('cp_admin_auth','yes')}catch(e){}
-    if(error){error.style.display='none';error.textContent=''}
-    const panel=document.getElementById('operatorLoginPanel');
-    if(panel)panel.open=false;
-    field.value='';
-    if(typeof window.go==='function')window.go('admin');
-    return false;
-  }
-  if(error){error.textContent='비밀번호가 올바르지 않습니다. 다시 입력해 주세요.';error.style.display='block'}
-  field.focus();
-  field.select();
-  return false;
-};
+
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const catalog=[
-{id:'today',name:'오늘수거',cat:'생활폐기물',target:'가정',desc:'가정 생활폐기물 수거 서비스 비교 예시',method:'정액제 또는 중량 기준',price:'업체 확인 필요',area:'서비스 가능 지역 확인 필요',strength:'간편 신청 흐름'},
-{id:'covering',name:'커버링',cat:'생활폐기물',target:'가정',desc:'가정 내 혼합 생활폐기물 수거 서비스 비교 예시',method:'기본료 + 중량 기준 예시',price:'데모 계산 가능',area:'서비스 가능 지역 확인 필요',strength:'수거 과정 간소화'},
-{id:'bbegi',name:'빼기',cat:'대형폐기물',target:'가정',desc:'가구·가전 등 대형폐기물 배출·수거 서비스 비교 예시',method:'품목·크기별 산정',price:'품목별 견적',area:'지역별 서비스 확인 필요',strength:'대형 품목 중심'},
-{id:'recycle',name:'재활용품 수거·선별·매입 업체 유형',cat:'재활용품',target:'가정·사업장',desc:'종이·금속·플라스틱 등 재활용 자원을 수거하거나 매입하는 업체 유형',method:'품목·품질·수량별 협의',price:'수량 확인 후 견적',area:'지역 내 취급 업체 확보 필요',strength:'재활용 자원 회수'},
-{id:'upbox',name:'업박스',cat:'사업장폐기물',target:'사업장',desc:'사업장 폐기물 수거·관리 서비스 비교 예시',method:'폐기물 종류·발생량별 계약',price:'별도 견적',area:'계약 가능 지역 확인 필요',strength:'사업장 배출 관리'}
+{id:'household',name:'생활폐기물 방문 수거',cat:'생활폐기물',target:'가정',desc:'생활폐기물의 종류와 양을 확인해 방문 수거 가능 여부와 요금 기준을 안내합니다.',method:'지역별 서비스 요금·중량 기준',price:'AI 상담으로 확인',area:'주소 입력 후 확인',strength:'수거 일정과 배출 방식 안내'},
+{id:'bulky',name:'지자체 대형폐기물 배출',cat:'대형폐기물',target:'가정',desc:'가구·가전 등 대형 품목의 지역별 신고 방법과 공식 수수료를 확인합니다.',method:'품목·규격별 공식 수수료',price:'AI가 공식 요금 기준 검색',area:'지자체별 확인',strength:'공식 배출 절차와 비용 안내'},
+{id:'recycle',name:'재활용·무상 수거 확인',cat:'재활용품',target:'가정·사업장',desc:'재사용·재활용 가능 여부와 무상 방문 수거 대상인지 먼저 확인합니다.',method:'품목·상태·수량별 확인',price:'조건 충족 시 무료 가능',area:'지역별 수거 가능 여부 확인',strength:'불필요한 유료 배출 방지'},
+{id:'business',name:'사업장 폐기물 수거',cat:'사업장폐기물',target:'사업장',desc:'폐기물 종류와 발생량, 보관 상태를 확인해 적합한 처리 절차와 계약 기준을 안내합니다.',method:'종류·발생량·처리 요건별 산정',price:'AI 사전 분석 후 견적 기준 안내',area:'허가·계약 가능 지역 확인',strength:'사업장 조건에 맞춘 처리 안내'}
 ];
 function updateWasteHint(){let w=$('waste').value;let key={생활폐기물:'hint_life',대형폐기물:'hint_large',재활용품:'hint_recycle',사업장폐기물:'hint_business'}[w];$('wasteHint').textContent=t(key)}
-function card(p,requestable){let isDemo=p.id==='covering',amount=Number($('amount').value)||5,price=isDemo?`약 ${(2500+1100*amount).toLocaleString('ko-KR')}원`:p.price;return `<div class="card provider"><div><span class="pill">${esc(t(({생활폐기물:'cat_life',대형폐기물:'cat_large',재활용품:'cat_recycle',사업장폐기물:'cat_business'})[p.cat]))}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="meta"><span class="tiny">${t('method')}: ${esc(p.method)}</span><span class="tiny">· ${t('area')}: ${esc(p.area)}</span></div><p class="tiny">${t('strength')}: ${esc(p.strength)}</p></div><div><div class="price">${price}</div><div class="tiny" style="text-align:right">${isDemo?t('demo_price'):t('price_check')}</div>${requestable?`<button style="margin-top:7px" onclick="createRequest('${p.id}')">${t('request')}</button>`:''}</div></div>`}
-function searchProviders(){if(!$('area').value.trim()){alert(lang==='ko'?'수거 지역을 입력해 주세요.':'Please enter a collection area.');return}if(Number($('amount').value)<1){alert(lang==='ko'?'수량을 1 이상 입력해 주세요.':'Enter a quantity greater than zero.');return}let list=catalog.filter(p=>p.cat===$('waste').value);$('findResult').classList.remove('hide');$('findCards').innerHTML=list.length?list.map(p=>card(p,true)).join():`<div class="card empty">${t('empty_search')}</div>`}
+function card(p,requestable){let price=t('quote_data_pending');return `<div class="card provider"><div><span class="pill">${esc(t(({생활폐기물:'cat_life',대형폐기물:'cat_large',재활용품:'cat_recycle',사업장폐기물:'cat_business'})[p.cat]))}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="meta"><span class="tiny">${t('method')}: ${esc(p.method)}</span><span class="tiny">· ${t('area')}: ${esc(p.area)}</span></div><p class="tiny">${t('strength')}: ${esc(p.strength)}</p></div><div><div class="price">${esc(price)}</div><div class="tiny" style="text-align:right">${t('price_data_note')}</div>${requestable?`<button style="margin-top:7px" onclick="document.getElementById('cpAiLauncher').click()">${t('cta_ai')}</button>`:''}</div></div>`}
+function searchProviders(){if(!$('area').value.trim()){alert(lang==='ko'?'수거 지역을 입력해 주세요.':'Please enter a collection area.');return}if(Number($('amount').value)<1){alert(lang==='ko'?'수량을 1 이상 입력해 주세요.':'Enter a quantity greater than zero.');return}let list=catalog.filter(p=>p.cat===$('waste').value);$('findResult').classList.remove('hide');$('findCards').innerHTML=list.length?list.map(p=>card(p,true)).join():`<div class="card empty">${t('empty_search')}</div>`;window.cpStartAIWithContext?.()}
 function renderCompare(){let cat=window.catFilter||'전체';$('compareCards').innerHTML=catalog.filter(p=>cat==='전체'||p.cat===cat).map(p=>card(p,true)).join('')}
 document.querySelectorAll('#compareTabs button').forEach(b=>b.onclick=()=>{window.catFilter=b.dataset.cat;document.querySelectorAll('#compareTabs button').forEach(x=>x.classList.toggle('active',x===b));renderCompare()});
 function createRequest(pid){let p=catalog.find(x=>x.id===pid),r={id:Date.now()+Math.floor(Math.random()*1000),pid,name:p.name,cat:p.cat,area:$('area').value||'충청남도 아산시',userType:$('userType').value,amount:Number($('amount').value)||1,unit:$('unit').value,date:$('date').value,time:$('time').value,detail:$('detail').value,status:t('status_wait'),statusKey:'wait',quote:null,messages:[{from:'system',text:t('demo_saved')}],created:new Date().toLocaleString('ko-KR')};items.unshift(r);save();go('my');openDetail(r.id)}
@@ -158,26 +471,54 @@ function partnerReply(id){let v=prompt(t('reply_prompt'));if(!v?.trim())return;l
 function partnerQuote(id){let v=prompt(t('quote_prompt'));if(v===null)return;let n=Number(v);if(!n||n<1){alert('1원 이상 숫자를 입력해 주세요.');return}let r=items.find(x=>x.id===id);r.quote=Math.round(n);r.status=t('status_quote');r.statusKey='quote';r.messages.push({from:'partner',text:t('status_quote')+': '+n.toLocaleString()+'원'});save()}
 function partnerSetStatus(id){let r=items.find(x=>x.id===id),v=prompt('처리 상태 입력: 수거 준비 중 / 수거 진행 중 / 수거 완료',r.status);if(!v)return;r.status=v;r.statusKey='progress';r.messages.push({from:'partner',text:'처리 상태 업데이트: '+v});save()}
 function editProfile(){let n=prompt(t('profile_prompt'),profileName);if(n!==null&&n.trim()){profileName=n.trim();alert('프로필이 '+profileName+'(으)로 변경되었습니다.')}}function showPreferences(){alert('언어는 화면 상단의 언어 선택 메뉴에서 변경할 수 있습니다. 알림 설정은 실제 서비스 API 연동 후 제공됩니다.')}function showHelp(){alert(t('help_text'))}function contactSupport(){let v=prompt(t('support_text'));if(v?.trim())alert('문의 내용이 데모로 접수되었습니다.')}
-function resetForm(){$('area').value='충청남도 아산시';$('userType').value='가정';$('waste').value='생활폐기물';$('amount').value=5;$('unit').value='kg';$('date').value='';$('time').selectedIndex=0;$('detail').value='';$('photo').value='';$('findResult').classList.add('hide');updateWasteHint()}
+function resetForm(){$('area').value='충청남도 아산시';$('area').dataset.source='';$('locationLat').value='';$('locationLon').value='';$('userType').value='가정';$('waste').value='생활폐기물';$('amount').value=5;$('unit').value='kg';$('date').value='';$('time').selectedIndex=0;$('detail').value='';$('photo').value='';$('findResult').classList.add('hide');updateWasteHint()}
+async function getMyLocation(){
+  const button=$('useMyLocation');
+  const status=$('locationStatus');
+  if(!navigator.geolocation){status.textContent=t('location_unsupported');return;}
+  if(button.disabled)return;
+  button.disabled=true;status.textContent=t('location_loading');
+  navigator.geolocation.getCurrentPosition(async position=>{
+    const lat=position.coords.latitude,lon=position.coords.longitude;
+    const key=`cp_geo_${lat.toFixed(4)}_${lon.toFixed(4)}`;
+    try{
+      let data=null;
+      try{const cached=sessionStorage.getItem(key);if(cached)data=JSON.parse(cached)}catch(e){}
+      if(!data){
+        const url=`${CP_WORKER_URL}/reverse-geocode?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`;
+        const response=await fetch(url,{headers:{'Accept':'application/json'}});
+        data=await response.json();
+        if(!response.ok||!data.address)throw new Error(data.detail||data.error||`HTTP ${response.status}`);
+        try{sessionStorage.setItem(key,JSON.stringify(data))}catch(e){}
+      }
+      $('locationLat').value=String(lat);$('locationLon').value=String(lon);
+      window.cpSettingLocation=true;$('area').value=data.address;$('area').dataset.source='gps';window.cpSettingLocation=false;
+      status.textContent=t('location_success');
+    }catch(error){
+      status.textContent=`${t('location_error')} ${String(error.message||'').slice(0,140)}`;
+    }finally{button.disabled=false;}
+  },error=>{
+    const message=error.code===1?t('location_permission'):error.code===3?t('location_timeout'):t('location_error');
+    status.textContent=message;button.disabled=false;
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+}
+$('useMyLocation').addEventListener('click',getMyLocation);
+$('area').addEventListener('input',()=>{if(!window.cpSettingLocation){$('locationLat').value='';$('locationLon').value='';$('area').dataset.source=$('area').value.trim()?'manual':'';}});
+
 $('date').min=new Date().toISOString().slice(0,10);applyLang();renderCompare();save();
 </script>
 <script>
-// COVERING PICK v4: customer decision flow + restricted partner/admin access.
-// Demo password is client-side only; this is not production-grade authentication.
-const ADMIN_DEMO_PASSWORD = "4287";
-function isAdmin(){ return true; }
-window.operatorLogin = function(){ go('admin'); };
-
+// Public customer version: hide the demonstration-only operator/partner pages.
+// These local demo screens are not a secure production admin system.
+function isAdmin(){ return false; }
 function adminLogout(){ go('home'); }
 const originalGo = window.go;
 window.go = function(id){
-    document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));
-  document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
-  if(id==='my')renderMy();
-  if(id==='partner')renderPartner();
-  if(id==='compare')renderCompare();
-  if(id==='admin')renderAdmin();
-  window.scrollTo({top:0,behavior:'smooth'});
+  if(id === 'admin' || id === 'partner'){
+    alert('운영자·파트너 화면은 일반 고객 화면에서 제공하지 않습니다.');
+    return;
+  }
+  return originalGo(id);
 };
 
 window.renderMy = function(){
@@ -298,17 +639,17 @@ renderMy();renderPartner();
 #cpAiHint{font-size:12px;color:#68776e;padding:0 13px 10px;background:#fff}
 @media(max-width:600px){#cpAiLauncher{right:14px;bottom:14px;padding:13px 17px}#cpAiPanel{right:10px;bottom:76px;width:calc(100vw - 20px);height:min(570px,calc(100vh - 100px))}}
 </style>
-<button id="cpAiLauncher" type="button" aria-label="AI 상담 열기">✦ AI 상담</button>
+<button id="cpAiLauncher" type="button" aria-label="AI 상담 열기">✦ AI 견적 상담</button>
 <section id="cpAiPanel" aria-label="COVERING PICK AI 상담">
-  <header id="cpAiHead"><div><strong>✦ COVERING PICK AI</strong><div style="font-size:12px;opacity:.85">폐기물 수거 안내 도우미</div></div><button id="cpAiClose" type="button" aria-label="닫기">×</button></header>
-  <div id="cpAiMessages" aria-live="polite"><div class="cp-ai-msg bot">안녕하세요! 폐기물 종류, 수량, 수거 지역 등을 알려주시면 수거 준비와 견적 요청에 필요한 내용을 안내해 드릴게요.</div></div>
-  <form id="cpAiForm"><input id="cpAiInput" maxlength="1200" autocomplete="off" placeholder="궁금한 내용을 입력하세요."/><button id="cpAiSend" type="submit">전송</button></form>
-  <div id="cpAiHint">AI 답변은 참고용이며 실제 수거 가능 여부와 비용은 업체 확인이 필요합니다.</div>
+  <header id="cpAiHead"><div><strong>✦ COVERING PICK AI</strong><div id="cpAiSubtitle" style="font-size:12px;opacity:.85">사진과 대화로 폐기물 정보를 확인합니다</div></div><button id="cpAiClose" type="button" aria-label="닫기">×</button></header>
+  <div id="cpAiMessages" aria-live="polite"><div id="cpAiWelcome" class="cp-ai-msg bot">안녕하세요! 버릴 물건을 설명하거나 사진을 첨부해 주세요. 필요한 정보만 질문하고, 확인된 요금 데이터가 있을 때만 금액을 계산합니다.</div></div>
+  <div id="cpAiPhotoRow"><img id="cpAiPhotoPreview" alt="첨부 사진 미리보기"><span id="cpAiPhotoName"></span><button type="button" id="cpAiPhotoRemove">사진 제거</button></div>
+  <form id="cpAiForm"><button id="cpAiPhotoButton" type="button" title="사진 첨부" aria-label="사진 첨부">＋</button><input id="cpAiPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden><input id="cpAiInput" maxlength="1200" autocomplete="off" placeholder="버릴 물건이나 궁금한 내용을 입력하세요."/><button id="cpAiSend" type="submit">전송</button></form>
+  <div id="cpAiHint">사진은 품목 분석을 위해 AI로 전송됩니다. 사진만으로 정확한 무게나 확정 요금을 판단하지 않습니다.</div>
 </section>
 <script>
 (() => {
-  // Cloudflare Worker endpoint for COVERING PICK AI consultation.
-  const CP_AI_API_URL = "https://summer-pine-07be.i53584287.workers.dev/";
+  const API_URL = "https://summer-pine-07be.i53584287.workers.dev";
   const panel = document.getElementById("cpAiPanel");
   const launcher = document.getElementById("cpAiLauncher");
   const close = document.getElementById("cpAiClose");
@@ -316,57 +657,389 @@ renderMy();renderPartner();
   const input = document.getElementById("cpAiInput");
   const messagesEl = document.getElementById("cpAiMessages");
   const send = document.getElementById("cpAiSend");
+  const photoInput = document.getElementById("cpAiPhotoInput");
+  const photoButton = document.getElementById("cpAiPhotoButton");
+  const photoRow = document.getElementById("cpAiPhotoRow");
+  const photoPreview = document.getElementById("cpAiPhotoPreview");
+  const photoName = document.getElementById("cpAiPhotoName");
+  const photoRemove = document.getElementById("cpAiPhotoRemove");
   const history = [];
-  const addMessage = (role, text) => {
+  let pendingPhotoDataUrl = "";
+  let pendingPhotoName = "";
+  let sending = false;
+
+  const addMessage = (role, text, imageDataUrl = "", sources = []) => {
     const el = document.createElement("div");
     el.className = "cp-ai-msg " + (role === "user" ? "user" : "bot");
-    el.textContent = text;
+    const content = document.createElement("div");
+    content.textContent = text;
+    el.appendChild(content);
+    if (imageDataUrl) {
+      const img = document.createElement("img");
+      img.className = "cp-ai-image";
+      img.src = imageDataUrl;
+      img.alt = "첨부한 폐기물 사진";
+      el.appendChild(img);
+    }
+    if (Array.isArray(sources) && sources.length) {
+      const sourceBox = document.createElement("div");
+      sourceBox.className = "cp-ai-sources";
+      const label = document.createElement("strong");
+      label.textContent = (typeof lang === "string" && lang === "en") ? "Sources" : "참고한 공식 정보";
+      sourceBox.appendChild(label);
+      sources.slice(0, 5).forEach(source => {
+        try {
+          const url = new URL(source.url);
+          if (!["https:", "http:"].includes(url.protocol)) return;
+          const a = document.createElement("a");
+          a.href = url.href;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = source.title || url.hostname;
+          sourceBox.appendChild(a);
+        } catch (_) {}
+      });
+      if (sourceBox.querySelector("a")) el.appendChild(sourceBox);
+    }
     messagesEl.appendChild(el);
     messagesEl.scrollTop = messagesEl.scrollHeight;
+    return el;
   };
-  launcher.addEventListener("click", () => panel.classList.add("open"));
-  close.addEventListener("click", () => panel.classList.remove("open"));
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const question = input.value.trim();
-    if (!question || send.disabled) return;
-    if (!CP_AI_API_URL.startsWith("https://")) {
-      addMessage("assistant", "AI 서버 주소 설정이 아직 끝나지 않았습니다. 관리자에게 Cloudflare Worker 주소 설정을 요청해 주세요.");
-      return;
+
+  function updateChatLabels() {
+    const tr = (key, fallback) => (typeof t === "function" ? t(key) : fallback);
+    launcher.textContent = "✦ " + tr("ai_launcher", "AI quote assistant");
+    document.getElementById("cpAiSubtitle").textContent = tr("ai_subtitle", "사진과 대화로 폐기물 정보를 확인합니다");
+    input.placeholder = tr("ai_placeholder", "버릴 물건이나 궁금한 내용을 입력하세요.");
+    send.textContent = tr("ai_send", "전송");
+    photoButton.title = tr("ai_photo", "사진 첨부");
+    photoButton.setAttribute("aria-label", tr("ai_photo", "사진 첨부"));
+    photoRemove.textContent = tr("ai_photo_remove", "사진 제거");
+    document.getElementById("cpAiHint").textContent = tr("ai_hint", "사진은 품목 분석을 위해 AI로 전송됩니다.");
+    document.getElementById("cpAiWelcome").textContent = tr("ai_welcome", "버릴 물건을 설명하거나 사진을 첨부해 주세요.");
+  }
+  window.addEventListener("cp-language-ready", updateChatLabels);
+
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type)) {
+        reject(new Error(typeof t === "function" ? t("ai_photo_invalid") : "JPG, PNG, WEBP 형식의 사진만 첨부할 수 있습니다."));
+        return;
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        reject(new Error("사진은 15MB 이하로 선택해 주세요."));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("사진을 읽지 못했습니다. 다시 선택해 주세요."));
+      reader.onload = () => {
+        const image = new Image();
+        image.onerror = () => reject(new Error("사진 파일을 열 수 없습니다."));
+        image.onload = () => {
+          const maxSide = 1280;
+          const scale = Math.min(1, maxSide / Math.max(image.width, image.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return reject(new Error("사진을 처리할 수 없습니다."));
+          ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.76);
+          if (dataUrl.length > 5_800_000) return reject(new Error("사진 용량이 큽니다. 더 작은 사진을 선택해 주세요."));
+          resolve(dataUrl);
+        };
+        image.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function stagePhoto(file) {
+    try {
+      pendingPhotoDataUrl = await compressImage(file);
+      pendingPhotoName = file.name || "photo.jpg";
+      photoPreview.src = pendingPhotoDataUrl;
+      photoName.textContent = pendingPhotoName;
+      photoRow.classList.add("visible");
+      input.focus();
+      panel.classList.add("open");
+    } catch (error) {
+      addMessage("assistant", error.message);
     }
-    history.push({role:"user", content:question});
-    addMessage("user", question);
+  }
+  function clearPhoto() {
+    pendingPhotoDataUrl = "";
+    pendingPhotoName = "";
+    photoInput.value = "";
+    photoPreview.removeAttribute("src");
+    photoName.textContent = "";
+    photoRow.classList.remove("visible");
+  }
+
+  async function readJsonResponse(response) {
+    const raw = await response.text();
+    let data;
+    try { data = raw ? JSON.parse(raw) : {}; }
+    catch (_) { throw new Error(`서버가 JSON이 아닌 응답을 보냈습니다. HTTP ${response.status}: ${raw.slice(0, 180)}`); }
+    if (!response.ok) {
+      const detail = [data.error, data.detail].filter(Boolean).join(" — ");
+      throw new Error(detail || `서버 요청 실패 (HTTP ${response.status})`);
+    }
+    return data;
+  }
+
+  async function checkServer() {
+    const subtitle = document.getElementById("cpAiSubtitle");
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 9000);
+      const response = await fetch(API_URL + "/", { method: "GET", mode: "cors", cache: "no-store", signal: controller.signal });
+      clearTimeout(timer);
+      const data = await readJsonResponse(response);
+      if (!data.ok || !data.apiKeyConfigured) throw new Error("Worker 또는 API 키 설정을 확인해 주세요.");
+      subtitle.textContent = (typeof lang === "string" && lang === "en") ? "Server ready · Send a message to test AI" : "서버 연결됨 · 메시지를 보내 AI 응답을 확인해 주세요";
+    } catch (error) {
+      subtitle.textContent = (typeof lang === "string" && lang === "en") ? "Server connection needs checking" : "AI 서버 연결 확인 필요";
+      console.warn("COVERING PICK server status:", error);
+    }
+  }
+
+  launcher.addEventListener("click", () => { panel.classList.add("open"); checkServer(); });
+  close.addEventListener("click", () => panel.classList.remove("open"));
+  photoButton.addEventListener("click", () => photoInput.click());
+  photoInput.addEventListener("change", event => {
+    const file = event.target.files && event.target.files[0];
+    if (file) stagePhoto(file);
+  });
+  photoRemove.addEventListener("click", clearPhoto);
+  const searchPhotoInput = document.getElementById("photo");
+  if (searchPhotoInput) searchPhotoInput.addEventListener("change", event => {
+    const file = event.target.files && event.target.files[0];
+    if (file) stagePhoto(file);
+  });
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (sending || send.disabled) return;
+    const question = input.value.trim() || (pendingPhotoDataUrl ? "첨부한 폐기물 사진을 분석하고 견적에 필요한 정보를 알려주세요." : "");
+    if (!question && !pendingPhotoDataUrl) return;
+
+    const userMessage = { role: "user", content: question };
+    if (pendingPhotoDataUrl) {
+      history.forEach(item => { delete item.imageDataUrl; });
+      userMessage.imageDataUrl = pendingPhotoDataUrl;
+    }
+    history.push(userMessage);
+    addMessage("user", question || "사진을 첨부했어요.", pendingPhotoDataUrl);
+    const photoToSend = pendingPhotoDataUrl;
+    const photoNameToSend = pendingPhotoName;
+    clearPhoto();
     input.value = "";
+    sending = true;
     send.disabled = true;
-    send.textContent = "답변 중";
+    photoButton.disabled = true;
+    send.textContent = "…";
     const waiting = document.createElement("div");
     waiting.className = "cp-ai-msg bot";
-    waiting.textContent = "답변을 작성하고 있어요…";
+    waiting.textContent = (typeof lang === "string" && lang === "en") ? "Checking disposal options and pricing references…" : "품목과 지역에 맞는 처리 방법과 요금 정보를 확인하고 있어요…";
     messagesEl.appendChild(waiting);
     messagesEl.scrollTop = messagesEl.scrollHeight;
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 90000);
     try {
-      const response = await fetch(CP_AI_API_URL, {
-        method:"POST",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({messages:history.slice(-8)})
+      const response = await fetch(API_URL + "/", {
+        method: "POST",
+        mode: "cors",
+        credentials: "omit",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          messages: history.slice(-8),
+          language: (typeof lang === "string" ? lang : "ko"),
+          location: (document.getElementById("area")?.value || "").trim()
+        })
       });
-      const data = await response.json().catch(() => ({}));
+      const data = await readJsonResponse(response);
       waiting.remove();
-      if (!response.ok) throw new Error(data.error || "AI 서버 응답에 문제가 발생했습니다.");
-      const answer = String(data.answer || "").trim() || "답변을 생성하지 못했습니다. 잠시 후 다시 시도해 주세요.";
-      history.push({role:"assistant", content:answer});
-      addMessage("assistant", answer);
+      const answer = String(data.answer || "AI 답변을 받지 못했습니다.");
+      history.push({ role: "assistant", content: answer });
+      addMessage("assistant", answer, "", data.sources || []);
+      const subtitle = document.getElementById("cpAiSubtitle");
+      subtitle.textContent = (typeof lang === "string" && lang === "en") ? "AI response received" : "AI 응답 확인 완료";
     } catch (error) {
       waiting.remove();
-      addMessage("assistant", "현재 AI 상담에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요. (" + error.message + ")");
-      history.pop();
+      if (history.length && history[history.length - 1] === userMessage) history.pop();
+      console.error("COVERING PICK AI 상담 오류:", error);
+      const message = error.name === "AbortError" ? "응답 시간이 길어져 연결을 종료했습니다. 다시 보내 주세요." : (error.message || "네트워크 연결을 확인해 주세요.");
+      const errorBox = document.createElement("div");
+      errorBox.className = "cp-ai-error";
+      errorBox.textContent = "전송에 실패했습니다.\n" + message;
+      messagesEl.appendChild(errorBox);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+      if (photoToSend) {
+        pendingPhotoDataUrl = photoToSend;
+        pendingPhotoName = photoNameToSend || "첨부 사진";
+        photoPreview.src = photoToSend;
+        photoName.textContent = pendingPhotoName;
+        photoRow.classList.add("visible");
+      } else {
+        input.value = question;
+      }
     } finally {
+      clearTimeout(timer);
+      sending = false;
       send.disabled = false;
-      send.textContent = "전송";
+      photoButton.disabled = false;
+      send.textContent = (typeof t === "function" ? t("ai_send") : "전송");
       input.focus();
     }
   });
+
+  window.cpStartAIWithContext = function() {
+    const fields = [
+      `폐기물 분류: ${document.getElementById("waste")?.value || "미입력"}`,
+      `이용 유형: ${document.getElementById("userType")?.value || "가정"}`,
+      `수거 위치: ${(document.getElementById("area")?.value || "").trim() || "미입력"}`,
+      `수량/무게: ${document.getElementById("amount")?.value || "미입력"} ${document.getElementById("unit")?.value || ""}`,
+      `희망 수거일: ${document.getElementById("date")?.value || "미정"}`,
+      `희망 시간: ${document.getElementById("time")?.value || "협의"}`,
+      `추가 설명: ${(document.getElementById("detail")?.value || "").trim() || "없음"}`
+    ];
+    panel.classList.add("open");
+    input.value = "아래 정보를 바탕으로 처리 방법과 확인 가능한 비용을 안내해 주세요. 필요한 정보가 부족하면 꼭 필요한 내용만 질문해 주세요.\n" + fields.join("\n");
+    form.requestSubmit();
+  };
+
+  updateChatLabels();
+  checkServer();
 })();
+</script>
+
+
+<style id="covering-pick-visual-redesign">
+:root{--green:#142e27;--deep:#0c1915;--mint:#eff7e5;--bg:#f5f6f1;--ink:#18231f;--muted:#68756e;--line:#e0e6dc;--white:#fff;--gold:#fff3d8;--blue:#edf2ff;--red:#fff0ed;--cp-accent:#c7f36a;--cp-accent-dark:#91bd3d}
+html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65;letter-spacing:-.015em}
+header{background:rgba(250,251,247,.94);border-bottom:1px solid #e7ebdf;box-shadow:0 5px 24px rgba(14,36,27,.035)}
+.nav{max-width:1320px;padding:14px 26px;min-height:76px}.brand{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.8px;color:#10261f}.brand:before{content:"↗";display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--cp-accent);color:#15241d;font-size:23px;font-weight:1000;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}.brand span{color:#779064}
+.navright{gap:12px}.navlinks{gap:5px}.navlinks button{border-radius:999px;padding:9px 14px;color:#536159;font-size:13px;font-weight:750}.navlinks button.active{background:#142e27;color:#fff}.lang{border-radius:999px;padding:9px 13px;font-size:12px;border-color:#d9e1d5;background:#fff}
+main{max-width:1320px;margin:24px auto 0;padding:0 26px 70px}.page.active{animation:cpPageIn .24s ease both}@keyframes cpPageIn{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:430px;padding:56px 58px;border-radius:34px;grid-template-columns:1.08fr .92fr;gap:42px;background:linear-gradient(118deg,#0c1915 0%,#142e27 56%,#284c37 100%);box-shadow:0 26px 60px rgba(12,31,23,.16)}
+.hero:before{content:"";position:absolute;z-index:-1;width:520px;height:520px;border:1px solid rgba(199,243,106,.17);border-radius:50%;right:-190px;top:-240px;box-shadow:0 0 0 44px rgba(199,243,106,.035),0 0 0 90px rgba(199,243,106,.025)}
+.hero:after{content:"";position:absolute;z-index:-1;width:260px;height:260px;border-radius:50%;background:rgba(199,243,106,.10);filter:blur(80px);left:32%;bottom:-180px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:2.2px;color:var(--cp-accent);font-weight:950}.eyebrow:before{content:"";width:22px;height:1px;background:var(--cp-accent)}
+.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.09;letter-spacing:-3.2px;margin:19px 0 18px;font-weight:950;max-width:670px}.hero p{font-size:16px;line-height:1.8;color:#d1ddd4;max-width:570px;margin:0}.hero .actions{margin-top:28px;gap:10px}.hero button{border-radius:999px;padding:14px 20px;font-size:14px}.hero .light{background:var(--cp-accent);color:#17251c;box-shadow:0 10px 25px rgba(199,243,106,.17)}.hero .linebtn{background:#ffffff0c;color:#f5fff7;border:1px solid #ffffff40}
+.heroPanel{background:linear-gradient(145deg,#eff7e4 0%,#d8edca 55%,#c8e8cf 100%);border:1px solid #ffffffaa;border-radius:28px;padding:24px;min-height:325px;color:#17271f;box-shadow:0 22px 45px rgba(0,0,0,.16);transform:rotate(1deg)}.heroPanel>.pill{background:#152e27;color:#d7f69a;padding:7px 12px;letter-spacing:.5px}.heroArt{height:190px;margin:10px 0 5px}.heroGlow{width:260px;height:260px;background:radial-gradient(circle,#fff 0,#b8df9c 45%,transparent 72%);opacity:.85}
+.heroScan{left:3%;top:13px;width:152px;height:128px;border:1px solid #dce7d7;background:#ffffffdc;backdrop-filter:blur(8px);padding:13px;transform:rotate(-5deg);box-shadow:0 16px 34px #193c2330}.heroScan span{color:#567044;font-size:9px}.heroScan b{background:#d8f39b;color:#1b3727}.heroScan small{color:#536253}.heroQuote{right:1%;top:35px;width:194px;background:#152e27;color:#fff;transform:rotate(4deg);box-shadow:0 18px 38px #193c2340}.heroQuote small{color:var(--cp-accent)}.heroQuote strong{font-size:18px}.heroQuote span{color:#cbd9ce}.heroTruck{left:43%;bottom:0;font-size:54px;filter:drop-shadow(0 8px 10px #16332044)}.heroSpark{color:#8daf35}.heroPanel h2{font-size:19px;letter-spacing:-.5px;margin:6px 0 0;color:#173024}.heroPanel .tiny{color:#667767!important}.heroStats{gap:8px;margin-top:15px}.heroStats div{background:#ffffffa8;border:1px solid #ffffffcc;padding:9px 11px;border-radius:13px}.heroStats b{font-size:16px;color:#294a34}.heroStats span{font-size:10px;color:#68776a}
+.section{margin-top:48px}.head{margin-bottom:17px}.head h2{font-size:29px;letter-spacing:-1.2px}.pill{padding:5px 11px;font-size:10px;letter-spacing:.35px}.grid{gap:16px}.grid4{gap:14px}.card{background:#fff;border:1px solid #e5e9e0;border-radius:22px;padding:22px;box-shadow:0 10px 28px rgba(24,45,32,.045);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}.card:hover{transform:translateY(-3px);box-shadow:0 18px 35px rgba(24,45,32,.08);border-color:#cad9bd}.card h3{font-size:17px;letter-spacing:-.55px}.card p{line-height:1.75;font-size:13px}.feature{align-items:flex-start;min-height:132px}.feature .icon,.icon{width:46px;height:46px;border-radius:15px;background:#eef7df;color:#284d32;font-size:22px}.grid4>.card{min-height:150px}.grid4>.card:nth-child(1) .icon{background:#eef7df}.grid4>.card:nth-child(2) .icon{background:#f7efe0}.grid4>.card:nth-child(3) .icon{background:#e8f2f7}.grid4>.card:nth-child(4) .icon{background:#f1ebf8}
+.notice{border:1px solid #e2e8d2;background:#f2f7e8;color:#53643e;border-radius:15px;padding:14px 16px;line-height:1.7}.stat{border-radius:17px;padding:17px;border-color:#e4e9df;box-shadow:0 7px 20px rgba(24,45,32,.035)}.stat b{color:#1f5135;font-size:25px}.tabs button{border-radius:999px;padding:8px 14px}.tabs button.active{background:#142e27;border-color:#142e27}.provider{padding:20px!important}.price{color:#234e35}
+input,select,textarea{border-radius:13px;padding:12px 13px;border-color:#dfe6dc;background:#fff}input:focus,select:focus,textarea:focus{border-color:#94be62;box-shadow:0 0 0 4px rgba(199,243,106,.22)}button{border-radius:13px;background:#17382a}button:hover{filter:brightness(1.06);transform:translateY(-1px)}.light{background:#eff6e6;color:#24462e}.linebtn{border-color:#d8e3d1;color:#24462e}.locationButton{background:#172e25!important;color:#e3f7bd!important;border-color:#172e25!important;border-radius:999px!important;padding:10px 16px!important}
+.footer{padding:45px 12px 25px;color:#879189;line-height:1.8}
+#cpAiLauncher{background:var(--cp-accent);color:#15251c;box-shadow:0 10px 30px rgba(11,30,18,.25);border:1px solid #a6d455;padding:15px 22px;font-size:15px}#cpAiPanel{border:1px solid #dbe3d5;border-radius:23px;box-shadow:0 24px 70px rgba(6,24,13,.25)}#cpAiHead{background:#142e27;padding:18px 20px}#cpAiMessages{background:#f5f7f1}.cp-ai-msg.bot{background:#edf5e4;color:#203629}.cp-ai-msg.user{background:#17382a}#cpAiSend{background:#17382a;border-radius:12px}#cpAiPhotoButton{background:#eff6e6!important;color:#23462c!important;border-color:#d8e6ce!important}
+.language-badges .pill{background:#f1f5eb;color:#465947;border:1px solid #e4ebdc}
+@media(max-width:900px){.hero{padding:38px 32px;gap:24px}.hero h1{font-size:clamp(36px,6vw,50px)}.nav{padding:12px 18px}.navright{gap:8px}}
+@media(max-width:700px){main{padding:0 14px 48px}.hero{padding:28px 22px;border-radius:25px;grid-template-columns:1fr;gap:23px}.heroPanel{transform:none;padding:18px;min-height:0}.heroArt{height:180px}.hero h1{font-size:39px;letter-spacing:-2px}.hero p{font-size:14px}.heroStats span{font-size:9px}.section{margin-top:35px}.head h2{font-size:24px}.card{padding:18px}.nav{gap:10px}.navright{width:100%;justify-content:space-between}.navlinks{overflow-x:auto;max-width:100%}.navlinks button{white-space:nowrap;padding:8px 10px}.lang{max-width:155px}}
+@media(max-width:420px){.hero h1{font-size:34px}.heroScan{width:128px}.heroQuote{width:165px;padding:13px}.heroQuote strong{font-size:15px}.heroTruck{font-size:43px}}
+</style>
+
+
+<script id="covering-pick-copy-refresh">
+Object.assign(I18N.ko, {
+  nav_payment:"결제",
+  nav_compare:"처리 방법 비교", compare_title:"내 조건에 맞는 처리 방법", compare_sub:"지자체 배출, 재활용·무상 수거, 방문 수거 중 내 조건에 맞는 방법과 비용 기준을 비교해요.", compare_notice:"이 화면은 처리 방법별 안내입니다. 실제 수거 업체와 예약 가능 여부는 지역 및 제휴 상태를 확인한 뒤 안내합니다.",
+  hero_title:"버릴 물건만 알려주세요.<br>AI가 처리 방법과 예상 비용을 안내해요.",
+  hero_desc:"사진 한 장이나 간단한 설명으로 폐기물을 파악하고, 지역별 처리 기준과 수거 방법을 확인해 보세요.",
+  hero_tagline:"사진 분석 · AI 견적 상담 · 수거 예약",
+  hero_sub:"사진 등록부터 비용 확인과 예약까지 한곳에서",
+  f1_title:"사진으로 품목 파악",f1_desc:"사진과 설명을 바탕으로 물건 종류와 수량을 확인해요.",
+  f2_title:"예상 비용 먼저 확인",f2_desc:"수거 지역과 작업 조건을 확인해 적용 가능한 요금 기준을 안내해요.",
+  f3_title:"예약과 진행을 한곳에서",f3_desc:"견적, 예약 일정, 수거 진행 상태를 한 화면에서 확인해요.",
+  j1:"사진이나 글로 물건 등록",j1d:"버릴 물건을 사진으로 찍거나 이름과 수량을 입력해 주세요.",
+  j2:"AI가 품목과 조건 분석",j2d:"필요한 내용만 추가로 질문하고 적용할 수 있는 처리 방법과 요금 기준을 찾아요.",
+  j3:"견적 확인 후 예약",j3d:"가격과 포함 서비스를 확인한 다음 원하는 수거 방법과 일정을 선택해요.",
+  demo_notice:"사진이나 설명으로 AI 상담을 시작할 수 있습니다. 공식 수수료와 확인된 요금 기준을 바탕으로 비용을 안내하며, 결제는 결제사 연동이 완료된 뒤 이용할 수 있습니다.",
+  find_title:"AI 맞춤 견적 시작하기",find_sub:"사진이나 설명을 입력하면 AI가 필요한 정보를 확인하고 가능한 처리 방법과 비용 기준을 안내합니다.",
+  label_photo:"폐기물 사진 첨부",photo_note:"사진을 첨부하면 AI 상담으로 전달되어 품목과 수량 분석에 사용됩니다.",
+  btn_search:"AI로 처리 방법과 요금 확인하기",
+  compare_sub:"처리 방법과 적용 요금 기준을 비교하고, 조건에 맞는 선택지를 확인하세요.",
+  quote_data_pending:"AI로 예상 비용 확인",price_data_note:"AI가 공식 수수료와 확인 가능한 요금 기준을 찾아 비용을 설명합니다.",
+  ai_welcome:"안녕하세요! 버릴 물건을 사진으로 올리거나 글로 설명해 주세요. 품목과 수량을 먼저 파악하고, 지역별 공식 수수료나 확인 가능한 수거 요금 기준을 찾아 예상 비용과 처리 방법을 안내할게요.",
+  ai_hint:"사진은 품목 분석을 위해 AI로 전송됩니다. 사진만으로 정확한 무게나 확정 요금을 판단하지 않으며, 가격 안내에는 확인 가능한 요금 근거를 함께 표시합니다.",
+  payment_title:"예약 정보와 결제",payment_desc:"견적과 수거 조건을 확인한 뒤 결제를 진행하는 화면입니다.",
+  payment_step_quote:"견적 확인",payment_step_method:"결제 수단",payment_step_done:"결제 완료",
+  payment_empty_title:"아직 결제할 견적이 없습니다.",payment_empty_desc:"AI 상담에서 폐기물 정보를 확인하고 견적을 받은 뒤 이곳에서 결제할 수 있습니다.",payment_start_ai:"AI 견적 상담 시작",
+  payment_method_title:"결제 수단 선택",pay_card:"신용·체크카드",pay_card_desc:"카드 결제",pay_bank:"계좌이체",pay_bank_desc:"은행 계좌를 통한 이체",pay_easy:"간편결제",pay_easy_desc:"지원 가능한 간편결제 수단",
+  payment_pending_title:"실제 결제 연결 전",payment_pending_desc:"결제 화면과 수단 선택 UI를 준비했습니다. 실제 결제는 PG 가맹점 등록, 서버 결제 검증, 취소·환불 연동을 마친 뒤 활성화됩니다. 지금은 카드 정보나 계좌 정보를 입력하지 마세요.",
+  payment_disabled:"실제 결제 연동 후 이용 가능",payment_secure_note:"실결제 기능은 승인된 결제 서버가 연결된 뒤에만 사용할 수 있습니다.",payment_guide_badge:"결제 안내",payment_side_title:"결제 전 확인해 주세요",
+  payment_rule_1:"견적서에 표시된 품목·수량·수거 위치가 맞는지 확인",payment_rule_2:"추가 작업비와 포함 서비스 범위를 확인",payment_rule_3:"예약 확정 전 취소·환불 조건 확인",payment_rule_4:"결제 완료 후 영수증과 예약 상태 확인",
+  payment_help_title:"견적이 아직 없나요?",payment_help_desc:"AI 상담에 사진이나 폐기물 정보를 보내면 필요한 내용을 확인해 드립니다.",payment_help_btn:"AI에게 먼저 물어보기", guide_biz_d:"폐기물 종류와 발생량을 확인해 적합한 처리 방법과 요금 산정 기준을 안내합니다.",
+  ai_error_prefix:"전송에 실패했습니다. 오류 내용을 확인하고 다시 시도해 주세요."
+});
+Object.assign(I18N.en, {
+  nav_payment:"Payment",nav_compare:"Disposal options",compare_title:"Find the right disposal option",compare_sub:"Compare municipal disposal, recycling or free collection, and pickup options for your situation.",compare_notice:"This page explains disposal methods. Actual provider availability depends on your area and verified partnerships.",hero_title:"Tell us what you need to dispose of.<br>AI helps find the right option and estimated cost.",
+  hero_desc:"Upload a photo or describe an item. Check local disposal rules, suitable collection options and available pricing guidance in one place.",
+  hero_tagline:"Photo analysis · AI quote guidance · Pickup booking",hero_sub:"From search and quote guidance to booking management",
+  f1_title:"Identify items from photos",f1_desc:"AI helps recognize item types and quantities from photos and descriptions.",
+  f2_title:"Check cost guidance first",f2_desc:"Review applicable pricing rules based on location and pickup conditions.",
+  f3_title:"Manage the whole pickup",f3_desc:"Review quotes, bookings and pickup progress in one place.",
+  j1:"Add a photo or description",j1d:"Upload a photo or enter the item name and quantity.",j2:"AI reviews item and conditions",j2d:"AI asks only for missing details and looks for applicable disposal options and rates.",j3:"Review and book",j3d:"Review the price and included services, then choose a pickup method and time.",
+  demo_notice:"AI consultation and item analysis are available. Confirmed prices are based on verified local fees or contracted provider rates. Live payment will be enabled after payment-provider integration.",
+  find_title:"Start an AI-assisted quote",find_sub:"Add a photo or description. AI checks the details and explains available disposal options and pricing references.",
+  label_photo:"Attach a waste photo",photo_note:"Photos are sent to AI for item and quantity analysis.",btn_search:"Check options and pricing with AI",compare_sub:"Compare disposal methods and pricing references for your conditions.",
+  quote_data_pending:"Check cost with AI",price_data_note:"AI reviews item, location and pickup conditions to guide the estimate.",
+  ai_welcome:"Hello! Upload a photo or describe what you want to dispose of. I will identify the item and quantity, then look for official local fees or verified provider rates and explain the estimated cost and options.",
+  ai_hint:"Photos are sent to AI for item analysis. A photo alone cannot confirm exact weight or a final price. Pricing guidance should include a verifiable rate reference.",
+  payment_title:"Booking details and payment",payment_desc:"Review the quote and pickup conditions before payment.",payment_step_quote:"Review quote",payment_step_method:"Payment method",payment_step_done:"Complete",
+  payment_empty_title:"No payable quote yet.",payment_empty_desc:"Start an AI consultation and receive a quote before paying here.",payment_start_ai:"Start AI quote consultation",payment_method_title:"Choose a payment method",pay_card:"Credit or debit card",pay_card_desc:"Card payment",pay_bank:"Bank transfer",pay_bank_desc:"Transfer from a bank account",pay_easy:"Easy payment",pay_easy_desc:"Available digital payment options",payment_pending_title:"Live payment not connected",payment_pending_desc:"The checkout layout is ready. Real payment will be enabled after merchant onboarding, server-side payment verification, and cancellation/refund integration. Do not enter card or bank details here.",payment_disabled:"Available after payment integration",payment_secure_note:"Live payment requires an approved payment server.",payment_guide_badge:"PAYMENT GUIDE",payment_side_title:"Before you pay",payment_rule_1:"Check the item, quantity and collection address on the quote.",payment_rule_2:"Review extra work fees and included services.",payment_rule_3:"Review cancellation and refund terms before confirming.",payment_rule_4:"Check your receipt and booking status after payment.",payment_help_title:"No quote yet?",payment_help_desc:"Send a photo or item details to the AI assistant.",payment_help_btn:"Ask AI first"
+});
+Object.assign(I18N.zh, {
+  nav_payment:"支付",hero_title:"告诉我们要处理什么物品。<br>AI 帮您查找处理方式和预估费用。",hero_desc:"上传照片或描述物品，即可查看当地处理规则、合适的收运方式和可查询的价格依据。",
+  f1_title:"通过照片识别物品",f1_desc:"AI 根据照片和描述识别物品种类与数量。",f2_title:"先了解费用依据",f2_desc:"根据地区和收运条件查看适用的收费标准。",f3_title:"一站式管理收运",f3_desc:"在同一页面查看报价、预约和收运进度。",
+  quote_data_pending:"通过 AI 咨询费用",price_data_note:"AI 根据物品、地区和收运条件说明预估费用。",ai_welcome:"您好！请上传照片或描述要处理的物品。我会识别种类和数量，并查找当地官方收费或已核实的服务商价格依据。",
+  payment_title:"预约信息与支付",payment_desc:"支付前请确认报价和收运条件。",payment_step_quote:"确认报价",payment_step_method:"支付方式",payment_step_done:"完成",payment_empty_title:"暂无可支付的报价。",payment_empty_desc:"请先通过 AI 咨询并获取报价。",payment_start_ai:"开始 AI 报价咨询",payment_method_title:"选择支付方式",pay_card:"信用卡／借记卡",pay_card_desc:"银行卡支付",pay_bank:"银行转账",pay_bank_desc:"通过银行账户转账",pay_easy:"快捷支付",pay_easy_desc:"可用的数字支付方式",payment_pending_title:"尚未接入真实支付",payment_pending_desc:"支付页面已准备好。真实支付需完成商户注册、服务器支付验证及退款接口后启用。请勿在此输入银行卡信息。",payment_disabled:"接入支付后即可使用",payment_secure_note:"真实支付需连接获批的支付服务器。",payment_guide_badge:"支付指南",payment_side_title:"支付前请确认",payment_rule_1:"确认报价中的物品、数量和收运地址",payment_rule_2:"确认额外作业费和服务范围",payment_rule_3:"确认预约前的取消和退款条件",payment_rule_4:"支付后确认收据和预约状态",payment_help_title:"还没有报价？",payment_help_desc:"向 AI 助手发送照片或物品信息。",payment_help_btn:"先咨询 AI"
+});
+Object.assign(I18N.ja, {
+  nav_payment:"お支払い",hero_title:"処分したい物を教えてください。<br>AIが方法と概算費用をご案内します。",hero_desc:"写真や説明を送ると、地域の処分ルールや適切な回収方法、確認できる料金情報をまとめて確認できます。",
+  f1_title:"写真から品目を確認",f1_desc:"写真と説明から品目の種類や数量を把握します。",f2_title:"費用の目安を先に確認",f2_desc:"地域と回収条件に合う料金基準をご案内します。",f3_title:"予約から回収まで管理",f3_desc:"見積もり、予約、回収状況を一つの画面で確認できます。",
+  quote_data_pending:"AI相談で費用を確認",price_data_note:"品目・地域・回収条件を確認して概算をご案内します。",ai_welcome:"こんにちは。処分したい物の写真を送るか、内容を入力してください。品目と数量を確認し、自治体の公式料金や確認済みの事業者料金を調べてご案内します。",
+  payment_title:"予約内容とお支払い",payment_desc:"見積もりと回収条件を確認してからお支払いください。",payment_step_quote:"見積もり確認",payment_step_method:"支払方法",payment_step_done:"完了",payment_empty_title:"お支払い可能な見積もりはありません。",payment_empty_desc:"AI相談で見積もりを受け取ってからお支払いに進めます。",payment_start_ai:"AI見積もり相談を開始",payment_method_title:"支払方法を選択",pay_card:"クレジット／デビットカード",pay_card_desc:"カード決済",pay_bank:"銀行振込",pay_bank_desc:"銀行口座から振込",pay_easy:"簡単決済",pay_easy_desc:"利用可能なオンライン決済",payment_pending_title:"実際の決済は未接続です",payment_pending_desc:"決済画面を準備しました。実際の決済は加盟店登録、サーバー側の決済検証、取消・返金連携後に有効になります。カード情報や口座情報は入力しないでください。",payment_disabled:"決済連携後に利用可能",payment_secure_note:"実決済には承認済みの決済サーバーが必要です。",payment_guide_badge:"お支払い案内",payment_side_title:"お支払い前の確認",payment_rule_1:"見積もりの品目・数量・回収住所を確認",payment_rule_2:"追加作業費とサービス範囲を確認",payment_rule_3:"予約確定前にキャンセル・返金条件を確認",payment_rule_4:"支払い後に領収書と予約状況を確認",payment_help_title:"見積もりがまだですか？",payment_help_desc:"AIに写真や品目情報を送ってください。",payment_help_btn:"先にAIに相談する"
+});
+Object.assign(I18N.vi, {
+  nav_payment:"Thanh toán",hero_title:"Cho chúng tôi biết món đồ bạn muốn bỏ.<br>AI sẽ gợi ý cách xử lý và chi phí dự kiến.",hero_desc:"Gửi ảnh hoặc mô tả món đồ để xem quy định tại địa phương, phương án thu gom phù hợp và căn cứ giá có thể xác minh.",
+  f1_title:"Nhận diện món đồ qua ảnh",f1_desc:"AI xác định loại và số lượng dựa trên ảnh và mô tả.",f2_title:"Xem căn cứ chi phí trước",f2_desc:"Kiểm tra mức phí phù hợp với khu vực và điều kiện thu gom.",f3_title:"Quản lý từ đặt lịch đến thu gom",f3_desc:"Xem báo giá, lịch hẹn và tiến độ thu gom tại một nơi.",
+  quote_data_pending:"Hỏi AI về chi phí",price_data_note:"AI xem loại đồ, khu vực và điều kiện thu gom để hướng dẫn chi phí dự kiến.",ai_welcome:"Xin chào! Hãy tải ảnh hoặc mô tả món đồ cần xử lý. Tôi sẽ xác định loại và số lượng, sau đó tìm mức phí chính thức của địa phương hoặc giá từ đơn vị đã xác minh.",
+  payment_title:"Thông tin đặt lịch và thanh toán",payment_desc:"Kiểm tra báo giá và điều kiện thu gom trước khi thanh toán.",payment_step_quote:"Kiểm tra báo giá",payment_step_method:"Phương thức thanh toán",payment_step_done:"Hoàn tất",payment_empty_title:"Chưa có báo giá cần thanh toán.",payment_empty_desc:"Hãy nhận báo giá qua tư vấn AI trước khi thanh toán tại đây.",payment_start_ai:"Bắt đầu tư vấn báo giá AI",payment_method_title:"Chọn phương thức thanh toán",pay_card:"Thẻ tín dụng hoặc ghi nợ",pay_card_desc:"Thanh toán bằng thẻ",pay_bank:"Chuyển khoản ngân hàng",pay_bank_desc:"Chuyển từ tài khoản ngân hàng",pay_easy:"Thanh toán nhanh",pay_easy_desc:"Các phương thức thanh toán số được hỗ trợ",payment_pending_title:"Chưa kết nối thanh toán thật",payment_pending_desc:"Giao diện thanh toán đã sẵn sàng. Thanh toán thật chỉ được bật sau khi đăng ký đơn vị thanh toán, xác minh giao dịch trên máy chủ và tích hợp hoàn tiền. Không nhập thông tin thẻ hoặc tài khoản tại đây.",payment_disabled:"Có thể dùng sau khi tích hợp thanh toán",payment_secure_note:"Thanh toán thật cần máy chủ thanh toán được phê duyệt.",payment_guide_badge:"HƯỚNG DẪN THANH TOÁN",payment_side_title:"Vui lòng kiểm tra trước khi trả",payment_rule_1:"Kiểm tra loại đồ, số lượng và địa chỉ trên báo giá",payment_rule_2:"Kiểm tra phí công việc bổ sung và phạm vi dịch vụ",payment_rule_3:"Kiểm tra điều kiện hủy và hoàn tiền",payment_rule_4:"Kiểm tra hóa đơn và trạng thái đặt lịch sau thanh toán",payment_help_title:"Bạn chưa có báo giá?",payment_help_desc:"Gửi ảnh hoặc thông tin món đồ cho trợ lý AI.",payment_help_btn:"Hỏi AI trước"
+});
+I18N.fil = { ...I18N.en };
+I18N.my = { ...I18N.en };
+I18N.uz = { ...I18N.en };
+I18N.hi = { ...I18N.en };
+I18N.ne = { ...I18N.en };
+applyLang().catch(error => console.warn("COVERING PICK 초기 문구 적용 오류:", error));
+window.dispatchEvent(new Event("cp-language-ready"));
+</script>
+
+
+<script id="covering-pick-payment-and-brand">
+function renderPayment(){
+  const box=document.getElementById('paymentSummary');
+  if(!box)return;
+  const candidates=(Array.isArray(items)?items:[]).filter(r=>r && r.quote && Number(r.quote)>0 && ['quote','book'].includes(r.statusKey));
+  const latest=candidates.sort((a,b)=>(Number(b.id)||0)-(Number(a.id)||0))[0];
+  if(!latest){
+    box.innerHTML=`<div class="payment-empty-icon">₩</div><h3>${t('payment_empty_title')}</h3><p>${t('payment_empty_desc')}</p><button type="button" onclick="document.getElementById('cpAiLauncher').click()">${t('payment_start_ai')}</button>`;
+    return;
+  }
+  box.innerHTML=`<div class="head"><div><span class="pill">${t('payment_step_quote')}</span><h3>${esc(latest.name||'견적')}</h3></div><span class="status">${esc(latest.status||'견적 확인')}</span></div><div class="payment-empty-quote"><div class="tiny">${esc(latest.area||'수거 위치 미입력')} · ${esc(latest.amount||1)}${esc(latest.unit||'개')}</div><strong>${Number(latest.quote).toLocaleString('ko-KR')}원</strong><div class="tiny">${esc(latest.date||'수거일 미정')} · ${esc(latest.time||'시간 협의')}</div></div><p class="tiny">표시된 금액은 이 브라우저에 저장된 견적입니다. 실제 결제는 결제사 연동 후 가능합니다.</p>`;
+}
+const baseGo=window.go;
+window.go=function(id){baseGo(id);if(id==='payment')renderPayment();};
+const brand=document.getElementById('brandHome');
+if(brand){brand.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();go('home');}});}
+document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.addEventListener('change',()=>{
+  const status=document.querySelector('.payment-actions .tiny');
+  if(status)status.textContent=t('payment_secure_note');
+}));
 </script>
 
 </body></html>
