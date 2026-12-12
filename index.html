@@ -1883,4 +1883,351 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
 })();
 </script>
 
+<style id="cp-dashboard-v9-style">
+.cp-legacy-hidden{display:none!important}
+#cpMyWorkspace,#cpAdminWorkspace{margin-top:18px}.cp-dashboard{background:transparent}
+.cp-dashboard-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.cp-dashboard-head h2{margin:7px 0 5px;font-size:clamp(22px,3vw,30px);letter-spacing:-.04em}.cp-dashboard-head p{margin:0;color:var(--muted,#64748b);font-size:13px;line-height:1.65}
+.cp-dashboard-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.cp-dashboard-stats button{min-width:0;text-align:left;border:1px solid var(--line,#e3e9e5);border-radius:15px;background:var(--card,#fff);padding:15px 16px;color:var(--text,#17221c);display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:border-color .15s,transform .15s}
+.cp-dashboard-stats button:hover{border-color:var(--green,#286b50);transform:translateY(-1px)}.cp-dashboard-stats b{font-size:25px;line-height:1.1;font-weight:900;font-variant-numeric:tabular-nums}.cp-dashboard-stats span{font-size:12px;color:var(--muted,#64748b);line-height:1.4}
+.cp-dashboard-nav{display:flex;gap:7px;flex-wrap:wrap;padding:6px;background:var(--surface-2,#f3f6f4);border-radius:14px;margin:17px 0 13px}.cp-dashboard-nav button{border:0;background:transparent;color:var(--muted,#64748b);padding:10px 14px;border-radius:10px;font-weight:750;cursor:pointer}.cp-dashboard-nav button.active{background:var(--card,#fff);color:var(--green,#286b50);box-shadow:0 1px 4px #12251a12}
+.cp-dashboard-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}.cp-dashboard-tools input{min-width:220px;max-width:100%;flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);color:var(--text)}.cp-sort-controls{display:flex;gap:8px;flex-wrap:wrap}.cp-sort-controls select{min-width:135px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:var(--card);color:var(--text)}
+.cp-record-card{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:17px 16px;margin:10px 0;background:var(--card,#fff);border:1px solid var(--line,#e3e9e5);border-radius:15px;box-shadow:0 3px 12px #18291f06}.cp-record-main{min-width:0;flex:1}.cp-record-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.cp-record-title h3{margin:0;font-size:16px;letter-spacing:-.02em}.cp-record-meta{font-size:12px;color:var(--muted,#64748b);margin:7px 0;line-height:1.5}.cp-record-provider{display:flex;gap:8px;align-items:center;font-size:12px;margin-top:9px}.cp-record-provider span{color:var(--muted,#64748b)}.cp-record-provider b{font-weight:800}.cp-record-note{font-size:12px;color:var(--muted,#64748b);margin:6px 0 0}.cp-record-price{font-size:18px;font-weight:900;color:var(--green,#286b50);margin-top:8px}.cp-record-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;max-width:270px}
+.cp-btn{border:1px solid var(--green,#286b50);background:var(--green,#286b50);color:#fff;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer;min-height:36px}.cp-btn:hover{filter:brightness(.96)}.cp-btn-soft{background:var(--card,#fff);color:var(--text,#1c2c23);border-color:var(--line,#dce5df)}.cp-btn-danger{background:#fff7f6;border-color:#efc7c2;color:#a43b32}
+.cp-status{display:inline-flex;align-items:center;border-radius:99px;padding:5px 9px;background:#eef2ef;color:#526158;font-size:11px;font-weight:800}.cp-status.wait{background:#fff4df;color:#875b10}.cp-status.good{background:#eaf6ee;color:#236b43}.cp-status.gray{background:#f0f1f2;color:#606a64}.cp-history-group{margin:15px 0 20px}.cp-history-group>h3{display:flex;justify-content:space-between;align-items:center;padding:0 2px 8px;border-bottom:1px solid var(--line);font-size:14px}.cp-history-group>h3 span{font-size:11px;color:var(--muted);font-weight:600}.cp-empty{border:1px dashed var(--line);border-radius:14px;padding:28px 18px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7;background:var(--card)}.cp-empty b{display:block;color:var(--text);font-size:15px;margin-bottom:4px}.cp-profile-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.cp-profile-tools p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.cp-modal-open{overflow:hidden}.cp-modal-overlay{position:fixed;inset:0;z-index:100000;background:rgba(14,24,18,.58);display:flex;align-items:center;justify-content:center;padding:18px}.cp-modal-overlay[hidden]{display:none!important}.cp-modal{width:min(760px,100%);max-height:min(90vh,900px);display:flex;flex-direction:column;background:var(--card,#fff);color:var(--text,#17221c);border-radius:19px;box-shadow:0 24px 80px #07150d55;overflow:hidden}.cp-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:19px 21px 14px;border-bottom:1px solid var(--line)}.cp-modal-head h2{margin:7px 0 3px;font-size:21px;letter-spacing:-.035em}.cp-modal-head p{margin:0;color:var(--muted)}.cp-modal-close{width:36px;height:36px;border:0;border-radius:10px;background:var(--surface-2,#f0f4f1);color:var(--text);font-size:25px;cursor:pointer}.cp-modal-body{padding:18px 21px;overflow:auto;overscroll-behavior:contain}.cp-modal-foot{padding:12px 21px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}.cp-modal-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cp-modal-summary>div{padding:11px 12px;background:var(--surface-2,#f4f6f4);border-radius:10px;min-width:0}.cp-modal-summary span{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}.cp-modal-summary b{font-size:13px;line-height:1.5;overflow-wrap:anywhere}.cp-modal-section{margin-top:19px}.cp-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}.cp-section-head h3{font-size:15px;margin:0}.cp-modal-offer{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0}.cp-modal-offer p{font-size:11px;color:var(--muted);margin:4px 0}.cp-modal-offer strong{font-size:14px;white-space:nowrap}.cp-chat-thread{display:flex;flex-direction:column;gap:10px;max-height:320px;overflow:auto;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2,#f6f8f6)}.cp-chat-row{max-width:86%;display:flex;flex-direction:column;gap:3px;align-self:flex-start}.cp-chat-row.mine{align-self:flex-end;align-items:flex-end}.cp-chat-row.partner{align-self:flex-start}.cp-chat-who{font-size:10px;color:var(--muted);font-weight:800}.cp-chat-bubble{padding:10px 12px;border-radius:12px;background:var(--card,#fff);border:1px solid var(--line);font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.cp-chat-row.mine .cp-chat-bubble{background:#eaf5ed;border-color:#d8eade;color:#194a30}.cp-chat-row time{font-size:10px;color:var(--muted)}.cp-message-form{display:flex;gap:7px;margin-top:9px}.cp-message-form input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--text)}.cp-modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.cp-edit-form .cp-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cp-edit-form label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:750;color:var(--muted)}.cp-edit-form input,.cp-edit-form select,.cp-edit-form textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--text);font:inherit;font-weight:500}.cp-edit-form .cp-full{grid-column:1/-1}.cp-cancel-time{margin:7px 0 0;font-size:11px;color:#99681c}.cp-admin-partner-mount{display:grid;gap:14px;margin-top:16px}.cp-admin-partner-mount[hidden]{display:none!important}.cp-cancel-stat{border-color:#efcf9a!important;background:#fffaf0!important}.cp-cancel-stat b{color:#965d09}
+@media(max-width:680px){.cp-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-record-card{display:block}.cp-record-actions{max-width:none;justify-content:flex-start;margin-top:13px}.cp-modal-overlay{padding:8px;align-items:flex-end}.cp-modal{max-height:94vh;border-radius:17px 17px 10px 10px}.cp-modal-summary{grid-template-columns:1fr 1fr}.cp-modal-offer{grid-template-columns:1fr auto}.cp-modal-offer button{grid-column:1/-1}.cp-edit-form .cp-form-grid{grid-template-columns:1fr}.cp-edit-form .cp-full{grid-column:auto}}
+</style>
+<script id="cp-dashboard-v9">
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money = value => Number(value || 0).toLocaleString('ko-KR') + '원';
+  const allItems = () => Array.isArray(items) ? items : [];
+  const findItem = id => allItems().find(r => String(r.id) === String(id));
+  let myPage = 'active';
+  let adminPage = 'active';
+  let modalRequestId = null;
+  let modalMode = 'customer';
+  let modalView = 'conversation';
+  let adminSort = 'recent';
+  let mySort = 'recent';
+  let myProviderFilter = '';
+  let adminProviderFilter = '';
+
+  function statusKey(r){ return String(r?.statusKey || 'wait'); }
+  function isCancelPending(r){ return statusKey(r) === 'cancel'; }
+  function isCancelled(r){ return ['cancelled','cancel_approved'].includes(statusKey(r)); }
+  function isAccepted(r){ return statusKey(r) === 'book' || ['confirmed','completed','done'].includes(String(r?.bookingStatus||'')); }
+  function isCompleted(r){ return ['completed','done'].includes(statusKey(r)) || String(r?.bookingStatus||'') === 'completed'; }
+  function isHistory(r){ return isAccepted(r) || isCancelled(r) || isCompleted(r) || r?.archived === true; }
+  function isActive(r){ return !isHistory(r) && !isCancelPending(r); }
+  function isCancelRecord(r){ return isCancelPending(r) || isCancelled(r); }
+  function requestDateValue(r){
+    const raw = r?.createdAt || r?.created || r?.timestamp || r?.id || 0;
+    const n = typeof raw === 'number' ? raw : Date.parse(raw);
+    return Number.isFinite(n) ? n : Number(r?.id)||0;
+  }
+  function dateText(r){
+    const n=requestDateValue(r);
+    if(!n)return '날짜 정보 없음';
+    try{return new Date(n).toLocaleString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});}catch{return String(r.created||'날짜 정보 없음');}
+  }
+  function providerName(r){
+    return r?.selectedProviderName || (Array.isArray(r?.offers) && r.offers.length ? r.offers.map(o=>o.providerName).filter(Boolean).join(', ') : '업체 미배정');
+  }
+  function labelStatus(r){
+    const k=statusKey(r);
+    if(k==='cancel')return '취소 확인 대기';
+    if(isCancelled(r))return '취소 승인 완료';
+    if(k==='book')return r.bookingStatus==='confirmed'?'예약 확정':'견적 수락 · 업체 확인 대기';
+    if(isCompleted(r))return '수거 완료';
+    if(k==='quote'||(r.offers||[]).some(o=>Number(o.quote)>0))return '업체 견적 도착';
+    if(k==='answer')return '업체 답변 도착';
+    if(k==='change')return '일정 변경 요청';
+    if(k==='declined')return '견적 거절';
+    return r.status || '견적 요청 접수';
+  }
+  function statusClass(r){
+    const k=statusKey(r);
+    if(k==='cancel')return 'wait';
+    if(isCancelled(r))return 'gray';
+    if(isAccepted(r)||isCompleted(r))return 'good';
+    if(k==='quote')return 'good';
+    return '';
+  }
+  function persist(){
+    try{
+      localStorage.setItem('cp_v3_requests', JSON.stringify(allItems()));
+      return true;
+    }catch(error){
+      console.error('COVERING PICK dashboard persistence error',error);
+      alert('내역을 저장하지 못했습니다. 브라우저 저장 공간을 확인해 주세요.');
+      return false;
+    }
+  }
+  function refreshScreens(){
+    try{renderMy();}catch(e){console.error('My page refresh',e);}
+    try{if($('admin')?.classList.contains('active'))renderAdmin();}catch(e){console.error('Admin refresh',e);}
+    try{if($('partner')?.classList.contains('active'))window.renderPartner?.();}catch(e){console.error('Partner refresh',e);}
+  }
+  function sortRows(rows,mode){
+    const copy=[...rows];
+    if(mode==='oldest')copy.sort((a,b)=>requestDateValue(a)-requestDateValue(b));
+    else if(mode==='provider')copy.sort((a,b)=>providerName(a).localeCompare(providerName(b),'ko') || requestDateValue(b)-requestDateValue(a));
+    else copy.sort((a,b)=>requestDateValue(b)-requestDateValue(a));
+    return copy;
+  }
+  function groupRows(rows,mode){
+    if(mode==='provider'){
+      const map=new Map();
+      rows.forEach(r=>{const k=providerName(r);if(!map.has(k))map.set(k,[]);map.get(k).push(r);});
+      return [...map.entries()].sort((a,b)=>a[0].localeCompare(b[0],'ko'));
+    }
+    const map=new Map();
+    rows.forEach(r=>{const d=dateText(r).slice(0,10);if(!map.has(d))map.set(d,[]);map.get(d).push(r);});
+    return [...map.entries()].sort((a,b)=>mode==='oldest'?a[0].localeCompare(b[0]):b[0].localeCompare(a[0]));
+  }
+  function requestCard(r,mode){
+    const offerCount=Array.isArray(r.offers)?r.offers.length:0;
+    const quoteCount=(r.offers||[]).filter(o=>Number(o.quote)>0).length;
+    const actions=mode==='admin'
+      ? `<button type="button" class="cp-btn cp-btn-soft" data-cp-do="admin-detail" data-id="${esc(r.id)}">상세 대화</button><button type="button" class="cp-btn cp-btn-soft" data-cp-do="admin-edit" data-id="${esc(r.id)}">요청 편집</button>${!isHistory(r)&&!isCancelPending(r)?`<button type="button" class="cp-btn" data-cp-do="admin-quote" data-id="${esc(r.id)}">견적 회신</button>`:''}`
+      : `<button type="button" class="cp-btn cp-btn-soft" data-cp-do="my-detail" data-id="${esc(r.id)}">상세 대화</button>${offerCount?`<button type="button" class="cp-btn" data-cp-do="my-compare" data-id="${esc(r.id)}">업체 견적 ${quoteCount?`비교 (${quoteCount})`:'확인'}</button>`:''}${isActive(r)?`<button type="button" class="cp-btn cp-btn-danger" data-cp-do="my-cancel" data-id="${esc(r.id)}">취소 요청</button>`:''}`;
+    return `<article class="cp-record-card">
+      <div class="cp-record-main"><div class="cp-record-title"><h3>${esc(r.name||r.itemName||r.cat||'수거 요청')}</h3><span class="cp-status ${statusClass(r)}">${esc(labelStatus(r))}</span></div>
+      <p class="cp-record-meta">${esc(r.area||'위치 미입력')} · ${esc(r.amount??1)}${esc(r.unit||'개')} · ${esc(dateText(r))}</p>
+      <div class="cp-record-provider"><span>연결 업체</span><b>${esc(providerName(r))}</b></div>
+      ${r.quote?`<div class="cp-record-price">${money(r.quote)}</div>`:''}
+      ${offerCount?`<p class="cp-record-note">견적 요청 ${offerCount}곳 · 회신 ${quoteCount}곳</p>`:''}</div>
+      <div class="cp-record-actions">${actions}</div>
+    </article>`;
+  }
+  function ensureModal(){
+    let overlay=$('cpUniversalModal');
+    if(overlay)return overlay;
+    overlay=document.createElement('div');overlay.id='cpUniversalModal';overlay.className='cp-modal-overlay';overlay.hidden=true;
+    overlay.innerHTML=`<div class="cp-modal" role="dialog" aria-modal="true" aria-labelledby="cpModalTitle"><div class="cp-modal-head"><div><span class="pill" id="cpModalEyebrow">REQUEST DETAIL</span><h2 id="cpModalTitle">상세 대화</h2><p id="cpModalSub" class="tiny"></p></div><button type="button" class="cp-modal-close" data-cp-do="close-modal" aria-label="닫기">×</button></div><div id="cpModalBody" class="cp-modal-body"></div><div class="cp-modal-foot"><button type="button" class="cp-btn cp-btn-soft" data-cp-do="close-modal">닫기</button></div></div>`;
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal();});
+    return overlay;
+  }
+  function closeModal(){const el=$('cpUniversalModal');if(el){el.hidden=true;document.body.classList.remove('cp-modal-open');}modalRequestId=null;}
+  function showModal(id,mode='customer',view='conversation'){
+    const r=findItem(id);if(!r)return;
+    modalRequestId=r.id;modalMode=mode;modalView=view;
+    const overlay=ensureModal();overlay.hidden=false;document.body.classList.add('cp-modal-open');
+    const title=$('cpModalTitle'),sub=$('cpModalSub'),body=$('cpModalBody');
+    title.textContent=view==='edit'?'신청 정보 편집':view==='conversation'?'상세 대화':'신청 상세';
+    $('cpModalEyebrow').textContent=mode==='admin'?'ADMIN · REQUEST':'MY PAGE · REQUEST';
+    sub.textContent=`요청 #${String(r.id).slice(-6)} · ${dateText(r)}`;
+    if(view==='edit'){
+      body.innerHTML=`<form id="cpEditRequestForm" class="cp-edit-form"><div class="cp-form-grid">
+        <label>품목명<input name="name" value="${esc(r.name||r.itemName||'')}" required></label>
+        <label>폐기물 분류<select name="cat"><option ${r.cat==='생활폐기물'?'selected':''}>생활폐기물</option><option ${r.cat==='대형폐기물'?'selected':''}>대형폐기물</option><option ${r.cat==='재활용품'?'selected':''}>재활용품</option><option ${r.cat==='사업장폐기물'?'selected':''}>사업장폐기물</option></select></label>
+        <label>수거 위치<input name="area" value="${esc(r.area||'')}" required></label>
+        <label>이용 유형<select name="userType"><option ${r.userType==='가정'?'selected':''}>가정</option><option ${r.userType==='사업장'?'selected':''}>사업장</option></select></label>
+        <label>수량<input name="amount" type="number" min="1" value="${esc(r.amount??1)}" required></label>
+        <label>단위<select name="unit"><option ${r.unit==='개'?'selected':''}>개</option><option ${r.unit==='kg'?'selected':''}>kg</option><option ${r.unit==='포대'?'selected':''}>포대</option></select></label>
+        <label>희망 수거일<input name="date" type="date" value="${esc(r.date||'')}"></label>
+        <label>희망 시간<select name="time"><option ${r.time==='오전'?'selected':''}>오전</option><option ${r.time==='오후'?'selected':''}>오후</option><option ${!['오전','오후'].includes(r.time)?'selected':''}>시간 협의</option></select></label>
+        <label class="cp-full">상세 내용<textarea name="detail" rows="4">${esc(r.detail||r.requestText||'')}</textarea></label>
+      </div><div class="cp-modal-actions"><button type="button" class="cp-btn cp-btn-soft" data-cp-do="back-detail">돌아가기</button><button type="submit" class="cp-btn">변경 내용 저장</button></div></form>`;
+      return;
+    }
+    const messages=Array.isArray(r.messages)?r.messages:[];
+    const messageHtml=messages.length?messages.map(m=>`<div class="cp-chat-row ${m.from==='me'?'mine':m.from==='partner'?'partner':'system'}"><span class="cp-chat-who">${m.from==='me'?'고객':m.from==='partner'?'업체':m.from==='admin'?'운영자':'안내'}</span><div class="cp-chat-bubble">${esc(m.text||'')}</div><time>${esc(m.createdAt?new Date(m.createdAt).toLocaleString('ko-KR'):m.created||'')}</time></div>`).join(''):`<div class="cp-empty">아직 대화 내용이 없습니다.</div>`;
+    const offers=(r.offers||[]).map(o=>`<article class="cp-modal-offer"><div><b>${esc(o.providerName||'업체')}</b><p>${esc((o.services||[]).join(' · ')||o.specialty||'수거 서비스')}</p><span class="cp-status ${Number(o.quote)>0?'good':'wait'}">${Number(o.quote)>0?'견적 회신 완료':'견적 회신 대기'}</span></div><strong>${Number(o.quote)>0?money(o.quote):Number(o.estimateFrom)>0?money(o.estimateFrom)+'~':'견적 대기'}</strong>${mode==='customer'&&Number(o.quote)>0&&r.statusKey!=='book'?`<button type="button" class="cp-btn" data-cp-do="accept-offer" data-id="${esc(r.id)}" data-pid="${esc(o.providerId)}">이 견적 수락</button>`:''}</article>`).join('');
+    const customerActions=mode==='customer'&&!isHistory(r)&&!isCancelPending(r)?`<button type="button" class="cp-btn cp-btn-soft" data-cp-do="edit-my-request" data-id="${esc(r.id)}">신청 정보 편집</button><button type="button" class="cp-btn cp-btn-danger" data-cp-do="my-cancel" data-id="${esc(r.id)}">취소 요청</button>`:'';
+    const adminActions=mode==='admin'?`${isCancelPending(r)?`<button type="button" class="cp-btn cp-btn-danger" data-cp-do="admin-approve-cancel" data-id="${esc(r.id)}">취소 승인</button><button type="button" class="cp-btn cp-btn-soft" data-cp-do="admin-reject-cancel" data-id="${esc(r.id)}">취소 반려</button>`:''}<button type="button" class="cp-btn cp-btn-soft" data-cp-do="admin-edit" data-id="${esc(r.id)}">요청 정보 편집</button>${!isHistory(r)&&!isCancelPending(r)?`<button type="button" class="cp-btn" data-cp-do="admin-quote" data-id="${esc(r.id)}">견적 회신</button>`:''}`:'';
+    body.innerHTML=`<div class="cp-modal-summary"><div><span>진행 상태</span><b>${esc(labelStatus(r))}</b></div><div><span>폐기물</span><b>${esc(r.name||r.cat||'미입력')} · ${esc(r.amount??1)}${esc(r.unit||'개')}</b></div><div><span>수거 위치</span><b>${esc(r.area||'미입력')}</b></div><div><span>연결 업체</span><b>${esc(providerName(r))}</b></div><div><span>희망 일정</span><b>${esc(r.date||'미정')} · ${esc(r.time||'시간 협의')}</b></div><div><span>상세 요청</span><b>${esc(r.detail||r.requestText||'추가 내용 없음')}</b></div></div>
+      ${offers?`<section class="cp-modal-section"><div class="cp-section-head"><h3>업체 견적 및 회신</h3><span class="tiny">${(r.offers||[]).filter(o=>Number(o.quote)>0).length}/${(r.offers||[]).length}곳 회신</span></div>${offers}</section>`:''}
+      <section class="cp-modal-section"><div class="cp-section-head"><h3>상세 대화</h3><span class="tiny">요청 관련 메시지 전체</span></div><div class="cp-chat-thread">${messageHtml}</div><form id="cpSendMessageForm" class="cp-message-form"><input name="message" maxlength="500" placeholder="메시지를 입력하세요." required><button type="submit" class="cp-btn">보내기</button></form></section>
+      <div class="cp-modal-actions">${customerActions}${adminActions}</div>`;
+  }
+  function ensureMyWorkspace(){
+    const page=$('my');if(!page)return null;
+    const statGrid=page.querySelector('.grid4');
+    if(statGrid)statGrid.classList.add('cp-legacy-hidden');
+    const oldList=$('myList');if(oldList?.closest('.section.card'))oldList.closest('.section.card').classList.add('cp-legacy-hidden');
+    const oldDetail=$('myDetail');if(oldDetail)oldDetail.classList.add('cp-legacy-hidden');
+    const oldProfile=page.querySelector('.section.grid');if(oldProfile)oldProfile.classList.add('cp-legacy-hidden');
+    let root=$('cpMyWorkspace');
+    if(!root){root=document.createElement('section');root.id='cpMyWorkspace';root.className='cp-dashboard section';const anchor=statGrid||page.querySelector('.head');(anchor?.parentNode||page).insertBefore(root,anchor?anchor.nextSibling:null);}
+    return root;
+  }
+  function renderMy(){
+    const root=ensureMyWorkspace();if(!root)return;
+    const records=allItems();
+    const active=records.filter(isActive);
+    const cancels=records.filter(isCancelRecord);
+    const history=records.filter(isHistory);
+    const providerNames=[...new Set(records.map(providerName).filter(n=>n&&n!=='업체 미배정'))].sort((a,b)=>a.localeCompare(b,'ko'));
+    const shown=myPage==='active'?sortRows(active,'recent'):myPage==='cancel'?sortRows(cancels,'recent'):sortRows(history,mySort);
+    let listHtml='';
+    if(myPage==='history'){
+      const filtered=shown.filter(r=>!myProviderFilter||providerName(r)===myProviderFilter);
+      const groups=groupRows(filtered,mySort);
+      listHtml=groups.map(([group,rows])=>`<section class="cp-history-group"><h3>${esc(group)} <span>${rows.length}건</span></h3>${rows.map(r=>requestCard(r,'customer')).join('')}</section>`).join('');
+    }else listHtml=shown.map(r=>requestCard(r,'customer')).join('');
+    if(!listHtml)listHtml=`<div class="cp-empty"><b>${myPage==='active'?'진행 중인 신청이 없습니다.':myPage==='cancel'?'취소 요청 내역이 없습니다.':'저장된 이전 내역이 없습니다.'}</b><p>${myPage==='active'?'AI QUICK REQUEST에서 물건을 입력해 견적을 신청해 보세요.':myPage==='cancel'?'취소 요청이 생기면 이 페이지에서 처리 상태를 확인할 수 있습니다.':'견적을 수락하거나 취소한 내역은 이곳에 보관됩니다.'}</p>${myPage==='active'?'<button class="cp-btn" data-cp-do="new-request">새 견적 요청</button>':''}</div>`;
+    root.innerHTML=`<div class="cp-dashboard-head"><div><span class="pill">REQUEST MANAGER</span><h2>신청 내역 관리</h2><p>진행 중인 요청과 취소·수락된 이전 내역을 분리해 관리합니다.</p></div><button type="button" class="cp-btn" data-cp-do="new-request">＋ 새 견적 요청</button></div>
+      <div class="cp-dashboard-stats"><button type="button" data-cp-my-tab="active"><b>${active.length}</b><span>진행 중</span></button><button type="button" data-cp-my-tab="cancel"><b>${cancels.length}</b><span>취소 내역</span></button><button type="button" data-cp-my-tab="history"><b>${history.length}</b><span>전체 이전 내역</span></button></div>
+      <div class="cp-dashboard-nav"><button type="button" data-cp-my-tab="active" class="${myPage==='active'?'active':''}">진행 중</button><button type="button" data-cp-my-tab="cancel" class="${myPage==='cancel'?'active':''}">취소 내역</button><button type="button" data-cp-my-tab="history" class="${myPage==='history'?'active':''}">전체 이전 내역</button></div>
+      <div class="cp-dashboard-tools"><input id="cpMySearch" placeholder="품목·지역 검색"><div class="cp-sort-controls">${myPage==='history'?`<select id="cpMySort"><option value="recent" ${mySort==='recent'?'selected':''}>최근 신청순</option><option value="oldest" ${mySort==='oldest'?'selected':''}>오래된 신청순</option><option value="provider" ${mySort==='provider'?'selected':''}>업체별 정리</option></select><select id="cpMyProvider"><option value="">모든 업체</option>${providerNames.map(n=>`<option ${n===myProviderFilter?'selected':''}>${esc(n)}</option>`).join('')}</select>`:''}</div></div>
+      <div id="cpMyRecords">${listHtml}</div>
+      <div class="cp-profile-tools"><div><b>내 프로필 및 설정</b><p>계정 표시 이름과 언어 설정을 관리합니다.</p></div><div class="cp-modal-actions"><button type="button" class="cp-btn cp-btn-soft" data-cp-do="edit-profile">프로필 편집</button><button type="button" class="cp-btn cp-btn-soft" data-cp-do="preferences">언어·알림 설정</button></div></div>`;
+    const q=$('cpMySearch');if(q)q.value=window.cpMyQuery||'';
+    if(q)q.addEventListener('input',()=>{window.cpMyQuery=q.value;const cards=[...$('cpMyRecords').querySelectorAll('.cp-record-card')];cards.forEach(card=>card.style.display=card.textContent.toLowerCase().includes(q.value.toLowerCase())?'':'none');});
+    $('cpMySort')?.addEventListener('change',e=>{mySort=e.target.value;renderMy();});
+    $('cpMyProvider')?.addEventListener('change',e=>{myProviderFilter=e.target.value;renderMy();});
+  }
+  function ensureAdminWorkspace(){
+    const page=$('admin');if(!page)return null;
+    const grid=page.querySelector('.grid4');
+    if(grid)grid.classList.add('cp-legacy-hidden');
+    let root=$('cpAdminWorkspace');
+    if(!root){root=document.createElement('section');root.id='cpAdminWorkspace';root.className='cp-dashboard section';if(grid?.parentNode)grid.parentNode.insertBefore(root,grid.nextSibling);else page.appendChild(root);}
+    const legacyFilter=$('adminFilter');if(legacyFilter?.closest('.section.card'))legacyFilter.closest('.section.card').classList.add('cp-legacy-hidden');
+    const cancelBadge=$('aCancelPending');if(cancelBadge?.closest('.section.card'))cancelBadge.closest('.section.card').classList.add('cp-legacy-hidden');
+    const shortcut=page.querySelector('.section.grid');if(shortcut)shortcut.classList.add('cp-legacy-hidden');
+    return root;
+  }
+  function adminRecordCard(r){
+    const cancel=isCancelPending(r);
+    return `<article class="cp-record-card"><div class="cp-record-main"><div class="cp-record-title"><h3>${esc(r.name||r.cat||'수거 요청')}</h3><span class="cp-status ${statusClass(r)}">${esc(labelStatus(r))}</span></div><p class="cp-record-meta">#${esc(r.id)} · ${esc(r.area||'위치 미입력')} · ${esc(dateText(r))}</p><div class="cp-record-provider"><span>연결 업체</span><b>${esc(providerName(r))}</b></div><p class="cp-record-note">${esc(r.amount??1)}${esc(r.unit||'개')} · ${(r.offers||[]).filter(o=>Number(o.quote)>0).length}/${(r.offers||[]).length}곳 견적 회신</p>${cancel&&r.cancelRequestedAt?`<p class="cp-cancel-time">취소 요청: ${esc(r.cancelRequestedAt)}</p>`:''}</div><div class="cp-record-actions"><button class="cp-btn cp-btn-soft" data-cp-do="admin-detail" data-id="${esc(r.id)}">상세 대화</button><button class="cp-btn cp-btn-soft" data-cp-do="admin-edit" data-id="${esc(r.id)}">요청 편집</button>${cancel?`<button class="cp-btn cp-btn-danger" data-cp-do="admin-approve-cancel" data-id="${esc(r.id)}">취소 승인</button><button class="cp-btn cp-btn-soft" data-cp-do="admin-reject-cancel" data-id="${esc(r.id)}">취소 반려</button>`:!isHistory(r)?`<button class="cp-btn" data-cp-do="admin-quote" data-id="${esc(r.id)}">견적 회신</button>`:''}</div></article>`;
+  }
+  function renderAdmin(){
+    const root=ensureAdminWorkspace();if(!root)return;
+    // Detach dynamic provider-management panels before rebuilding the admin workspace.
+    // This preserves partner approvals and provider records across tab changes.
+    const keptProviderPanel=$('cpProviderAdmin');
+    const keptApprovalPanel=$('cpPartnerApprovals');
+    if(keptProviderPanel)keptProviderPanel.remove();
+    if(keptApprovalPanel)keptApprovalPanel.remove();
+    const records=allItems();
+    const active=records.filter(isActive),pending=records.filter(isCancelPending),history=records.filter(isHistory),cancelHistory=records.filter(isCancelled);
+    const providers=[...new Set(records.map(providerName).filter(n=>n&&n!=='업체 미배정'))].sort((a,b)=>a.localeCompare(b,'ko'));
+    let rows=[];
+    if(adminPage==='active')rows=sortRows(active,'recent');
+    if(adminPage==='cancel')rows=sortRows(pending,'recent');
+    if(adminPage==='history'){
+      rows=sortRows(history,adminSort).filter(r=>!adminProviderFilter||providerName(r)===adminProviderFilter);
+    }
+    let recordsHtml='';
+    if(adminPage==='history'){
+      recordsHtml=groupRows(rows,adminSort).map(([group,groupItems])=>`<section class="cp-history-group"><h3>${esc(group)} <span>${groupItems.length}건</span></h3>${groupItems.map(adminRecordCard).join('')}</section>`).join('');
+    } else recordsHtml=rows.map(adminRecordCard).join('');
+    if(!recordsHtml)recordsHtml=`<div class="cp-empty"><b>${adminPage==='active'?'진행 중인 고객 요청이 없습니다.':adminPage==='cancel'?'취소 확인을 기다리는 요청이 없습니다.':'이전 내역이 없습니다.'}</b><p>${adminPage==='cancel'?'고객이 취소를 요청하면 이 페이지에 모입니다.':'선택한 기준에 해당하는 내역이 없습니다.'}</p></div>`;
+    root.innerHTML=`<div class="cp-dashboard-head"><div><span class="pill">ADMIN WORKSPACE</span><h2>운영 관리</h2><p>진행 중 요청, 취소 승인, 수락·취소된 과거 내역을 분리해 관리합니다.</p></div><button type="button" class="cp-btn cp-btn-soft" data-cp-do="admin-refresh">새로고침</button></div>
+      <div class="cp-dashboard-stats cp-admin-stats"><button type="button" data-cp-admin-tab="active"><b>${active.length}</b><span>진행 중 요청</span></button><button type="button" data-cp-admin-tab="cancel" class="cp-cancel-stat"><b>${pending.length}</b><span>취소 확인 대기 · 바로 이동</span></button><button type="button" data-cp-admin-tab="history"><b>${history.length}</b><span>전체 이전 내역</span></button><button type="button" data-cp-admin-tab="history"><b>${cancelHistory.length}</b><span>취소 승인 완료</span></button></div>
+      <div class="cp-dashboard-nav"><button type="button" data-cp-admin-tab="active" class="${adminPage==='active'?'active':''}">진행 중 요청</button><button type="button" data-cp-admin-tab="cancel" class="${adminPage==='cancel'?'active':''}">취소 확인 대기 (${pending.length})</button><button type="button" data-cp-admin-tab="history" class="${adminPage==='history'?'active':''}">전체 이전 내역</button><button type="button" data-cp-admin-tab="partners" class="${adminPage==='partners'?'active':''}">업체·파트너 관리</button></div>
+      ${adminPage==='history'?`<div class="cp-dashboard-tools"><div class="tiny">이전 내역 정렬 및 업체별 검색</div><div class="cp-sort-controls"><select id="cpAdminSort"><option value="recent" ${adminSort==='recent'?'selected':''}>최근 신청순</option><option value="oldest" ${adminSort==='oldest'?'selected':''}>오래된 신청순</option><option value="provider" ${adminSort==='provider'?'selected':''}>업체별 정리</option></select><select id="cpAdminProvider"><option value="">모든 업체</option>${providers.map(n=>`<option ${n===adminProviderFilter?'selected':''}>${esc(n)}</option>`).join('')}</select></div></div>`:''}
+      <div id="cpAdminRecords">${adminPage==='partners'?'<div class="cp-empty">업체와 파트너 등록·승인 관리 화면을 불러오는 중입니다.</div>':recordsHtml}</div>
+      <div id="cpAdminPartnerMount" class="cp-admin-partner-mount" ${adminPage==='partners'?'':'hidden'}></div>`;
+    $('cpAdminSort')?.addEventListener('change',e=>{adminSort=e.target.value;renderAdmin();});
+    $('cpAdminProvider')?.addEventListener('change',e=>{adminProviderFilter=e.target.value;renderAdmin();});
+    // Keep existing provider and partner approval tools, but place them on their own page.
+    if(!keptProviderPanel && typeof window.renderProviderAdmin==='function'){
+      try{window.renderProviderAdmin();}catch(error){console.warn('Provider admin render:',error);}
+    }
+    const mount=$('cpAdminPartnerMount');
+    if(mount){
+      const providerPanel=keptProviderPanel||$('cpProviderAdmin');
+      const approvalPanel=keptApprovalPanel||$('cpPartnerApprovals');
+      if(providerPanel)mount.appendChild(providerPanel);
+      if(approvalPanel)mount.appendChild(approvalPanel);
+    }
+    const oldProviderPanel=$('cpProviderAdmin');if(oldProviderPanel)oldProviderPanel.hidden=adminPage!=='partners';
+    const oldApprovalPanel=$('cpPartnerApprovals');if(oldApprovalPanel)oldApprovalPanel.hidden=adminPage!=='partners';
+  }
+  function navigateMy(page){myPage=page;renderMy();$('cpMyWorkspace')?.scrollIntoView({behavior:'smooth',block:'start'});}
+  function navigateAdmin(page){adminPage=page;renderAdmin();$('cpAdminWorkspace')?.scrollIntoView({behavior:'smooth',block:'start'});}
+  function openConversation(id,mode){showModal(id,mode,'conversation');}
+  function editRecord(id,mode){showModal(id,mode,'edit');}
+  function updateRecordFromForm(form){
+    const id=form.dataset.id;const r=findItem(id);if(!r)return;
+    const data=new FormData(form);
+    r.name=String(data.get('name')||'').trim();r.itemName=r.name;r.cat=String(data.get('cat')||r.cat);r.area=String(data.get('area')||'').trim();r.userType=String(data.get('userType')||r.userType);r.amount=Math.max(1,Number(data.get('amount'))||1);r.unit=String(data.get('unit')||'개');r.date=String(data.get('date')||'');r.time=String(data.get('time')||'시간 협의');r.detail=String(data.get('detail')||'').trim();
+    r.messages=Array.isArray(r.messages)?r.messages:[];r.messages.push({from:modalMode==='admin'?'admin':'me',text:'신청 정보를 수정했습니다.',createdAt:new Date().toISOString()});
+    if(!persist())return;closeModal();refreshScreens();
+  }
+  function cancelCustomerRequest(id){
+    const r=findItem(id);if(!r)return;
+    if(isCancelPending(r)){alert('이미 취소 확인 대기 중인 요청입니다.');return;}
+    if(isHistory(r)){alert('이미 수락 또는 처리된 내역입니다. 변경이 필요하면 고객센터에 문의해 주세요.');return;}
+    if(!confirm('이 신청의 취소를 요청할까요? 관리자 확인 후 취소 내역으로 이동합니다.'))return;
+    r.cancelPreviousStatusKey=r.statusKey;r.cancelPreviousStatus=r.status;r.status='취소 확인 대기';r.statusKey='cancel';r.cancelRequestedAt=new Date().toLocaleString('ko-KR');r.messages=Array.isArray(r.messages)?r.messages:[];r.messages.push({from:'me',text:'고객이 취소를 요청했습니다. 운영자 확인 대기 중입니다.',createdAt:new Date().toISOString()});
+    if(!persist())return;closeModal();myPage='cancel';refreshScreens();renderMy();
+  }
+  function decideCancellation(id,approved){
+    const r=findItem(id);if(!r||!isCancelPending(r)){alert('취소 확인 대기 중인 요청을 찾을 수 없습니다.');return;}
+    if(!confirm(approved?'취소 요청을 승인할까요? 승인된 요청은 취소 내역과 전체 이전 내역에서 확인할 수 있습니다.':'취소 요청을 반려할까요? 반려하면 기존 진행 상태로 돌아갑니다.'))return;
+    if(approved){r.status='취소 승인 완료';r.statusKey='cancelled';r.archived=true;r.archivedAt=new Date().toISOString();r.cancelProcessedAt=new Date().toLocaleString('ko-KR');r.messages=Array.isArray(r.messages)?r.messages:[];r.messages.push({from:'admin',text:'운영자가 취소 요청을 승인했습니다. 해당 신청은 취소 내역으로 보관됩니다.',createdAt:new Date().toISOString()});}
+    else{r.status=r.cancelPreviousStatus||'취소 요청 반려 · 기존 진행 재개';r.statusKey=r.cancelPreviousStatusKey||'wait';r.cancelRejectedAt=new Date().toISOString();r.messages=Array.isArray(r.messages)?r.messages:[];r.messages.push({from:'admin',text:'운영자가 취소 요청을 반려했습니다. 기존 진행 상태로 복원했습니다.',createdAt:new Date().toISOString()});}
+    if(!persist())return;closeModal();adminPage='cancel';refreshScreens();renderAdmin();
+  }
+  function sendMessage(form){
+    const id=form.dataset.id;const r=findItem(id);if(!r)return;const input=form.elements.message;const text=String(input?.value||'').trim();if(!text)return;
+    r.messages=Array.isArray(r.messages)?r.messages:[];r.messages.push({from:modalMode==='admin'?'admin':'me',text,createdAt:new Date().toISOString()});if(!persist())return;showModal(id,modalMode,'conversation');
+  }
+  function profileEdit(){try{window.editProfile?.();}catch(e){alert('프로필 편집 기능을 열 수 없습니다.');}}
+  function runAction(button){
+    const action=button.dataset.cpDo,id=button.dataset.id,pid=button.dataset.pid;
+    if(action==='close-modal')closeModal();
+    else if(action==='new-request'){closeModal();window.go('find');}
+    else if(action==='my-detail'||action==='my-compare')openConversation(id,'customer');
+    else if(action==='my-cancel')cancelCustomerRequest(id);
+    else if(action==='edit-my-request'||action==='admin-edit')editRecord(id,action==='admin-edit'?'admin':'customer');
+    else if(action==='back-detail')showModal(id,modalMode,'conversation');
+    else if(action==='admin-detail')openConversation(id,'admin');
+    else if(action==='admin-approve-cancel')decideCancellation(id,true);
+    else if(action==='admin-reject-cancel')decideCancellation(id,false);
+    else if(action==='admin-quote'){closeModal();if(typeof window.partnerQuote==='function')window.partnerQuote(id);}
+    else if(action==='accept-offer'){if(typeof window.acceptProviderQuote==='function')window.acceptProviderQuote(id,pid);}
+    else if(action==='admin-refresh')renderAdmin();
+    else if(action==='edit-profile')profileEdit();
+    else if(action==='preferences')window.showPreferences?.();
+  }
+
+  // Replace the old long-page details with a dedicated modal window.
+  window.openDetail=function(id){openConversation(id,'customer');return findItem(id);};
+  window.adminViewMessages=function(id){openConversation(id,'admin');};
+  window.editRequest=function(id){editRecord(id,'customer');};
+  window.cancelRequest=cancelCustomerRequest;
+  window.adminDecideCancellation=decideCancellation;
+  window.renderMy=renderMy;
+  window.renderAdmin=renderAdmin;
+
+  // Route tabs and cards through one delegated handler so re-rendering doesn't break buttons.
+  document.addEventListener('click',event=>{
+    const tab=event.target.closest('[data-cp-my-tab]');
+    if(tab){navigateMy(tab.dataset.cpMyTab);return;}
+    const adminTab=event.target.closest('[data-cp-admin-tab]');
+    if(adminTab){navigateAdmin(adminTab.dataset.cpAdminTab);return;}
+    const action=event.target.closest('[data-cp-do]');if(action){runAction(action);return;}
+  });
+  document.addEventListener('submit',event=>{
+    if(event.target.id==='cpEditRequestForm'){event.preventDefault();updateRecordFromForm(event.target);}
+    if(event.target.id==='cpSendMessageForm'){event.preventDefault();sendMessage(event.target);}
+  });
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('cpUniversalModal')?.hidden)closeModal();});
+
+  function init(){
+    ensureMyWorkspace();renderMy();
+    ensureAdminWorkspace();
+    // Make the existing cancellation badge a direct shortcut to the cancellation queue.
+    const oldCancel=$('aCancelPending');if(oldCancel){oldCancel.style.cursor='pointer';oldCancel.setAttribute('role','button');oldCancel.setAttribute('tabindex','0');oldCancel.title='취소 확인 대기 목록으로 이동';oldCancel.addEventListener('click',()=>navigateAdmin('cancel'));oldCancel.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();navigateAdmin('cancel');}});}
+    if($('admin')?.classList.contains('active'))renderAdmin();
+  }
+  init();
+  // Expose small navigation helpers for keyboard/screen-reader and legacy inline controls.
+  window.cpShowRequestConversation=(id,mode='customer')=>openConversation(id,mode);
+  window.cpGoMyPage=navigateMy;
+  window.cpGoAdminPage=navigateAdmin;
+})();
+
+</script>
 </body></html>
