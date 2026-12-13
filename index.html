@@ -2107,7 +2107,7 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     $('cpModalEyebrow').textContent=mode==='admin'?'ADMIN · REQUEST':'MY PAGE · REQUEST';
     sub.textContent=`요청 #${String(r.id).slice(-6)} · ${dateText(r)}`;
     if(view==='edit'){
-      body.innerHTML=`<form id="cpEditRequestForm" class="cp-edit-form" data-id="${esc(r.id)}"><div class="cp-form-grid">
+      body.innerHTML=`<form id="cpEditRequestForm" class="cp-edit-form"><div class="cp-form-grid">
         <label>품목명<input name="name" value="${esc(r.name||r.itemName||'')}" required></label>
         <label>폐기물 분류<select name="cat"><option ${r.cat==='생활폐기물'?'selected':''}>생활폐기물</option><option ${r.cat==='대형폐기물'?'selected':''}>대형폐기물</option><option ${r.cat==='재활용품'?'selected':''}>재활용품</option><option ${r.cat==='사업장폐기물'?'selected':''}>사업장폐기물</option></select></label>
         <label>수거 위치<input name="area" value="${esc(r.area||'')}" required></label>
@@ -2127,7 +2127,7 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     const adminActions=mode==='admin'?`${isCancelPending(r)?`<button type="button" class="cp-btn cp-btn-danger" data-cp-do="admin-approve-cancel" data-id="${esc(r.id)}">취소 승인</button><button type="button" class="cp-btn cp-btn-soft" data-cp-do="admin-reject-cancel" data-id="${esc(r.id)}">취소 반려</button>`:''}<button type="button" class="cp-btn cp-btn-soft" data-cp-do="admin-edit" data-id="${esc(r.id)}">요청 정보 편집</button>${!isHistory(r)&&!isCancelPending(r)?`<button type="button" class="cp-btn" data-cp-do="admin-quote" data-id="${esc(r.id)}">견적 회신</button>`:''}`:'';
     body.innerHTML=`<div class="cp-modal-summary"><div><span>진행 상태</span><b>${esc(labelStatus(r))}</b></div><div><span>폐기물</span><b>${esc(r.name||r.cat||'미입력')} · ${esc(r.amount??1)}${esc(r.unit||'개')}</b></div><div><span>수거 위치</span><b>${esc(r.area||'미입력')}</b></div><div><span>연결 업체</span><b>${esc(providerName(r))}</b></div><div><span>희망 일정</span><b>${esc(r.date||'미정')} · ${esc(r.time||'시간 협의')}</b></div><div><span>상세 요청</span><b>${esc(r.detail||r.requestText||'추가 내용 없음')}</b></div></div>
       ${offers?`<section class="cp-modal-section"><div class="cp-section-head"><h3>업체 견적 및 회신</h3><span class="tiny">${(r.offers||[]).filter(o=>Number(o.quote)>0).length}/${(r.offers||[]).length}곳 회신</span></div>${offers}</section>`:''}
-      <section class="cp-modal-section"><div class="cp-section-head"><h3>상세 대화</h3><span class="tiny">요청 관련 메시지 전체</span></div><div class="cp-chat-thread">${messageHtml}</div><form id="cpSendMessageForm" class="cp-message-form" data-id="${esc(r.id)}"><input name="message" maxlength="500" placeholder="메시지를 입력하세요." required><button type="submit" class="cp-btn">보내기</button></form></section>
+      <section class="cp-modal-section"><div class="cp-section-head"><h3>상세 대화</h3><span class="tiny">요청 관련 메시지 전체</span></div><div class="cp-chat-thread">${messageHtml}</div><form id="cpSendMessageForm" class="cp-message-form"><input name="message" maxlength="500" placeholder="메시지를 입력하세요." required><button type="submit" class="cp-btn">보내기</button></form></section>
       <div class="cp-modal-actions">${customerActions}${adminActions}</div>`;
   }
   function ensureMyWorkspace(){
