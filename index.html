@@ -139,6 +139,18 @@ h1,h2,h3,h4,p,label,small,span,li,strong,b{word-break:keep-all;line-break:strict
   .hero h1{font-size:clamp(31px,7.7vw,40px)!important;line-height:1.32!important;letter-spacing:-.045em!important}
 }
 </style>
+
+<style id="cp-existing-partner-edit-modal-style">
+.cp-existing-edit-modal{display:none;position:fixed;inset:0;z-index:10050;background:#10231b99;padding:22px;overflow-y:auto;align-items:flex-start;justify-content:center}
+.cp-existing-edit-modal.open{display:flex}
+.cp-existing-edit-dialog{width:min(980px,100%);margin:18px auto;background:#f5f7f2;border-radius:20px;padding:20px;box-shadow:0 24px 70px #07190f55;max-height:calc(100vh - 76px);overflow-y:auto}
+.cp-existing-edit-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:4px 3px 14px;border-bottom:1px solid #e1e9e4;margin-bottom:14px}
+.cp-existing-edit-modal-head h2{margin:7px 0 2px;font-size:22px}
+.cp-existing-edit-modal-head p{margin:0}
+#cpExistingEditBody .cp-submitbar{position:static}
+@media(max-width:600px){.cp-existing-edit-modal{padding:8px}.cp-existing-edit-dialog{margin:4px auto;padding:13px;border-radius:15px;max-height:calc(100vh - 24px)}.cp-existing-edit-modal-head h2{font-size:18px}}
+</style>
+
 </head>
 <body>
 <header><div class="nav"><a class="brand" id="brandHome" href="#home" aria-label="COVERING PICK 홈으로 이동" onclick="event.preventDefault();go('home')">COVERING<span> PICK</span></a><div class="navright"><nav class="navlinks"><button class="active" data-page="home" data-i18n="nav_home">홈</button><button data-page="find" data-i18n="nav_find">서비스 찾기</button><button data-page="compare" data-i18n="nav_compare">업체 비교</button><button data-page="my" data-i18n="nav_my">마이페이지</button><button data-page="payment" data-i18n="nav_payment">결제</button><button data-page="partner" class="partnerNav">파트너센터</button><button data-page="guide" data-i18n="nav_guide">이용 안내</button></nav><select class="lang" id="language" aria-label="Language"><option value="ko">🇰🇷 한국어</option><option value="en">🇺🇸 English (US)</option><option value="zh">🇨🇳 简体中文</option><option value="ja">🇯🇵 日本語</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="fil">🇵🇭 Filipino</option><option value="my">🇲🇲 မြန်မာ</option><option value="uz">🇺🇿 Oʻzbekcha</option><option value="hi">🇮🇳 हिन्दी</option><option value="ne">🇳🇵 नेपाली</option></select><span id="languageStatus" class="tiny" aria-live="polite"></span></div></div></header>
@@ -1438,8 +1450,9 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
       return {item:get('item'),unit:get('unit'),basePrice:Number(get('base')||0),extraUnitPrice:Number(get('extra')||0),minimum:Number(get('minimum')||0),condition:get('condition')};
     }).filter(x=>x.item||x.basePrice||x.unit==='현장견적');
   }
-  function renderRegister(profile=null){
+  function renderRegister(profile=null,targetEl=null){
     editingId=profile?.id||null;
+    const target=targetEl||$('cpPartnerRoot');
     const val=(k,d='')=>{const v=k.includes('.')?k.split('.').reduce((o,key)=>o?.[key],profile):profile?.[k];return esc(v??d);};
     const areas=(profile?.areas||[]).join(', ');
     const cats=categoryLabels();
@@ -1448,7 +1461,7 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     const selectedServices=profile?.serviceTypes||[];
     const days=['월','화','수','목','금','토','일'];
     const selectedDays=profile?.schedule?.days||['월','화','수','목','금','토'];
-    $('cpPartnerRoot').innerHTML=`
+    target.innerHTML=`
       <div class="cp-partner-head"><div><span class="pill">PARTNER ONBOARDING</span><h1>수거 업체 파트너 등록</h1><p>업체 정보를 등록하면 운영자 검토 후 고객의 견적 요청을 받고, 직접 상세 견적을 제출할 수 있습니다.</p></div><div class="cp-partner-head-icon">🚚</div></div>
       <div class="cp-step-note"><b>등록 단계</b><span>① 사업자 정보</span><span>② 취급 품목·서비스 지역</span><span>③ 상세 요금표</span><span>④ 운영 조건</span></div>
       <form id="cpPartnerForm" class="cp-partner-form">
@@ -1544,9 +1557,25 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     $('cpPartnerRoot').innerHTML=`<div class="cp-partner-head"><div><span class="pill">PARTNER CENTER</span><h1>수거 업체를 위한 파트너센터</h1><p>업체 등록, 품목별 요금표 관리, 고객 견적 요청 확인, 상세 견적 회신을 한곳에서 관리합니다.</p></div><div class="cp-partner-head-icon">🤝</div></div>
       <div class="grid cp-benefits"><div class="card"><b>업체 정보 관리</b><p>취급 품목·서비스 지역·운영 조건 등록</p></div><div class="card"><b>상세 요금표</b><p>품목·단위·작업별 가격 기준 설정</p></div><div class="card"><b>견적 요청 수신</b><p>조건에 맞는 고객 요청 확인 및 견적 제출</p></div></div>
       <div class="cp-gate-grid"><div class="card"><span class="pill">NEW PARTNER</span><h2>처음 이용하는 업체인가요?</h2><p>사업자 정보와 실제 수거 조건, 품목별 요금표를 등록해 주세요.</p><button id="cpStartRegister">파트너 등록 신청</button></div>
-      <div class="card"><span class="pill blue">REGISTERED PARTNER</span><h2>이미 등록한 업체인가요?</h2><p>현재 브라우저에 저장된 시연용 업체 프로필을 선택해 파트너 업무 화면을 열 수 있습니다.</p><select id="cpExistingPartner"><option value="">등록 업체 선택</option>${opts}</select><button id="cpOpenExisting" class="linebtn" ${profiles.length?'':'disabled'}>선택한 업체로 입장</button><p class="tiny">실제 이메일·비밀번호 로그인은 서버 계정 인증을 연결해야 합니다. 현재는 브라우저 시연용입니다.</p></div></div>`;
+      <div class="card"><span class="pill blue">REGISTERED PARTNER</span><h2>이미 등록한 업체인가요?</h2><p>등록된 업체를 선택해 파트너 업무 화면으로 입장하거나, 저장된 업체 정보를 바로 수정할 수 있습니다.</p><select id="cpExistingPartner"><option value="">등록 업체 선택</option>${opts}</select><div class="actions"><button id="cpOpenExisting" class="linebtn" ${profiles.length?'':'disabled'}>선택한 업체로 입장</button><button id="cpEditExisting" class="light" ${profiles.length?'':'disabled'}>업체 정보 수정</button></div><p class="tiny">실제 이메일·비밀번호 로그인은 서버 계정 인증을 연결해야 합니다. 현재는 브라우저 시연용입니다.</p></div></div>
+      <div id="cpExistingEditModal" class="cp-existing-edit-modal" aria-hidden="true"><div class="cp-existing-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="cpExistingEditTitle"><div class="cp-existing-edit-modal-head"><div><span class="pill">REGISTERED PARTNER</span><h2 id="cpExistingEditTitle">등록 업체 세부사항 수정</h2><p class="tiny">선택한 업체의 기존 정보가 입력된 상태로 열립니다.</p></div><button type="button" class="light mini" id="cpCloseExistingEdit">닫기 ✕</button></div><div id="cpExistingEditBody"></div></div></div>`;
     $('cpStartRegister').onclick=()=>renderRegister();
     $('cpOpenExisting').onclick=()=>{const id=$('cpExistingPartner').value;if(!id){alert('업체를 선택해 주세요.');return;}localStorage.setItem(ACTIVE_KEY,id);renderPartner();};
+    const editButton=$('cpEditExisting'),selector=$('cpExistingPartner'),modal=$('cpExistingEditModal');
+    const syncSelection=()=>{const has=!!selector.value;editButton.disabled=!has;$('cpOpenExisting').disabled=!has;};
+    selector.onchange=syncSelection;syncSelection();
+    const closeModal=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');$('cpExistingEditBody').innerHTML='';};
+    $('cpCloseExistingEdit').onclick=closeModal;
+    modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+    editButton.onclick=()=>{
+      const profile=profiles.find(p=>String(p.id)===String(selector.value));
+      if(!profile){alert('수정할 업체를 먼저 선택해 주세요.');return;}
+      localStorage.setItem(ACTIVE_KEY,profile.id);
+      modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+      renderRegister(profile,$('cpExistingEditBody'));
+      modal.querySelector('.cp-partner-head')?.remove();
+      modal.querySelector('.cp-step-note')?.remove();
+    };
   }
   function renderDashboard(profile){
     const providers=read(PROVIDER_KEY,[]);const provider=providers.find(p=>p.id===profile.id);const status=profile.status==='approved'?'승인 완료':profile.status==='rejected'?'보완 요청':'승인 대기';
