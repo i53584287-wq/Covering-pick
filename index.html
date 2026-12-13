@@ -3083,4 +3083,39 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
 
 </script>
 
+
+<script id="cp-detail-conversation-click-repair">
+(function(){
+  if(window.__cpDetailConversationRepairBound)return;
+  window.__cpDetailConversationRepairBound=true;
+
+  // Catch only the detail-conversation actions before other page-level handlers.
+  // The existing modal renderer and message workflow remain the source of truth.
+  document.addEventListener('click',function(event){
+    const target=event.target && event.target.nodeType===1
+      ? event.target
+      : event.target?.parentElement;
+    const button=target?.closest(
+      '[data-cp-do="my-detail"],[data-cp-do="admin-detail"],[data-cp-action="detail"]'
+    );
+    if(!button)return;
+
+    const id=button.dataset.id||button.dataset.rid;
+    if(!id)return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    const mode=button.dataset.cpDo==='admin-detail'?'admin':'customer';
+    if(typeof window.cpShowRequestConversation==='function'){
+      window.cpShowRequestConversation(id,mode);
+    }else if(mode==='admin'&&typeof window.adminViewMessages==='function'){
+      window.adminViewMessages(id);
+    }else if(typeof window.openDetail==='function'){
+      window.openDetail(id);
+    }
+  },true);
+})();
+</script>
+
 </body></html>
