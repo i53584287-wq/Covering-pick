@@ -139,17 +139,6 @@ h1,h2,h3,h4,p,label,small,span,li,strong,b{word-break:keep-all;line-break:strict
   .hero h1{font-size:clamp(31px,7.7vw,40px)!important;line-height:1.32!important;letter-spacing:-.045em!important}
 }
 </style>
-
-<style id="cp-demo-provider-edit-modal-style">
-.cp-demo-edit-overlay{position:fixed;inset:0;z-index:10080;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:22px;background:rgba(12,29,21,.62)}
-.cp-demo-edit-dialog{width:min(900px,100%);max-height:calc(100vh - 44px);overflow:auto;margin:auto;background:#f5f7f2;border-radius:20px;padding:22px;box-shadow:0 24px 70px rgba(7,25,15,.32)}
-.cp-demo-edit-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e1e9e4}
-.cp-demo-edit-head h2{margin:7px 0 2px;font-size:22px}
-.cp-demo-edit-head p{margin:0}
-.cp-demo-edit-actions{position:sticky;bottom:0;justify-content:flex-end;background:#f5f7f2;padding:12px 0 2px}
-@media(max-width:600px){.cp-demo-edit-overlay{padding:8px}.cp-demo-edit-dialog{max-height:calc(100vh - 16px);padding:14px;border-radius:15px}.cp-demo-edit-head h2{font-size:18px}}
-</style>
-
 </head>
 <body>
 <header><div class="nav"><a class="brand" id="brandHome" href="#home" aria-label="COVERING PICK 홈으로 이동" onclick="event.preventDefault();go('home')">COVERING<span> PICK</span></a><div class="navright"><nav class="navlinks"><button class="active" data-page="home" data-i18n="nav_home">홈</button><button data-page="find" data-i18n="nav_find">서비스 찾기</button><button data-page="compare" data-i18n="nav_compare">업체 비교</button><button data-page="my" data-i18n="nav_my">마이페이지</button><button data-page="payment" data-i18n="nav_payment">결제</button><button data-page="partner" class="partnerNav">파트너센터</button><button data-page="guide" data-i18n="nav_guide">이용 안내</button></nav><select class="lang" id="language" aria-label="Language"><option value="ko">🇰🇷 한국어</option><option value="en">🇺🇸 English (US)</option><option value="zh">🇨🇳 简体中文</option><option value="ja">🇯🇵 日本語</option><option value="vi">🇻🇳 Tiếng Việt</option><option value="fil">🇵🇭 Filipino</option><option value="my">🇲🇲 မြန်မာ</option><option value="uz">🇺🇿 Oʻzbekcha</option><option value="hi">🇮🇳 हिन्दी</option><option value="ne">🇳🇵 नेपाली</option></select><span id="languageStatus" class="tiny" aria-live="polite"></span></div></div></header>
@@ -1550,121 +1539,14 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     alert(data.status==='approved'?'업체 정보가 저장되었습니다.':'파트너 등록 신청이 저장되었습니다. 운영자 검토·승인 후 고객 검색에 노출됩니다. 현재는 이 브라우저에 저장되는 시연 모드입니다.');
     renderPartner();
   }
-  function applyDemoProviderOverrides(){
-    const overrideKey='cp_demo_provider_overrides_v1';
-    const overrides=read(overrideKey,{});
-    if(!overrides||typeof overrides!=='object')return;
-    const all=read(PROVIDER_KEY,[]);
-    let changed=false;
-    all.forEach(p=>{
-      const patch=overrides[p.id];
-      if(p.demo&&patch){
-        Object.assign(p,patch,{id:p.id,demo:true});
-        changed=true;
-      }
-    });
-    if(changed)write(PROVIDER_KEY,all);
-  }
-  // Apply saved demo-company edits immediately after the original demo seeds load.
-  applyDemoProviderOverrides();
-  function openDemoProviderEditor(providerId){
-    applyDemoProviderOverrides();
-    const all=read(PROVIDER_KEY,[]);
-    const provider=all.find(p=>String(p.id)===String(providerId)&&p.demo);
-    if(!provider){alert('선택한 데모 업체 정보를 찾을 수 없습니다.');return;}
-    const cats=categoryLabels();
-    const days=['월','화','수','목','금','토','일'];
-    const schedule=provider.schedule||{mode:'weekly',days:['월','화','수','목','금'],startTime:'09:00',endTime:'18:00',leadDays:0,closedDates:[],openDates:[]};
-    const root=$('cpPartnerRoot');
-    let overlay=$('cpDemoProviderEditOverlay');
-    if(!overlay){
-      overlay=document.createElement('div');
-      overlay.id='cpDemoProviderEditOverlay';
-      overlay.className='cp-demo-edit-overlay';
-      overlay.innerHTML='<div class="cp-demo-edit-dialog" role="dialog" aria-modal="true" aria-labelledby="cpDemoProviderEditTitle"><div class="cp-demo-edit-head"><div><span class="pill">DEMO PROVIDER SETTINGS</span><h2 id="cpDemoProviderEditTitle">데모 업체 세부사항 수정</h2><p class="tiny">선택한 데모 업체의 정보를 수정합니다.</p></div><button type="button" class="light mini" id="cpDemoProviderEditClose">닫기 ✕</button></div><form id="cpDemoProviderEditForm"></form></div>';
-      root.appendChild(overlay);
-      $('cpDemoProviderEditClose').onclick=()=>overlay.remove();
-      overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove();});
-    }
-    const form=$('cpDemoProviderEditForm');
-    form.innerHTML=`<div class="formgrid">
-      <div class="field full"><label>업체명 *</label><input name="name" required value="${esc(provider.name)}"></div>
-      <div class="field full"><label>업체 소개 / 전문 분야</label><textarea name="specialty">${esc(provider.specialty||'')}</textarea></div>
-      <div class="field full"><label>서비스 가능 지역 * (쉼표 구분)</label><input name="areas" required value="${esc((provider.areas||[]).join(', '))}"></div>
-      <div class="field full"><label>취급 분류 *</label><div class="cp-check-grid">${cats.map(c=>`<label class="cp-check"><input type="checkbox" name="cats" value="${esc(c)}" ${(provider.cats||[]).includes(c)?'checked':''}><span>${esc(c)}</span></label>`).join('')}</div></div>
-      <div class="field"><label>기본 예상 시작가 (원)</label><input name="price" type="number" min="0" value="${Number(provider.price)||0}"></div>
-      <div class="field"><label>제공 서비스 (쉼표 구분)</label><input name="services" value="${esc((provider.services||[]).join(', '))}"></div>
-      <div class="field full"><label>운영 방식</label><div class="cp-check-grid"><label class="cp-check"><input type="radio" name="scheduleMode" value="everyday" ${schedule.mode==='everyday'?'checked':''}> <span>연중무휴</span></label><label class="cp-check"><input type="radio" name="scheduleMode" value="weekly" ${schedule.mode!=='everyday'?'checked':''}> <span>요일 지정</span></label></div></div>
-      <div class="field full" id="cpDemoDaysWrap"><label>정기 운영 요일</label><div class="cp-check-grid">${days.map(d=>`<label class="cp-check"><input type="checkbox" name="days" value="${d}" ${(schedule.days||[]).includes(d)?'checked':''}><span>${d}요일</span></label>`).join('')}</div></div>
-      <div class="field"><label>운영 시작 시간</label><input name="startTime" type="time" value="${esc(schedule.startTime||'09:00')}"></div>
-      <div class="field"><label>운영 종료 시간</label><input name="endTime" type="time" value="${esc(schedule.endTime||'18:00')}"></div>
-      <div class="field"><label>예약 최소 여유 기간 (일)</label><input name="leadDays" type="number" min="0" max="180" value="${Number(schedule.leadDays)||0}"></div>
-      <div class="field"><label>고객 검색 노출</label><label class="cp-check"><input name="active" type="checkbox" ${provider.active?'checked':''}> <span>고객에게 업체 표시</span></label></div>
-    </div>
-    <div class="actions cp-demo-edit-actions"><button type="button" class="light" id="cpDemoProviderEditCancel">취소</button><button type="submit">수정 내용 저장</button></div>`;
-    const modeInputs=[...form.querySelectorAll('input[name="scheduleMode"]')];
-    const daysWrap=$('cpDemoDaysWrap');
-    const updateMode=()=>{const mode=form.querySelector('input[name="scheduleMode"]:checked')?.value||'weekly';daysWrap.style.display=mode==='everyday'?'none':'';};
-    modeInputs.forEach(el=>el.addEventListener('change',updateMode));updateMode();
-    $('cpDemoProviderEditCancel').onclick=()=>overlay.remove();
-    form.onsubmit=e=>{
-      e.preventDefault();
-      const fd=new FormData(form);
-      const name=String(fd.get('name')||'').trim();
-      const areas=String(fd.get('areas')||'').split(/[,\n]/).map(x=>x.trim()).filter(Boolean);
-      const selectedCats=fd.getAll('cats').map(String);
-      const services=String(fd.get('services')||'').split(',').map(x=>x.trim()).filter(Boolean);
-      const price=Math.max(0,Number(fd.get('price')||0));
-      const mode=String(fd.get('scheduleMode')||'weekly');
-      const selectedDays=fd.getAll('days').map(String);
-      const startTime=String(fd.get('startTime')||'09:00');
-      const endTime=String(fd.get('endTime')||'18:00');
-      const leadDays=Math.max(0,Math.min(180,Number(fd.get('leadDays')||0)));
-      if(!name||!areas.length||!selectedCats.length){alert('업체명, 서비스 지역, 취급 분류를 입력해 주세요.');return;}
-      if(mode==='weekly'&&!selectedDays.length){alert('운영 요일을 하나 이상 선택해 주세요.');return;}
-      if(startTime>=endTime){alert('운영 종료 시간은 시작 시간보다 늦어야 합니다.');return;}
-      const updated={
-        ...provider,name,specialty:String(fd.get('specialty')||'').trim(),areas,cats:selectedCats,price,services,
-        active:fd.get('active')==='on',
-        schedule:{...schedule,mode,days:mode==='everyday'?days.slice():selectedDays,startTime,endTime,leadDays}
-      };
-      const latest=read(PROVIDER_KEY,[]);
-      const idx=latest.findIndex(p=>String(p.id)===String(provider.id));
-      if(idx<0){alert('업체 저장 정보를 찾을 수 없습니다.');return;}
-      latest[idx]=updated;
-      write(PROVIDER_KEY,latest);
-      const overrides=read('cp_demo_provider_overrides_v1',{});
-      overrides[provider.id]={
-        name:updated.name,specialty:updated.specialty,areas:updated.areas,cats:updated.cats,
-        price:updated.price,services:updated.services,active:updated.active,schedule:updated.schedule
-      };
-      write('cp_demo_provider_overrides_v1',overrides);
-      window.dispatchEvent(new Event('cp-demo-providers-updated'));
-      overlay.remove();
-      alert(`${updated.name} 데모 업체 정보가 저장되었습니다.`);
-      renderGate();
-    };
-  }
   function renderGate(){
-    applyDemoProviderOverrides();
-    const allProviders=read(PROVIDER_KEY,[]);
-    const demos=allProviders.filter(p=>p.demo===true);
-    const demoOptions=demos.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
-    const profileOptions=profiles.map(p=>`<option value="${esc(p.id)}">${esc(p.displayName)} · ${esc(p.email)}</option>`).join('');
+    const opts=profiles.map(p=>`<option value="${esc(p.id)}">${esc(p.displayName)} · ${esc(p.email)}</option>`).join('');
     $('cpPartnerRoot').innerHTML=`<div class="cp-partner-head"><div><span class="pill">PARTNER CENTER</span><h1>수거 업체를 위한 파트너센터</h1><p>업체 등록, 품목별 요금표 관리, 고객 견적 요청 확인, 상세 견적 회신을 한곳에서 관리합니다.</p></div><div class="cp-partner-head-icon">🤝</div></div>
       <div class="grid cp-benefits"><div class="card"><b>업체 정보 관리</b><p>취급 품목·서비스 지역·운영 조건 등록</p></div><div class="card"><b>상세 요금표</b><p>품목·단위·작업별 가격 기준 설정</p></div><div class="card"><b>견적 요청 수신</b><p>조건에 맞는 고객 요청 확인 및 견적 제출</p></div></div>
       <div class="cp-gate-grid"><div class="card"><span class="pill">NEW PARTNER</span><h2>처음 이용하는 업체인가요?</h2><p>사업자 정보와 실제 수거 조건, 품목별 요금표를 등록해 주세요.</p><button id="cpStartRegister">파트너 등록 신청</button></div>
-      <div class="card"><span class="pill blue">REGISTERED PARTNER</span><h2>이미 등록한 업체인가요?</h2><p>데모 A·B·C 업체 또는 직접 등록한 업체를 선택하세요. 데모 업체를 선택하면 세부 정보를 수정할 수 있습니다.</p><select id="cpExistingPartner"><option value="">업체 선택</option>${demoOptions}${profileOptions?`<optgroup label="직접 등록한 업체">${profileOptions}</optgroup>`:''}</select><button id="cpOpenExisting" class="linebtn" ${(demos.length||profiles.length)?'':'disabled'}>선택한 업체 열기</button><p class="tiny">데모 업체 정보 수정은 이 브라우저의 시연 데이터에 저장됩니다. 실제 업체 계정은 서버 인증 연결이 필요합니다.</p></div></div>`;
+      <div class="card"><span class="pill blue">REGISTERED PARTNER</span><h2>이미 등록한 업체인가요?</h2><p>현재 브라우저에 저장된 시연용 업체 프로필을 선택해 파트너 업무 화면을 열 수 있습니다.</p><select id="cpExistingPartner"><option value="">등록 업체 선택</option>${opts}</select><button id="cpOpenExisting" class="linebtn" ${profiles.length?'':'disabled'}>선택한 업체로 입장</button><p class="tiny">실제 이메일·비밀번호 로그인은 서버 계정 인증을 연결해야 합니다. 현재는 브라우저 시연용입니다.</p></div></div>`;
     $('cpStartRegister').onclick=()=>renderRegister();
-    $('cpOpenExisting').onclick=()=>{
-      const id=$('cpExistingPartner').value;
-      if(!id){alert('업체를 선택해 주세요.');return;}
-      const demo=read(PROVIDER_KEY,[]).find(p=>String(p.id)===String(id)&&p.demo===true);
-      if(demo){openDemoProviderEditor(id);return;}
-      const profile=profiles.find(p=>String(p.id)===String(id));
-      if(profile){localStorage.setItem(ACTIVE_KEY,id);renderPartner();return;}
-      alert('선택한 업체 정보를 찾을 수 없습니다.');
-    };
+    $('cpOpenExisting').onclick=()=>{const id=$('cpExistingPartner').value;if(!id){alert('업체를 선택해 주세요.');return;}localStorage.setItem(ACTIVE_KEY,id);renderPartner();};
   }
   function renderDashboard(profile){
     const providers=read(PROVIDER_KEY,[]);const provider=providers.find(p=>p.id===profile.id);const status=profile.status==='approved'?'승인 완료':profile.status==='rejected'?'보완 요청':'승인 대기';
@@ -1738,7 +1620,6 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     alert('상세 견적을 회신했습니다. 같은 브라우저의 고객 마이페이지 비교 화면에서 확인할 수 있습니다.');renderPartner();
   }
   function renderPartner(){
-    applyDemoProviderOverrides();
     const root=$('cpPartnerRoot');if(!root)return;
     profiles=read(PARTNER_KEY,[]);if(!Array.isArray(profiles))profiles=[];
     const profile=selectedProfile();if(!profile){renderGate();return;}renderDashboard(profile);
@@ -2246,7 +2127,7 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
     const adminActions=mode==='admin'?`${isCancelPending(r)?`<button type="button" class="cp-btn cp-btn-danger" data-cp-do="admin-approve-cancel" data-id="${esc(r.id)}">취소 승인</button><button type="button" class="cp-btn cp-btn-soft" data-cp-do="admin-reject-cancel" data-id="${esc(r.id)}">취소 반려</button>`:''}<button type="button" class="cp-btn cp-btn-soft" data-cp-do="admin-edit" data-id="${esc(r.id)}">요청 정보 편집</button>${!isHistory(r)&&!isCancelPending(r)?`<button type="button" class="cp-btn" data-cp-do="admin-quote" data-id="${esc(r.id)}">견적 회신</button>`:''}`:'';
     body.innerHTML=`<div class="cp-modal-summary"><div><span>진행 상태</span><b>${esc(labelStatus(r))}</b></div><div><span>폐기물</span><b>${esc(r.name||r.cat||'미입력')} · ${esc(r.amount??1)}${esc(r.unit||'개')}</b></div><div><span>수거 위치</span><b>${esc(r.area||'미입력')}</b></div><div><span>연결 업체</span><b>${esc(providerName(r))}</b></div><div><span>희망 일정</span><b>${esc(r.date||'미정')} · ${esc(r.time||'시간 협의')}</b></div><div><span>상세 요청</span><b>${esc(r.detail||r.requestText||'추가 내용 없음')}</b></div></div>
       ${offers?`<section class="cp-modal-section"><div class="cp-section-head"><h3>업체 견적 및 회신</h3><span class="tiny">${(r.offers||[]).filter(o=>Number(o.quote)>0).length}/${(r.offers||[]).length}곳 회신</span></div>${offers}</section>`:''}
-      <section class="cp-modal-section"><div class="cp-section-head"><h3>상세 대화</h3><span class="tiny">요청 관련 메시지 전체</span></div><div class="cp-chat-thread">${messageHtml}</div><form id="cpSendMessageForm" class="cp-message-form"><input name="message" maxlength="500" placeholder="메시지를 입력하세요." required><button type="submit" class="cp-btn">보내기</button></form></section>
+      <section class="cp-modal-section"><div class="cp-section-head"><h3>상세 대화</h3><span class="tiny">요청 관련 메시지 전체</span></div><div class="cp-chat-thread">${messageHtml}</div><form id="cpSendMessageForm" data-id="${esc(r.id)}" class="cp-message-form"><input name="message" maxlength="500" placeholder="메시지를 입력하세요." required><button type="submit" class="cp-btn">보내기</button></form></section>
       <div class="cp-modal-actions">${customerActions}${adminActions}</div>`;
   }
   function ensureMyWorkspace(){
@@ -2644,7 +2525,6 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
   const CATS=['생활폐기물','대형폐기물','재활용품','사업장폐기물'];
   const UNIT_MAP={'포대':'포대','봉투':'포대','봉지':'포대','개':'개','kg':'kg','킬로':'kg','킬로그램':'kg','톤':'톤','박스':'박스','상자':'박스','대':'대','세트':'세트','장':'장','자루':'자루','벌':'벌','켤레':'켤레'};
   let providerCache=null,profileCache=null;
-  window.addEventListener('cp-demo-providers-updated',()=>{providerCache=null;profileCache=null;});
   const read=(key,def=[])=>{try{const v=JSON.parse(localStorage.getItem(key)||'null');return v??def}catch{return def}};
   const write=(key,value)=>{localStorage.setItem(key,JSON.stringify(value));if(key===PARTNER_KEY){profileCache=null;providerCache=null;}else if(key===PROVIDER_KEY)providerCache=null;};
   const today=()=>{const d=new Date();return dateKey(d);};
@@ -3081,41 +2961,6 @@ document.querySelectorAll('input[name="cpPaymentMethod"]').forEach(input=>input.
   else if($('partner')?.classList.contains('active'))addCompanyManagerEntry();
 })();
 
-</script>
-
-
-<script id="cp-detail-conversation-click-repair">
-(function(){
-  if(window.__cpDetailConversationRepairBound)return;
-  window.__cpDetailConversationRepairBound=true;
-
-  // Catch only the detail-conversation actions before other page-level handlers.
-  // The existing modal renderer and message workflow remain the source of truth.
-  document.addEventListener('click',function(event){
-    const target=event.target && event.target.nodeType===1
-      ? event.target
-      : event.target?.parentElement;
-    const button=target?.closest(
-      '[data-cp-do="my-detail"],[data-cp-do="admin-detail"],[data-cp-action="detail"]'
-    );
-    if(!button)return;
-
-    const id=button.dataset.id||button.dataset.rid;
-    if(!id)return;
-
-    event.preventDefault();
-    event.stopImmediatePropagation();
-
-    const mode=button.dataset.cpDo==='admin-detail'?'admin':'customer';
-    if(typeof window.cpShowRequestConversation==='function'){
-      window.cpShowRequestConversation(id,mode);
-    }else if(mode==='admin'&&typeof window.adminViewMessages==='function'){
-      window.adminViewMessages(id);
-    }else if(typeof window.openDetail==='function'){
-      window.openDetail(id);
-    }
-  },true);
-})();
 </script>
 
 </body></html>
